@@ -8,6 +8,12 @@ I work on IT systems and connect tools teams already use. Projects are scoped ar
 - Scoped systems integration and automation implementation, with pricing quoted for the project.
 - Ongoing systems support when agreed, with scope and terms set for the engagement.
 
+## Tools
+- Automation: n8n, Make, Zapier, Airtable, REST APIs and webhooks, Python, JavaScript.
+- Legal systems: Clio, Filevine, Lawmatics, Quo (formerly OpenPhone).
+- IT systems: Windows Server, Active Directory, Microsoft 365, AWS, Linux.
+- AI: agents with a short, scoped tool list, approval steps before consequential actions, knowledge-base Q&A.
+
 ## Public code example
 - [n8n-lint](https://github.com/lorenzespinosa/n8n-lint): a JavaScript CLI for checking n8n workflow files before import. Findings need human review; this tool is not evidence of client deployments or results.
 

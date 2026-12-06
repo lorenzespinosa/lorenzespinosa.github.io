@@ -10,6 +10,8 @@ Lorenz Leslie Espinosa is an IT systems and automation consultant based in the P
 - Ongoing systems support by agreement.
 - AI steps where appropriate, with a person responsible for consequential decisions. Scope and terms are agreed before work begins.
 
+Tools he works with include n8n, Make, Zapier, Airtable, REST APIs and webhooks, Python and JavaScript; the legal platforms Clio, Filevine, Lawmatics and Quo (formerly OpenPhone); and Windows Server, Active Directory, Microsoft 365, AWS and Linux. AI work covers agents with a short, scoped tool list, approval steps before consequential actions, and knowledge-base Q&A. Naming a tool here describes experience with it, not a partnership, certification or endorsement by its vendor.
+
 Work typically involves existing tools, APIs and webhooks, input validation, error paths, operational documentation and support arrangements. The exact safeguards depend on the project; this is not a blanket security, compliance, runtime or outcome guarantee.
 
 ## Public code example

@@ -393,12 +393,12 @@ main>.sec>.wrap,main>.final>.wrap{width:100%}
   #services .card .price{margin-top:0;padding-top:var(--space-sm)}
   #process .steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--space-md) + var(--ramp) / 10 + var(--fit-room))}
   #process .step{grid-column:auto;gap:calc(var(--space-xs) + var(--fit-room) / 2)}
-  .process-foot{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gap-columns);align-items:start;margin-top:var(--fit-gap);padding-top:var(--fit-gap);border-top:1px solid var(--color-rule-strong)}
+  .process-foot{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--gap-columns);align-items:start;margin-top:var(--fit-gap);padding-top:var(--fit-gap);border-top:1px solid var(--color-rule-strong)}
   .process-foot .build-principle{margin:0;padding:0;border:0}
   .process-foot .stack-wrap{margin:0;padding:calc(var(--space-md) + var(--fit-room));gap:var(--space-sm)}
   .process-foot #stack-h{font-size:var(--text-lg)}
-  .process-foot .stack-grid{grid-template-columns:minmax(0,1fr);gap:min(var(--space-sm),var(--space-xs) + var(--fit-room))}
-  .process-foot .stk-col{grid-template-columns:minmax(9.5rem,auto) minmax(0,1fr);align-items:baseline;gap:var(--space-xs) var(--space-sm)}
+  .process-foot .stack-grid{grid-template-columns:auto minmax(0,1fr);gap:min(var(--space-sm),var(--space-xs) + var(--fit-room)) var(--space-sm)}
+  .process-foot .stk-col{grid-column:1 / -1;grid-template-columns:subgrid;align-items:baseline;gap:var(--space-xs) var(--space-sm)}
   #roi .calc-inputs{gap:calc(var(--fit-card) + var(--fit-room) * 2) var(--gap-columns);padding:calc(var(--fit-card) + var(--fit-room) * 2)}
   #roi .calc-result{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-sm) var(--space-lg);padding:var(--fit-card)}
   #roi .calc-result>*{grid-column:1 / -1}
@@ -431,13 +431,16 @@ main>.sec>.wrap,main>.final>.wrap{width:100%}
 }
 @media (min-width:68.8125em) and (max-width:89.99em) and (min-height:35em){
   :root{--gutter:40px}
-  .process-foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   #flow .flow-viz{min-height:220px}
 }
 @media (min-width:68.8125em) and (max-width:79.99em) and (min-height:35em){
   main{--fit-room:0px}
+  #process .chips li{font-size:var(--text-xs)}
   #who .quote,#services .card>p:not([class]),#work .work p:not([class]){font-size:var(--text-md)}
   #who .persona{padding-block:var(--space-sm)}
+}
+@media (min-width:68.8125em) and (max-width:74.99em) and (min-height:35em){
+  .process-foot{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 }
 @media (min-width:68.8125em) and (min-height:35em) and (max-height:48.125em){
   #about .about-grid{grid-template-columns:minmax(0,2fr) minmax(0,5fr) minmax(0,5fr)}
