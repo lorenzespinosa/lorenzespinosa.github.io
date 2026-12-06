@@ -1,33 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://lorenzespinosa.github.io/</loc>
+    <loc>https://lorenzespinosa.com/</loc>
     <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <image:image><image:loc>https://lorenzespinosa.com/lorenz.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://lorenzespinosa.github.io/blog/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://lorenzespinosa.com/blog/</loc>
+    <lastmod>2026-10-06</lastmod>
   </url>
   <url>
-    <loc>https://lorenzespinosa.github.io/blog/token-tax.html</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://lorenzespinosa.com/blog/token-tax.html</loc>
+    <lastmod>2026-10-06</lastmod>
   </url>
   <url>
-    <loc>https://lorenzespinosa.github.io/blog/geo-not-schema.html</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://lorenzespinosa.com/blog/geo-not-schema.html</loc>
+    <lastmod>2026-10-06</lastmod>
   </url>
   <url>
-    <loc>https://lorenzespinosa.github.io/blog/which-automations-mattered.html</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://lorenzespinosa.com/blog/which-automations-mattered.html</loc>
+    <lastmod>2026-06-14</lastmod>
   </url>
 </urlset>

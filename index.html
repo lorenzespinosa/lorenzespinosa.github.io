@@ -6,23 +6,31 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <script>/* Pre-paint: theme, the js flag and the once-per-visit build gate. */(function(){var d=document.documentElement;d.classList.add('js');try{var s=localStorage.getItem('theme');var m=window.matchMedia('(prefers-color-scheme:dark)').matches;if(s==='dark'||(!s&&m))d.setAttribute('data-theme','dark');}catch(e){}var n=navigator,c=n.connection||{},mm=window.matchMedia;if(mm&&!mm('(prefers-reduced-motion: reduce)').matches&&!mm('(forced-colors: active)').matches&&!mm('print').matches&&!c.saveData&&!(n.deviceMemory&&n.deviceMemory<=2)&&!(n.hardwareConcurrency&&n.hardwareConcurrency<=2)&&'IntersectionObserver' in window){var b=false;try{b=sessionStorage.getItem('wv-built')==='1';}catch(e){}d.classList.add('wv-motion',b?'wv-return':'wv-loader-pending');if(!b&&!mm('(min-width:105em) and (min-height:43.8125em)').matches)d.classList.add('wv-held');}/* the reader moved (same key test as js/snap.js) */var v=function(e){if(e.type!='keydown'||/^( |Enter|Tab|Page(Up|Down)|Arrow(Up|Down)|Home|End)$/.test(e.key))window.readerMoved=1};['wheel','touchstart','keydown','hashchange'].forEach(function(t){addEventListener(t,v,{passive:true})});/* and following an in-page link by pointer (captured, so no other handler can stop it) */addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[href^="#"]'))window.readerMoved=1},true);})();</script>
 <title>Lorenz Espinosa · IT Systems &amp; Automation Consultant</title>
-<meta name="description" content="I help teams connect the tools they already use, test missing data and failed steps, and keep integrations documented and supported after launch." />
+<meta name="description" content="IT systems &amp; automation consultant. I connect n8n, Airtable, CRMs and legal software, test failures and missing data, and document every workflow." />
 <meta property="og:title" content="Lorenz Espinosa · IT Systems &amp; Automation Consultant" />
 <meta property="og:description" content="IT systems and automation for small teams and larger organizations, built around the tools people already use, with testing, documentation, and support." />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://lorenzespinosa.github.io/" />
-<meta property="og:image" content="https://lorenzespinosa.github.io/lorenz.jpg" />
-<meta property="og:image:width" content="576" />
-<meta property="og:image:height" content="576" />
-<meta property="og:image:alt" content="Portrait of Lorenz Espinosa, IT systems and automation consultant" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:site_name" content="Lorenz Espinosa" />
+<meta property="og:locale" content="en_US" />
+<meta name="author" content="Lorenz Leslie Espinosa" />
+<meta property="og:url" content="https://lorenzespinosa.com/" />
+<meta property="og:image" content="https://lorenzespinosa.com/og/home.jpg" />
+<meta property="og:image:alt" content="Lorenz Espinosa, IT systems and automation consultant: I make the systems you already use work together." />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Lorenz Espinosa · IT Systems &amp; Automation Consultant" />
 <meta name="twitter:description" content="IT systems and automation for small teams and larger organizations, built around the tools people already use, with testing, documentation, and support." />
-<meta name="twitter:image" content="https://lorenzespinosa.github.io/lorenz.jpg" />
-<meta name="twitter:image:alt" content="Portrait of Lorenz Espinosa, IT systems and automation consultant" />
+<meta name="twitter:image" content="https://lorenzespinosa.com/og/home.jpg" />
+<meta name="twitter:image:alt" content="Lorenz Espinosa, IT systems and automation consultant: I make the systems you already use work together." />
 <meta name="theme-color" id="theme-color" content="#f6f7f8" />
-<link rel="canonical" href="https://lorenzespinosa.github.io/" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c0b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ea4b71'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23ea4b71' stroke-opacity='0.35' stroke-width='1.5'/%3E%3C/svg%3E" />
+<link rel="canonical" href="https://lorenzespinosa.com/" />
+<link rel="alternate" type="application/rss+xml" title="Lorenz Espinosa · Blog" href="/blog/feed.xml" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet" />
@@ -34,34 +42,158 @@
 <link rel="stylesheet" href="styles/glass.css" />
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@graph":[
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@type":"WebSite",
-      "name":"Lorenz Espinosa · IT Systems & Automation Consultant",
-      "url":"https://lorenzespinosa.github.io/",
-      "publisher":{"@id":"https://lorenzespinosa.github.io/#lorenz"},
-      "inLanguage":"en"
+      "@type": "WebSite",
+      "@id": "https://lorenzespinosa.com/#website",
+      "name": "Lorenz Espinosa",
+      "alternateName": "Lorenz Espinosa · IT Systems & Automation Consultant",
+      "url": "https://lorenzespinosa.com/",
+      "publisher": {
+        "@id": "https://lorenzespinosa.com/#lorenz"
+      },
+      "inLanguage": "en"
     },
     {
-      "@type":"Person",
-      "@id":"https://lorenzespinosa.github.io/#lorenz",
-      "name":"Lorenz Leslie Espinosa",
-      "jobTitle":"IT Systems & Automation Consultant",
-      "url":"https://lorenzespinosa.github.io/",
-      "email":"renzespinosa13@gmail.com",
-      "image":"https://lorenzespinosa.github.io/lorenz.webp",
-      "sameAs":["https://github.com/lorenzespinosa","https://www.linkedin.com/in/lorenz-leslie-espinosa/"],
-      "knowsLanguage":["English"],
-      "knowsAbout":["IT support","Systems administration","Windows Server","Active Directory","Microsoft 365","AWS","Linux","Systems integration","REST APIs and webhooks","n8n","Make","Zapier","Airtable","Workflow automation","Legal practice management software","Clio","Filevine","Lawmatics","Quo (OpenPhone)","AI agents","Human-in-the-loop approval","Python","JavaScript","Operational documentation"]
+      "@type": "ProfilePage",
+      "@id": "https://lorenzespinosa.com/#profile",
+      "url": "https://lorenzespinosa.com/",
+      "name": "Lorenz Espinosa · IT Systems & Automation Consultant",
+      "isPartOf": {
+        "@id": "https://lorenzespinosa.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://lorenzespinosa.com/#lorenz"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://lorenzespinosa.com/#portrait"
+      },
+      "dateModified": "2026-12-06",
+      "inLanguage": "en"
     },
     {
-      "@type":"ProfessionalService",
-      "name":"Lorenz Espinosa · Systems & Automation Consulting",
-      "description":"Systems integration and automation for small teams and larger organizations. Services include workflow reviews, scoped implementation, careful AI-assisted steps, documentation, and ongoing support.",
-      "url":"https://lorenzespinosa.github.io/",
-      "areaServed":"Worldwide (remote)",
-      "serviceType":["Workflow Review","Systems Integration","Automation Implementation","Ongoing Support"]
+      "@type": "ImageObject",
+      "@id": "https://lorenzespinosa.com/#portrait",
+      "url": "https://lorenzespinosa.com/lorenz.jpg",
+      "contentUrl": "https://lorenzespinosa.com/lorenz.jpg",
+      "width": 576,
+      "height": 576,
+      "caption": "Lorenz Espinosa, IT systems and automation consultant"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://lorenzespinosa.com/#lorenz",
+      "name": "Lorenz Leslie Espinosa",
+      "alternateName": "Lorenz Espinosa",
+      "givenName": "Lorenz",
+      "familyName": "Espinosa",
+      "jobTitle": "IT Systems & Automation Consultant",
+      "description": "IT systems and automation consultant based in the Philippines. Connects the tools teams already use, tests failures and missing data, and documents how each workflow runs.",
+      "url": "https://lorenzespinosa.com/",
+      "email": "renzespinosa13@gmail.com",
+      "image": {
+        "@id": "https://lorenzespinosa.com/#portrait"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "PH"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Tarlac State University"
+      },
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "n8n Level 1 Certification",
+          "credentialCategory": "certification",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "n8n",
+            "url": "https://n8n.io/"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "n8n Level 2 Certification",
+          "credentialCategory": "certification",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "n8n",
+            "url": "https://n8n.io/"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Microsoft Certified: Azure Fundamentals",
+          "credentialCategory": "certification",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Microsoft",
+            "url": "https://www.microsoft.com/"
+          }
+        }
+      ],
+      "sameAs": [
+        "https://github.com/lorenzespinosa",
+        "https://www.linkedin.com/in/lorenz-leslie-espinosa/"
+      ],
+      "knowsLanguage": [
+        "English"
+      ],
+      "knowsAbout": [
+        "IT support",
+        "Systems administration",
+        "Windows Server",
+        "Active Directory",
+        "Microsoft 365",
+        "AWS",
+        "Linux",
+        "Systems integration",
+        "REST APIs and webhooks",
+        "n8n",
+        "Make",
+        "Zapier",
+        "Airtable",
+        "Workflow automation",
+        "Legal practice management software",
+        "Clio",
+        "Filevine",
+        "Lawmatics",
+        "Quo (OpenPhone)",
+        "AI agents",
+        "Human-in-the-loop approval",
+        "Python",
+        "JavaScript",
+        "Operational documentation"
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://lorenzespinosa.com/#service",
+      "name": "Lorenz Espinosa · Systems & Automation Consulting",
+      "description": "Systems integration and automation for small teams and larger organizations. Services include workflow reviews, scoped implementation, careful AI-assisted steps, documentation, and ongoing support.",
+      "url": "https://lorenzespinosa.com/",
+      "image": "https://lorenzespinosa.com/og/home.jpg",
+      "founder": {
+        "@id": "https://lorenzespinosa.com/#lorenz"
+      },
+      "email": "renzespinosa13@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "PH"
+      },
+      "areaServed": "Worldwide (remote)",
+      "serviceType": [
+        "Workflow Review",
+        "Systems Integration",
+        "Automation Implementation",
+        "Ongoing Support"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/lorenz-leslie-espinosa/"
+      ]
     }
   ]
 }
@@ -570,10 +702,10 @@
         <p data-build-op="place" data-build-whole>I’m an <b>IT systems &amp; automation consultant</b> who has worked with small teams and larger organizations. I start by understanding the process, the people responsible for it, and the exceptions that cause trouble. Then I build a scoped integration the team can operate.</p>
         <p data-build-op="place" data-build-whole>I plan for <b>missing data, failed steps, approvals, and recovery</b>. I document how the workflow runs, explain how to operate it, and can stay involved for monitoring and support.</p>
         <p class="about-cred" data-build-op="place" data-build-whole>My background includes <b>enterprise Microsoft&nbsp;Cloud, multi-tenant IT, and marketing automation</b>. That experience shapes how I approach access, reliability, change control, and support.</p>
-        <ul class="trust-pills">
-          <li data-build-op="place">IT systems</li>
-          <li data-build-op="place">Workflow automation</li>
-          <li data-build-op="place">Testing &amp; documentation</li>
+        <ul class="trust-pills" aria-label="Credentials">
+          <li data-build-op="place">n8n Level 1 &amp; 2</li>
+          <li data-build-op="place">Azure Fundamentals</li>
+          <li data-build-op="place">BS Computer Science</li>
         </ul>
         <p class="sig">Lorenz Leslie Espinosa<span>IT Systems &amp; Automation Consultant, remote worldwide</span></p>
       </div>

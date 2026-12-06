@@ -18,7 +18,7 @@ I work on IT systems and connect tools teams already use. Projects are scoped ar
 - [n8n-lint](https://github.com/lorenzespinosa/n8n-lint): a JavaScript CLI for checking n8n workflow files before import. Findings need human review; this tool is not evidence of client deployments or results.
 
 ## Contact
-- [Portfolio](https://lorenzespinosa.github.io/)
+- [Portfolio](https://lorenzespinosa.com/)
 - [GitHub](https://github.com/lorenzespinosa)
 - [LinkedIn](https://www.linkedin.com/in/lorenz-leslie-espinosa/)
 - Email: renzespinosa13@gmail.com. Describe the goal and tools in general terms without client names, records or confidential details.

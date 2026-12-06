@@ -20,7 +20,7 @@ Work typically involves existing tools, APIs and webhooks, input validation, err
 Client engagements are confidential. No client names, case studies, screenshots, savings figures or outcome metrics are provided here.
 
 ## Contact
-- Portfolio: https://lorenzespinosa.github.io/
+- Portfolio: https://lorenzespinosa.com/
 - GitHub: https://github.com/lorenzespinosa
 - LinkedIn: https://www.linkedin.com/in/lorenz-leslie-espinosa/
 - Email: renzespinosa13@gmail.com

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Lorenz Espinosa · Blog</title>
+    <link>https://lorenzespinosa.com/blog/</link>
+    <atom:link href="https://lorenzespinosa.com/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Notes on dependable systems, practical automation, responsible AI use, and workflows built for real operations.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <image>
+      <url>https://lorenzespinosa.com/icon-192.png</url>
+      <title>Lorenz Espinosa · Blog</title>
+      <link>https://lorenzespinosa.com/blog/</link>
+    </image>
+    <item>
+      <title>When AI belongs in a workflow</title>
+      <link>https://lorenzespinosa.com/blog/token-tax.html</link>
+      <guid isPermaLink="true">https://lorenzespinosa.com/blog/token-tax.html</guid>
+      <pubDate>Sun, 14 Jun 2026 00:00:00 GMT</pubDate>
+      <description>Use rules for predictable workflow steps. Give AI a narrow, defined task, then plan for human review, failures and ongoing support.</description>
+    </item>
+    <item>
+      <title>Structured data helps search. It doesn't guarantee AI citations.</title>
+      <link>https://lorenzespinosa.com/blog/geo-not-schema.html</link>
+      <guid isPermaLink="true">https://lorenzespinosa.com/blog/geo-not-schema.html</guid>
+      <pubDate>Sun, 14 Jun 2026 00:00:00 GMT</pubDate>
+      <description>Structured data can clarify a page and enable rich results. Google's AI features need no special schema, and a citation is not guaranteed.</description>
+    </item>
+    <item>
+      <title>Which automations actually matter? Start with the failure mode</title>
+      <link>https://lorenzespinosa.com/blog/which-automations-mattered.html</link>
+      <guid isPermaLink="true">https://lorenzespinosa.com/blog/which-automations-mattered.html</guid>
+      <pubDate>Sun, 14 Jun 2026 00:00:00 GMT</pubDate>
+      <description>The best automation candidates are often ordinary processes with costly failure modes, repeated handoffs, and clear ownership.</description>
+    </item>
+  </channel>
+</rss>
