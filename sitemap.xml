@@ -2,8 +2,20 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://lorenzespinosa.com/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <image:image><image:loc>https://lorenzespinosa.com/lorenz.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://lorenzespinosa.com/law-firm-automation/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://lorenzespinosa.com/n8n-consultant/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://lorenzespinosa.com/clio-integrations/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://lorenzespinosa.com/blog/</loc>
