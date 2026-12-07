@@ -551,7 +551,7 @@
     </div>
     <div class="process-foot">
       <div data-build="pattern">
-      <figure class="pattern build-principle">
+      <figure class="pattern build-principle" data-build-op="draw">
         <blockquote class="q" data-build-op="type">"Good automation is quiet. It moves the right information, asks for a decision when judgment matters, and tells someone when it needs help."</blockquote>
         <figcaption class="by">How every build works: understand the process, connect the systems, test the exceptions, document the handover.</figcaption>
       </figure>
@@ -595,11 +595,11 @@
       <div class="calc-inputs" data-build="calc">
         <div class="calc-field">
           <div class="row"><label for="cHours">Hours per process, each week</label><span class="val" id="cHoursV">40h</span></div>
-          <input type="range" id="cHours" min="1" max="40" value="40" aria-label="Hours per process each week">
+          <input type="range" data-build-op="place" id="cHours" min="1" max="40" value="40" aria-label="Hours per process each week">
         </div>
         <div class="calc-field">
           <div class="row"><label for="cRate">Loaded cost per hour</label><span class="val" id="cRateV">$45</span></div>
-          <input type="range" id="cRate" min="10" max="200" step="5" value="45" aria-label="Loaded cost per hour">
+          <input type="range" data-build-op="place" id="cRate" min="10" max="200" step="5" value="45" aria-label="Loaded cost per hour">
         </div>
         <div class="calc-field">
           <div class="row"><span class="calc-label" id="cProcL">Processes to automate</span></div>
@@ -617,8 +617,8 @@
         <div class="big" id="cBig">$936,000</div>
         <p class="sr-only" id="cLive" role="status" aria-live="polite"></p>
         <p class="bleed">Estimate based on the inputs you selected</p>
-        <div class="calc-stat"><span class="k">Team capacity represented</span><span class="v" id="cFte">10.0x FTE</span></div>
-        <div class="calc-stat"><span class="k">Five-year equivalent</span><span class="v" id="c5">$4,680,000</span></div>
+        <div class="calc-stat" data-build-op="draw"><span class="k">Team capacity represented</span><span class="v" id="cFte">10.0x FTE</span></div>
+        <div class="calc-stat" data-build-op="draw"><span class="k">Five-year equivalent</span><span class="v" id="c5">$4,680,000</span></div>
       </div>
       <div class="calc-contact">
         <p class="calc-magnet">Prefer to start by email? <a href="mailto:renzespinosa13@gmail.com?subject=Systems%20and%20automation%20inquiry&body=Hi%20Lorenz%2C%0A%0AThe%20process%20I%27d%20like%20to%20improve%3A%0ASystems%2Ftools%20involved%3A%0ATimeline%3A%0A%0APlease%20keep%20this%20initial%20message%20general%20and%20leave%20out%20client%20names%2C%20matter%20details%2C%20or%20confidential%20information.%0A">Send a general workflow outline</a></p>
@@ -743,7 +743,7 @@
         <h3 id="os-trust-h">Checks I plan for</h3>
         <p>Questions worth settling before a workflow is built and handed over.</p>
       </div>
-      <ul class="os-trust-list">
+      <ul class="os-trust-list" data-build-op="draw">
         <li data-build-op="place"><b>Input checks</b><span>list required fields and a route for missing information</span><code>plan</code></li>
         <li data-build-op="place"><b>Failure handling</b><span>choose when a retry is useful and when to hold an item for review</span><code>plan</code></li>
         <li data-build-op="place"><b>Human decisions</b><span>keep important approvals with a person</span><code>review</code></li>

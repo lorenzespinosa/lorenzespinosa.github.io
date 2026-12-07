@@ -493,6 +493,11 @@ html.wv-motion:not(.snap-on) .site-footer{padding-bottom:calc(var(--card-h) + 20
 .wv-text-wait,.wv-text-wait *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
 html.wv-construct [data-wv-hide]{transition:none!important}
 html.wv-construct [data-wv-hide="1"]{opacity:0!important}
+/* a section that is itself the card, and the calculator card and process divider around their sections, stay bare until the crew arrives */
+html.wv-construct [data-build],html.wv-construct :is(.calc,.process-foot){transition:background-color .6s ease-out,border-color .6s ease-out}
+html.wv-construct [data-wv-build="waiting"],html.wv-construct :is(.calc,.process-foot):not(:has([data-wv-build="building"],[data-wv-build="complete"])){background-color:transparent!important;border-color:transparent!important}
+html.wv-construct .calc:not(:has([data-wv-build="building"],[data-wv-build="complete"])) .calc-contact,html.wv-construct [data-wv-build="waiting"] .scn-toggle::after{opacity:0}
+html.wv-construct .calc-contact{transition:opacity .6s ease-out}
 .wv-guide{position:absolute;z-index:1;background:var(--wv-editor);opacity:.55;pointer-events:none}
 .wv-guide-h{top:0;height:1px}
 .wv-guide-v{left:0;top:0;bottom:0;width:1px}
