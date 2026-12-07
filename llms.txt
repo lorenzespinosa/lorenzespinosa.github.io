@@ -14,8 +14,9 @@ I work on IT systems and connect tools teams already use. Projects are scoped ar
 - IT systems: Windows Server, Active Directory, Microsoft 365, AWS, Linux.
 - AI: agents with a short, scoped tool list, approval steps before consequential actions, knowledge-base Q&A.
 
-## Public code example
+## Public code examples
 - [n8n-lint](https://github.com/lorenzespinosa/n8n-lint): a JavaScript CLI for checking n8n workflow files before import. Findings need human review; this tool is not evidence of client deployments or results.
+- Also public, as code examples only: [n8n-audit](https://github.com/lorenzespinosa/n8n-audit), [n8n-antipatterns](https://github.com/lorenzespinosa/n8n-antipatterns), [n8n-error-handling-pattern](https://github.com/lorenzespinosa/n8n-error-handling-pattern), [airtable-automation-toolkit](https://github.com/lorenzespinosa/airtable-automation-toolkit).
 
 ## Contact
 - [Portfolio](https://lorenzespinosa.com/)

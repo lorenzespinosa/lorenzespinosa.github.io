@@ -14,8 +14,8 @@ Tools he works with include n8n, Make, Zapier, Airtable, REST APIs and webhooks,
 
 Work typically involves existing tools, APIs and webhooks, input validation, error paths, operational documentation and support arrangements. The exact safeguards depend on the project; this is not a blanket security, compliance, runtime or outcome guarantee.
 
-## Public code example
-[n8n-lint](https://github.com/lorenzespinosa/n8n-lint) is a JavaScript CLI for static checks on n8n workflow JSON before import. It can flag likely exposed credential strings, structural problems and common mistakes for review. It cannot prove that a workflow will be secure, compliant or successful after deployment. The repository is a code example, not evidence of confidential client systems or results.
+## Public code examples
+[n8n-lint](https://github.com/lorenzespinosa/n8n-lint) is a JavaScript CLI for static checks on n8n workflow JSON before import. It can flag likely exposed credential strings, structural problems and common mistakes for review. It cannot prove that a workflow will be secure, compliant or successful after deployment. The repository is a code example, not evidence of confidential client systems or results. Also public as code examples only: [n8n-audit](https://github.com/lorenzespinosa/n8n-audit), [n8n-antipatterns](https://github.com/lorenzespinosa/n8n-antipatterns), [n8n-error-handling-pattern](https://github.com/lorenzespinosa/n8n-error-handling-pattern) and [airtable-automation-toolkit](https://github.com/lorenzespinosa/airtable-automation-toolkit).
 
 Client engagements are confidential. No client names, case studies, screenshots, savings figures or outcome metrics are provided here.
 
