@@ -1,4 +1,4 @@
-// Law firm automation assessment: one question per step, scored per workflow area, all in the browser.
+// Business automation assessment: one question per step, scored per workflow area, all in the browser.
 // Nothing is sent anywhere unless WEBHOOK_URL is set (e.g. an n8n webhook) and the visitor chooses to send.
 (function(){
   'use strict';
@@ -8,41 +8,56 @@
   const root=document.getElementById('assess');
   if(!root)return;
 
+  // Industry sets the nouns used in later questions and in the results.
+  const IND=[
+    ['Law firm or legal services',{rec:'matter',cust:'client',lead:'inquiry'}],
+    ['Agency or professional services',{rec:'project',cust:'client',lead:'lead'}],
+    ['Healthcare or clinic',{rec:'patient record',cust:'patient',lead:'inquiry'}],
+    ['Real estate or property',{rec:'deal',cust:'client',lead:'lead'}],
+    ['Trades or field services',{rec:'job',cust:'customer',lead:'request'}],
+    ['E-commerce or retail',{rec:'order',cust:'customer',lead:'inquiry'}],
+    ['Something else',{rec:'record',cust:'customer',lead:'lead'}]
+  ];
+  const noun=()=>IND[ans.industry===undefined?6:ans.industry][1];
+
   // Each option carries pain points (0 none, 3 high) for the area the question measures.
   const Q=[
-    {id:'size',area:null,q:'How many people work at the firm?',opts:[['Just me',0],['2 to 5',0],['6 to 20',0],['21 or more',0]]},
-    {id:'tools',area:null,multi:true,q:'Which tools does the firm use today?',hint:'Pick all that apply.',
-      opts:[['Clio'],['Filevine'],['Lawmatics'],['Quo (OpenPhone)'],['Microsoft 365'],['Google Workspace'],['Airtable'],['Something else']]},
-    {id:'volume',area:null,q:'About how many new inquiries come in each week?',opts:[['Fewer than 5',0],['5 to 20',1],['20 to 50',2],['More than 50',3]]},
-    {id:'intake',area:'intake',q:'How does a new inquiry get into your case or CRM system?',
+    {id:'industry',area:null,q:'What kind of business is it?',opts:IND.map(i=>[i[0]])},
+    {id:'size',area:null,q:'How many people are on the team?',opts:[['Just me',0],['2 to 5',0],['6 to 20',0],['21 or more',0]]},
+    {id:'tools',area:null,multi:true,q:'Which tools do you use today?',hint:'Pick all that apply.',
+      opts:[['Microsoft 365'],['Google Workspace'],['A CRM (HubSpot, Salesforce or similar)'],['Clio, Filevine or Lawmatics'],['Airtable'],['Quo (OpenPhone) or another business phone'],['Slack or Teams'],['Mostly spreadsheets and email']]},
+    {id:'volume',area:null,q:()=>`About how many new ${noun().lead==='inquiry'?'inquiries':noun().lead+'s'} come in each week?`,opts:[['Fewer than 5',0],['5 to 20',1],['20 to 50',2],['More than 50',3]]},
+    {id:'intake',area:'intake',q:()=>`How does a new ${noun().lead} get into your CRM or main system?`,
       opts:[['Someone types it in by hand',3],['A form creates part of it, staff finish the rest',2],['Mostly automatic, with some cleanup',1],['Fully automatic, checked for duplicates',0]]},
-    {id:'speed',area:'speed',q:'How quickly does a new inquiry usually get a first reply?',
+    {id:'speed',area:'speed',q:()=>`How quickly does a new ${noun().lead} usually get a first reply?`,
       opts:[['Within 15 minutes',0],['Within a few hours',1],['Same or next business day',2],['It depends who sees it',3]]},
-    {id:'stage',area:'stage',q:'When a matter moves to its next stage, how are the next tasks created?',
+    {id:'stage',area:'stage',q:()=>`When a ${noun().rec} moves to its next step, how are the next tasks created?`,
       opts:[['From memory',3],['From a checklist, by hand',2],['From templates someone applies',1],['Automatically',0]]},
-    {id:'comms',area:'comms',q:'Are calls and texts logged against the right contact or matter?',
+    {id:'comms',area:'comms',q:()=>`Are calls, texts and emails logged against the right ${noun().cust} or ${noun().rec}?`,
       opts:[['Rarely',3],['Sometimes, by hand',2],['Always, by hand',1],['Automatically',0]]},
-    {id:'docs',area:'docs',q:'How do clients get document requests and reminders?',
-      opts:[['Whoever remembers sends them',3],['Calendar reminders for staff',2],['Templates, sent by hand',1],['On an automatic schedule',0]]},
-    {id:'report',area:'report',q:'How do you see new leads, open tasks and stuck matters?',
+    {id:'docs',area:'docs',q:()=>`How do you collect documents, forms or details from ${noun().cust}s?`,
+      opts:[['Whoever remembers chases them',3],['Calendar reminders for staff',2],['Templates, sent by hand',1],['Automatic requests and reminders',0]]},
+    {id:'report',area:'report',q:()=>`How do you see new ${noun().lead==='inquiry'?'inquiries':noun().lead+'s'}, open tasks and stuck ${noun().rec}s?`,
       opts:[['We don’t have one view',3],['A spreadsheet someone updates',2],['Built-in reports, run by hand',1],['A live dashboard',0]]},
-    {id:'pain',area:null,q:'Which of these costs the firm the most right now?',
-      opts:[['Leads slipping through','intake'],['Slow first replies','speed'],['Missed next steps on matters','stage'],['Calls and texts not on file','comms'],['Chasing clients for documents','docs'],['Not knowing what’s stuck','report']]}
+    {id:'pain',area:null,q:'Which of these costs you the most right now?',
+      opts:[['Leads slipping through','intake'],['Slow first replies','speed'],['Missed next steps','stage'],['Conversations not on file','comms'],['Chasing people for documents','docs'],['Not knowing what’s stuck','report']]}
   ];
+  const Qi=id=>Q.find(q=>q.id===id);
+  const txt=v=>typeof v==='function'?v():v;
 
   const AREAS={
-    intake:{name:'Client intake',hrs:[0,1,2.5,4],
-      fix:t=>`Send web forms, calls and emails straight into ${t.crm} as a contact and matter, with required fields checked and duplicates caught before saving.`},
-    speed:{name:'First reply to new inquiries',hrs:[0,.5,1.5,2.5],
-      fix:t=>`Reply to every new inquiry within minutes${t.phone?' by text and email':' by email'}, and alert the right person, so no lead waits in one inbox.`},
-    stage:{name:'Matter stage tasks',hrs:[0,1,2,3.5],
-      fix:t=>`When a matter changes stage in ${t.cm}, create the next tasks, deadlines and notifications for the people who own them.`},
-    comms:{name:'Call and text records',hrs:[0,.5,1.5,2.5],
-      fix:t=>t.phone?`Log every Quo call, text and voicemail against the matching contact and matter in ${t.cm}.`:`Log calls and texts from your business phone against the matching contact and matter in ${t.cm}.`},
-    docs:{name:'Document requests and reminders',hrs:[0,.5,1.5,3],
-      fix:t=>`Send document requests and follow-up reminders to clients on a schedule, and stop them as soon as the file arrives.`},
+    intake:{name:'Lead and request intake',hrs:[0,1,2.5,4],
+      fix:t=>`Send web forms, calls and emails straight into ${t.sys} as a contact and ${t.w.rec}, with required fields checked and duplicates caught before saving.`},
+    speed:{name:'First reply to new leads',hrs:[0,.5,1.5,2.5],
+      fix:t=>`Reply to every new ${t.w.lead} within minutes${t.phone?' by text and email':' by email'}, and alert the right person, so nothing waits in one inbox.`},
+    stage:{name:'Handoffs between steps',hrs:[0,1,2,3.5],
+      fix:t=>`When a ${t.w.rec} moves to its next step in ${t.sys}, create the next tasks, deadlines and notifications for the people who own them${t.chat?', with an alert in your team chat':''}.`},
+    comms:{name:'Call, text and email records',hrs:[0,.5,1.5,2.5],
+      fix:t=>`Log every call, text and email against the matching ${t.w.cust} and ${t.w.rec} in ${t.sys}, so anyone can see the full history.`},
+    docs:{name:'Collecting documents and details',hrs:[0,.5,1.5,3],
+      fix:t=>`Send requests and follow-up reminders to ${t.w.cust}s on a schedule, file what comes back in the right place, and stop reminding as soon as it arrives.`},
     report:{name:'Reporting',hrs:[0,.5,1,2],
-      fix:t=>`Pull new leads, open tasks and stuck matters into one live view${t.airtable?' in Airtable':''}, refreshed automatically.`}
+      fix:t=>`Pull new ${t.w.lead==='inquiry'?'inquiries':t.w.lead+'s'}, open tasks and stuck ${t.w.rec}s into one live view${t.airtable?' in Airtable':''}, refreshed automatically.`}
   };
 
   const ans={};
@@ -58,7 +73,7 @@
     bar.style.width=((step)/Q.length*100)+'%';
     const type=q.multi?'checkbox':'radio';
     const cur=ans[q.id];
-    body.innerHTML=`<fieldset class="as-q"><legend><span class="as-qt">${esc(q.q)}</span>${q.hint?`<span class="as-hint">${esc(q.hint)}</span>`:''}</legend>
+    body.innerHTML=`<fieldset class="as-q"><legend><span class="as-qt">${esc(txt(q.q))}</span>${q.hint?`<span class="as-hint">${esc(q.hint)}</span>`:''}</legend>
       <div class="as-opts">${q.opts.map((o,i)=>{
         const on=q.multi?(cur||[]).includes(i):cur===i;
         return `<label class="as-opt"><input type="${type}" name="${q.id}" value="${i}"${on?' checked':''}><span>${esc(o[0])}</span></label>`;}).join('')}</div></fieldset>`;
@@ -85,16 +100,15 @@
   back.addEventListener('click',()=>{if(step>0){step--;render();body.querySelector('legend').focus();}});
 
   function toolCtx(){
-    const t=(ans.tools||[]).map(i=>Q[1].opts[i][0]);
-    const has=n=>t.includes(n);
-    const cm=has('Filevine')?'Filevine':has('Clio')?'Clio':'your case management system';
-    const crm=has('Lawmatics')?'Lawmatics':cm;
-    return {list:t,cm,crm,phone:has('Quo (OpenPhone)'),airtable:has('Airtable')};
+    const t=(ans.tools||[]).map(i=>Qi('tools').opts[i][0]);
+    const has=n=>t.some(x=>x.startsWith(n));
+    const sys=has('Clio')?'your case management system':has('A CRM')?'your CRM':has('Airtable')?'Airtable':'one shared system';
+    return {list:t,sys,w:noun(),phone:has('Quo'),airtable:has('Airtable'),chat:has('Slack')};
   }
 
   function score(){
-    const vol=Q[2].opts[ans.volume][1];       // 0..3
-    const painArea=Q[9].opts[ans.pain][1];
+    const vol=Qi('volume').opts[ans.volume][1];       // 0..3
+    const painArea=Qi('pain').opts[ans.pain][1];
     const rows=Object.keys(AREAS).map(k=>{
       const q=Q.find(x=>x.area===k),p=q.opts[ans[q.id]][1];
       let w=p;
@@ -129,10 +143,11 @@
     const summary=[
       'Automation assessment results',
       `Score: ${s.ready}/100 (${lbl})`,
-      `Firm size: ${Q[0].opts[ans.size][0]}`,
-      `New inquiries per week: ${Q[2].opts[ans.volume][0]}`,
+      `Industry: ${Qi('industry').opts[ans.industry][0]}`,
+      `Team size: ${Qi('size').opts[ans.size][0]}`,
+      `New leads per week: ${Qi('volume').opts[ans.volume][0]}`,
       `Tools: ${t.list.join(', ')||'not given'}`,
-      `Biggest cost: ${Q[9].opts[ans.pain][0]}`,
+      `Biggest cost: ${Qi('pain').opts[ans.pain][0]}`,
       `Estimated staff time on these steps: about ${hrs} hours a week`,
       'Top areas:',...top.map((r,i)=>`${i+1}. ${AREAS[r.k].name}`)
     ].join('\n');
@@ -165,8 +180,8 @@
     if(send)send.addEventListener('click',()=>{
       send.disabled=true;send.textContent='Sending…';
       fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({score:s.ready,band:lbl,hours:hrs,size:Q[0].opts[ans.size][0],volume:Q[2].opts[ans.volume][0],
-          tools:t.list,pain:Q[9].opts[ans.pain][0],top:top.map(r=>AREAS[r.k].name),answers:ans})})
+        body:JSON.stringify({score:s.ready,industry:Qi('industry').opts[ans.industry][0],band:lbl,hours:hrs,size:Qi('size').opts[ans.size][0],volume:Qi('volume').opts[ans.volume][0],
+          tools:t.list,pain:Qi('pain').opts[ans.pain][0],top:top.map(r=>AREAS[r.k].name),answers:ans})})
         .then(r=>{if(!r.ok)throw 0;send.textContent='Sent';live.textContent='Results sent';})
         .catch(()=>{send.disabled=false;send.textContent='Try again';live.textContent='Could not send. Use the email button instead.';});
     });
