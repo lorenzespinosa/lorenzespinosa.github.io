@@ -19,6 +19,8 @@ Work typically involves existing tools, APIs and webhooks, input validation, err
 - [Law firm automation](https://lorenzespinosa.com/law-firm-automation/): intake, follow-up and case-stage workflows around Clio, Filevine, Lawmatics and Quo.
 - [n8n consulting](https://lorenzespinosa.com/n8n-consultant/): n8n builds, audits, fixes, self-hosting and support.
 - [Clio integrations](https://lorenzespinosa.com/clio-integrations/): connecting Clio to intake, phone, Microsoft 365, documents and accounting. Not a Clio Certified Consultant.
+## Tools page
+- [Tools](https://lorenzespinosa.com/tools/): free browser-based utilities I use day to day. Lists Universal File Converter, a third-party tool built by someone else, not my work.
 ## Public code examples
 [n8n-lint](https://github.com/lorenzespinosa/n8n-lint) is a JavaScript CLI for static checks on n8n workflow JSON before import. It can flag likely exposed credential strings, structural problems and common mistakes for review. It cannot prove that a workflow will be secure, compliant or successful after deployment. The repository is a code example, not evidence of confidential client systems or results. Also public as code examples only: [n8n-audit](https://github.com/lorenzespinosa/n8n-audit), [n8n-antipatterns](https://github.com/lorenzespinosa/n8n-antipatterns), [n8n-error-handling-pattern](https://github.com/lorenzespinosa/n8n-error-handling-pattern) and [airtable-automation-toolkit](https://github.com/lorenzespinosa/airtable-automation-toolkit).
 
