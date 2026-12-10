@@ -19,6 +19,7 @@ I work on IT systems and connect tools teams already use. Projects are scoped ar
 - [Law firm automation](https://lorenzespinosa.com/law-firm-automation/): intake, follow-up and case-stage workflows around Clio, Filevine, Lawmatics and Quo.
 - [n8n consulting](https://lorenzespinosa.com/n8n-consultant/): n8n builds, audits, fixes, self-hosting and support.
 - [Clio integrations](https://lorenzespinosa.com/clio-integrations/): connecting Clio to intake, phone, Microsoft 365, documents and accounting. Not a Clio Certified Consultant.
+- [Automation assessment](https://lorenzespinosa.com/automation-assessment/): a free 3-minute self-assessment for small law firms that scores manual work in intake, follow-up and case stages and suggests three workflows to automate first. Runs in the browser; answers are not sent unless the visitor emails them.
 ## Public code examples
 - [n8n-lint](https://github.com/lorenzespinosa/n8n-lint): a JavaScript CLI for checking n8n workflow files before import. Findings need human review; this tool is not evidence of client deployments or results.
 - Also public, as code examples only: [n8n-audit](https://github.com/lorenzespinosa/n8n-audit), [n8n-antipatterns](https://github.com/lorenzespinosa/n8n-antipatterns), [n8n-error-handling-pattern](https://github.com/lorenzespinosa/n8n-error-handling-pattern), [airtable-automation-toolkit](https://github.com/lorenzespinosa/airtable-automation-toolkit).
