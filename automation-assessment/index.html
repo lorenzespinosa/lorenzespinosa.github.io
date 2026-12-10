@@ -143,7 +143,7 @@
 <main id="content" class="post-main">
 <div class="wrap">
 <article class="post-body prose" id="main-content">
-<div class="assess" id="assess" aria-labelledby="as-label">
+<div class="assess" id="assess" role="group" aria-labelledby="as-label">
   <div class="as-top">
     <span class="as-count" id="as-label">Question 1 of 11</span>
     <div class="as-bar" aria-hidden="true"><i></i></div>
@@ -251,6 +251,24 @@
     btn.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       applyTheme(next);
+    });
+  }
+
+  // Close the narrow section menu after navigation, on Escape, or on outside touch/click (as js/nav.js does).
+  var mobileNav = document.querySelector('.mobile-nav');
+  if (mobileNav) {
+    var summary = mobileNav.querySelector('summary');
+    mobileNav.querySelectorAll('.mobile-nav-panel a').forEach(function (a) {
+      a.addEventListener('click', function () { mobileNav.open = false; });
+    });
+    mobileNav.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mobileNav.open) { mobileNav.open = false; summary.focus(); }
+    });
+    mobileNav.addEventListener('focusout', function (e) {
+      if (mobileNav.open && !mobileNav.contains(e.relatedTarget)) mobileNav.open = false;
+    });
+    document.addEventListener('pointerdown', function (e) {
+      if (mobileNav.open && !mobileNav.contains(e.target)) mobileNav.open = false;
     });
   }
 })();

@@ -3,6 +3,7 @@
 (function(){
   'use strict';
   const WEBHOOK_URL=''; // optional: https://<your-n8n>/webhook/assessment
+  const SEND_TIMEOUT_MS=10000;
   const EMAIL='renzespinosa13@gmail.com';
 
   const root=document.getElementById('assess');
@@ -20,25 +21,27 @@
   ];
   const noun=()=>IND[ans.industry===undefined?6:ans.industry][1];
 
-  // Each option carries pain points (0 none, 3 high) for the area the question measures.
+  // Each option carries pain points (0 none, 3 high) for the area the question measures; null = not applicable, not scored.
+  const NA=['Not applicable',null];
   const Q=[
     {id:'industry',area:null,q:'What kind of business is it?',opts:IND.map(i=>[i[0]])},
     {id:'size',area:null,q:'How many people are on the team?',opts:[['Just me',0],['2 to 5',0],['6 to 20',0],['21 or more',0]]},
     {id:'tools',area:null,multi:true,q:'Which tools do you use today?',hint:'Pick all that apply.',
-      opts:[['Microsoft 365'],['Google Workspace'],['A CRM (HubSpot, Salesforce or similar)'],['Clio, Filevine or Lawmatics'],['Airtable'],['Quo (OpenPhone) or another business phone'],['Slack or Teams'],['Mostly spreadsheets and email']]},
+      opts:[['Microsoft 365'],['Google Workspace'],['A CRM (HubSpot, Salesforce or similar)'],['Clio, Filevine or Lawmatics'],['Airtable'],['Quo (OpenPhone) or another business phone'],['Slack or Teams'],['Mostly spreadsheets and email'],['None of these','only'],['Other','only']]}, // 'only' = cannot be combined
     {id:'volume',area:null,q:()=>`About how many new ${noun().lead==='inquiry'?'inquiries':noun().lead+'s'} come in each week?`,opts:[['Fewer than 5',0],['5 to 20',1],['20 to 50',2],['More than 50',3]]},
     {id:'intake',area:'intake',q:()=>`How does a new ${noun().lead} get into your CRM or main system?`,
-      opts:[['Someone types it in by hand',3],['A form creates part of it, staff finish the rest',2],['Mostly automatic, with some cleanup',1],['Fully automatic, checked for duplicates',0]]},
-    {id:'speed',area:'speed',q:()=>`How quickly does a new ${noun().lead} usually get a first reply?`,
-      opts:[['Within 15 minutes',0],['Within a few hours',1],['Same or next business day',2],['It depends who sees it',3]]},
+      opts:[['Someone types it in by hand',3],['A form creates part of it, staff finish the rest',2],['Mostly automatic, with some cleanup',1],['Fully automatic, checked for duplicates',0],NA]},
+    {id:'speed',area:null, // informational only: elapsed reply time is not manual work, so it is not scored
+      q:()=>`How quickly does a new ${noun().lead} usually get a first reply?`,
+      opts:[['Within 15 minutes'],['Within a few hours'],['Same or next business day'],['It depends who sees it']]},
     {id:'stage',area:'stage',q:()=>`When a ${noun().rec} moves to its next step, how are the next tasks created?`,
-      opts:[['From memory',3],['From a checklist, by hand',2],['From templates someone applies',1],['Automatically',0]]},
+      opts:[['From memory',3],['From a checklist, by hand',2],['From templates someone applies',1],['Automatically',0],NA]},
     {id:'comms',area:'comms',q:()=>`Are calls, texts and emails logged against the right ${noun().cust} or ${noun().rec}?`,
-      opts:[['Rarely',3],['Sometimes, by hand',2],['Always, by hand',1],['Automatically',0]]},
+      opts:[['Rarely',3],['Sometimes, by hand',2],['Always, by hand',1],['Automatically',0],NA]},
     {id:'docs',area:'docs',q:()=>`How do you collect documents, forms or details from ${noun().cust}s?`,
-      opts:[['Whoever remembers chases them',3],['Calendar reminders for staff',2],['Templates, sent by hand',1],['Automatic requests and reminders',0]]},
+      opts:[['Whoever remembers chases them',3],['Calendar reminders for staff',2],['Templates, sent by hand',1],['Automatic requests and reminders',0],NA]},
     {id:'report',area:'report',q:()=>`How do you see new ${noun().lead==='inquiry'?'inquiries':noun().lead+'s'}, open tasks and stuck ${noun().rec}s?`,
-      opts:[['We don’t have one view',3],['A spreadsheet someone updates',2],['Built-in reports, run by hand',1],['A live dashboard',0]]},
+      opts:[['We don’t have one view',3],['A spreadsheet someone updates',2],['Built-in reports, run by hand',1],['A live dashboard',0],NA]},
     {id:'pain',area:null,q:'Which of these costs you the most right now?',
       opts:[['Leads slipping through','intake'],['Slow first replies','speed'],['Missed next steps','stage'],['Conversations not on file','comms'],['Chasing people for documents','docs'],['Not knowing what’s stuck','report']]}
   ];
@@ -48,8 +51,6 @@
   const AREAS={
     intake:{name:'Lead and request intake',hrs:[0,1,2.5,4],
       fix:t=>`Send web forms, calls and emails straight into ${t.sys} as a contact and ${t.w.rec}, with required fields checked and duplicates caught before saving.`},
-    speed:{name:'First reply to new leads',hrs:[0,.5,1.5,2.5],
-      fix:t=>`Reply to every new ${t.w.lead} within minutes${t.phone?' by text and email':' by email'}, and alert the right person, so nothing waits in one inbox.`},
     stage:{name:'Handoffs between steps',hrs:[0,1,2,3.5],
       fix:t=>`When a ${t.w.rec} moves to its next step in ${t.sys}, create the next tasks, deadlines and notifications for the people who own them${t.chat?', with an alert in your team chat':''}.`},
     comms:{name:'Call, text and email records',hrs:[0,.5,1.5,2.5],
@@ -88,7 +89,11 @@
   }
   body.addEventListener('change',e=>{
     const q=Q[step],i=+e.target.value;
-    if(q.multi){ans[q.id]=[...body.querySelectorAll('input:checked')].map(x=>+x.value);}
+    if(q.multi){
+      const only=x=>q.opts[+x.value][1]==='only';
+      if(e.target.checked)body.querySelectorAll('input').forEach(x=>{if(x!==e.target&&(only(x)||only(e.target)))x.checked=false;});
+      ans[q.id]=[...body.querySelectorAll('input:checked')].map(x=>+x.value);
+    }
     else ans[q.id]=i;
     sync();
   });
@@ -103,26 +108,25 @@
     const t=(ans.tools||[]).map(i=>Qi('tools').opts[i][0]);
     const has=n=>t.some(x=>x.startsWith(n));
     const sys=has('Clio')?'your case management system':has('A CRM')?'your CRM':has('Airtable')?'Airtable':'one shared system';
-    return {list:t,sys,w:noun(),phone:has('Quo'),airtable:has('Airtable'),chat:has('Slack')};
+    return {list:t,sys,w:noun(),airtable:has('Airtable'),chat:has('Slack')};
   }
 
   function score(){
     const vol=Qi('volume').opts[ans.volume][1];       // 0..3
     const painArea=Qi('pain').opts[ans.pain][1];
-    const rows=Object.keys(AREAS).map(k=>{
-      const q=Q.find(x=>x.area===k),p=q.opts[ans[q.id]][1];
+    const points=k=>{const q=Q.find(x=>x.area===k);return q.opts[ans[q.id]][1];};
+    const rows=Object.keys(AREAS).filter(k=>points(k)!==null).map(k=>{
+      const p=points(k);
       let w=p;
-      if(k==='intake'||k==='speed')w+=p?vol*.5:0;    // lead volume amplifies intake gaps
+      if(k==='intake')w+=p?vol*.5:0;                 // lead volume amplifies intake gaps
       if(k===painArea)w+=p?1:.5;                      // what they feel most
-      // rough weekly staff hours tied up, scaled by lead volume for intake/speed
-      let hrs=AREAS[k].hrs[p]*((k==='intake'||k==='speed')?[.5,1,2,3][vol]:1);
-      const sizeMul=[.6,1,1.6,2.4][ans.size];
-      if(k!=='intake'&&k!=='speed')hrs*=sizeMul;
+      // rough weekly staff hours tied up: intake scales with lead volume, the rest with team size
+      const hrs=AREAS[k].hrs[p]*(k==='intake'?[.5,1,2,3][vol]:[.6,1,1.6,2.4][ans.size]);
       return {k,p,w,hrs};
     });
     rows.sort((a,b)=>b.w-a.w||b.hrs-a.hrs);
-    const total=rows.reduce((s,r)=>s+r.p,0);          // 0..18
-    const ready=Math.round(100-total/18*100);
+    const total=rows.reduce((s,r)=>s+r.p,0);
+    const ready=rows.length?Math.round(100-total/(rows.length*3)*100):100;
     const hrs=rows.reduce((s,r)=>s+r.hrs,0);
     return {rows,ready,hrs};
   }
@@ -167,23 +171,47 @@
       <button type="button" class="btn btn-ghost" data-copy>Copy summary</button>
       <button type="button" class="btn btn-ghost" data-restart>Start over</button>
     </div>
+    <div class="as-copy" hidden>
+      <p class="as-copy-msg">Couldn’t copy automatically. Select the text below and copy it.</p>
+      <textarea readonly rows="10" aria-label="Assessment summary"></textarea>
+    </div>
     <p class="cta-micro">The email opens in your own mail app with your answers filled in, so you can edit it before sending. Nothing leaves this page until you send it.</p>`;
     live.textContent=`Your score is ${s.ready} out of 100, ${lbl}.`;
     const h=body.querySelector('.as-res');h.setAttribute('tabindex','-1');h.focus();
-    body.querySelector('[data-copy]').addEventListener('click',e=>{
-      navigator.clipboard.writeText(summary).then(()=>{e.target.textContent='Copied';live.textContent='Summary copied';});
+    const copy=body.querySelector('[data-copy]'),box=body.querySelector('.as-copy'),area=body.querySelector('.as-copy textarea');
+    const copied=()=>{box.hidden=true;area.value='';copy.textContent='Copied';live.textContent='Summary copied';};
+    // Older route: copy from a selected textarea. If that fails too, it stays on screen to copy by hand.
+    const copyByHand=()=>{
+      box.hidden=false;area.value=summary;area.focus();area.select();
+      let ok=false;
+      try{ok=document.execCommand('copy');}catch(_){ok=false;}
+      if(ok){copied();copy.focus();}
+      else{copy.textContent='Copy summary';live.textContent='Could not copy automatically. Select the summary text and copy it.';}
+    };
+    copy.addEventListener('click',async()=>{
+      // A missing clipboard API throws here too, so both cases reach the fallback.
+      try{await navigator.clipboard.writeText(summary);copied();}
+      catch(_){copyByHand();}
     });
     body.querySelector('[data-restart]').addEventListener('click',()=>{
       for(const k in ans)delete ans[k];step=0;root.querySelector('.as-nav').hidden=false;render();body.querySelector('legend').focus();
     });
     const send=body.querySelector('[data-send]');
-    if(send)send.addEventListener('click',()=>{
+    if(send)send.addEventListener('click',async()=>{
       send.disabled=true;send.textContent='Sending…';
-      fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({score:s.ready,industry:Qi('industry').opts[ans.industry][0],band:lbl,hours:hrs,size:Qi('size').opts[ans.size][0],volume:Qi('volume').opts[ans.volume][0],
-          tools:t.list,pain:Qi('pain').opts[ans.pain][0],top:top.map(r=>AREAS[r.k].name),answers:ans})})
-        .then(r=>{if(!r.ok)throw 0;send.textContent='Sent';live.textContent='Results sent';})
-        .catch(()=>{send.disabled=false;send.textContent='Try again';live.textContent='Could not send. Use the email button instead.';});
+      let abort,timer;
+      try{
+        abort=new AbortController();timer=setTimeout(()=>abort.abort(),SEND_TIMEOUT_MS);
+        const r=await fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},signal:abort.signal,
+          body:JSON.stringify({score:s.ready,industry:Qi('industry').opts[ans.industry][0],band:lbl,hours:hrs,size:Qi('size').opts[ans.size][0],volume:Qi('volume').opts[ans.volume][0],
+            tools:t.list,pain:Qi('pain').opts[ans.pain][0],top:top.map(r=>AREAS[r.k].name),answers:ans})});
+        if(!r.ok)throw 0;
+        send.textContent='Sent';live.textContent='Results sent';
+      }catch(_){
+        send.disabled=false;send.textContent='Try again';live.textContent='Could not send. Use the email button instead.';
+      }finally{
+        if(timer!==undefined)clearTimeout(timer);
+      }
     });
   }
 
