@@ -68,10 +68,27 @@
 
   function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
+  function focusAndReveal(el){
+    el.focus({preventScroll:true});
+    if(typeof window==='undefined')return;
+    const nav=document.querySelector('.site-nav');
+    const navRect=nav?nav.getBoundingClientRect():null;
+    document.documentElement.style.scrollPaddingTop=`${(navRect?navRect.height:0)+12}px`;
+    const viewport=window.visualViewport;
+    const visibleTop=viewport?viewport.offsetTop:0;
+    const visibleBottom=visibleTop+(viewport?viewport.height:window.innerHeight);
+    const revealTop=Math.max(visibleTop,navRect?navRect.bottom:visibleTop)+12;
+    const r=el.getBoundingClientRect();
+    const available=Math.max(0,visibleBottom-revealTop);
+    if(r.top<revealTop||r.top>=visibleBottom||(r.height<=available&&r.bottom>visibleBottom)){
+      el.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
+    }
+  }
+
   function render(){
     const q=Q[step];
     count.textContent=`Question ${step+1} of ${Q.length}`;
-    bar.style.width=((step)/Q.length*100)+'%';
+    bar.style.transform=`scaleX(${step/Q.length})`;
     const type=q.multi?'checkbox':'radio';
     const cur=ans[q.id];
     body.innerHTML=`<fieldset class="as-q"><legend><span class="as-qt">${esc(txt(q.q))}</span>${q.hint?`<span class="as-hint">${esc(q.hint)}</span>`:''}</legend>
@@ -99,10 +116,10 @@
   });
   next.addEventListener('click',()=>{
     if(next.disabled)return;
-    if(step<Q.length-1){step++;render();body.querySelector('legend').focus();}
+    if(step<Q.length-1){step++;render();focusAndReveal(body.querySelector('legend'));}
     else results();
   });
-  back.addEventListener('click',()=>{if(step>0){step--;render();body.querySelector('legend').focus();}});
+  back.addEventListener('click',()=>{if(step>0){step--;render();focusAndReveal(body.querySelector('legend'));}});
 
   function toolCtx(){
     const t=(ans.tools||[]).map(i=>Qi('tools').opts[i][0]);
@@ -141,7 +158,7 @@
     const t=toolCtx(),s=score(),[lbl,txt]=band(s.ready);
     const top=s.rows.filter(r=>r.p>0).slice(0,3);
     const hrs=Math.max(0,Math.round(s.hrs));
-    bar.style.width='100%';
+    bar.style.transform='scaleX(1)';
     count.textContent='Your results';
     root.querySelector('.as-nav').hidden=true;
     const summary=[
@@ -158,13 +175,12 @@
     const mailBody=`Hi Lorenz,\n\nI took the automation assessment on your site.\n\n${summary}\n\nThe process I'd like to improve first: ${top[0]?AREAS[top[0].k].name:''}\nSystems/tools involved: ${t.list.join(', ')}\nTimeline:\n\nPlease keep this initial message general and leave out client names, matter details, or confidential information.\n`;
     const mail=`mailto:${EMAIL}?subject=${encodeURIComponent('Automation assessment: '+s.ready+'/100')}&body=${encodeURIComponent(mailBody)}`;
 
+    // Recommendation text is escaped above; scores and band copy are local constants.
     body.innerHTML=`<div class="as-res">
       <div class="as-score"><span class="as-num">${s.ready}</span><span class="as-of">/100</span></div>
       <div><p class="as-band">${lbl}</p><p class="as-txt">${txt}</p></div>
     </div>
     ${hrs?`<p class="as-hrs">These steps likely tie up <b>about ${hrs} staff hours a week</b>. This is a rough planning estimate from your answers, not a promise of savings.</p>`:''}
-    ${top.length?`<h3 class="as-h">Where I'd start</h3><ol class="as-recs">${top.map(r=>`<li><b>${esc(AREAS[r.k].name)}</b><span>${esc(AREAS[r.k].fix(t))}</span></li>`).join('')}</ol>`
-      :`<p class="as-txt">No obvious gaps from these answers. A review of your exceptions and failure handling is the usual next step.</p>`}
     <div class="as-cta">
       <a class="btn btn-primary" href="${mail}">Send me your results</a>
       ${WEBHOOK_URL?'<button type="button" class="btn btn-ghost" data-send>Send without email</button>':''}
@@ -175,9 +191,11 @@
       <p class="as-copy-msg">Couldn’t copy automatically. Select the text below and copy it.</p>
       <textarea readonly rows="10" aria-label="Assessment summary"></textarea>
     </div>
-    <p class="cta-micro">The email opens in your own mail app with your answers filled in, so you can edit it before sending. Nothing leaves this page until you send it.</p>`;
+    <p class="cta-micro">The email opens in your own mail app with your answers filled in, so you can edit it before sending. Nothing leaves this page until you send it.</p>
+    ${top.length?`<h3 class="as-h">Where I'd start</h3><ol class="as-recs">${top.map(r=>`<li><b>${esc(AREAS[r.k].name)}</b><span>${esc(AREAS[r.k].fix(t))}</span></li>`).join('')}</ol>`
+      :`<p class="as-txt">No obvious gaps from these answers. A review of your exceptions and failure handling is the usual next step.</p>`}`;
     live.textContent=`Your score is ${s.ready} out of 100, ${lbl}.`;
-    const h=body.querySelector('.as-res');h.setAttribute('tabindex','-1');h.focus();
+    const h=body.querySelector('.as-res');h.setAttribute('tabindex','-1');focusAndReveal(h);
     const copy=body.querySelector('[data-copy]'),box=body.querySelector('.as-copy'),area=body.querySelector('.as-copy textarea');
     const copied=()=>{box.hidden=true;area.value='';copy.textContent='Copied';live.textContent='Summary copied';};
     // Older route: copy from a selected textarea. If that fails too, it stays on screen to copy by hand.
@@ -194,7 +212,7 @@
       catch(_){copyByHand();}
     });
     body.querySelector('[data-restart]').addEventListener('click',()=>{
-      for(const k in ans)delete ans[k];step=0;root.querySelector('.as-nav').hidden=false;render();body.querySelector('legend').focus();
+      for(const k in ans)delete ans[k];step=0;root.querySelector('.as-nav').hidden=false;render();focusAndReveal(body.querySelector('legend'));
     });
     const send=body.querySelector('[data-send]');
     if(send)send.addEventListener('click',async()=>{

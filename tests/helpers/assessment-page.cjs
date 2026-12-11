@@ -5,7 +5,8 @@ const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert');
 
-const SOURCE = fs.readFileSync(path.join(__dirname, '../../js/assessment.js'), 'utf8');
+const ROOT = process.env.SITE_ROOT || path.join(__dirname, '../..');
+const SOURCE = fs.readFileSync(path.join(ROOT, 'js/assessment.js'), 'utf8');
 
 function element(extra = {}) {
   const listeners = {};
@@ -13,14 +14,16 @@ function element(extra = {}) {
     textContent: '', hidden: false, disabled: false, value: '', style: {}, attrs: {}, ...extra,
     addEventListener(type, fn) { (listeners[type] ||= []).push(fn); },
     setAttribute(k, v) { this.attrs[k] = v; },
-    focus() { this.focused = true; },
+    focus(options) { this.focused = true; this.focusOptions = options; },
+    getBoundingClientRect() { return this.rect || { top: 200, bottom: 250, height: 50 }; },
+    scrollIntoView(options) { this.scrollOptions = options; if (this.scrollHandler) this.scrollHandler(this, options); },
     select() { this.selected = true; },
     fire(type, event = {}) { return (listeners[type] || []).map(fn => fn({ target: this, ...event })); },
   };
 }
 
 // The .as-body element: re-creates its queryable children each time innerHTML is assigned.
-function bodyElement() {
+function bodyElement(globals = {}) {
   let html = '', inputs = [], found = {};
   const body = element();
   Object.defineProperty(body, 'innerHTML', {
@@ -39,7 +42,7 @@ function bodyElement() {
   const initial = { '[data-copy]': 'Copy summary', '[data-send]': 'Send without email' };
   body.querySelector = sel => {
     if (!markers[sel] || !html.includes(markers[sel])) return null;
-    return (found[sel] ||= element({ textContent: initial[sel] || '', hidden: sel === '.as-copy' }));
+    return (found[sel] ||= element({ textContent: initial[sel] || '', hidden: sel === '.as-copy', rect: globals.rect, scrollHandler: globals.scrollHandler }));
   };
   body.querySelectorAll = sel => (sel === 'input:checked' ? inputs.filter(i => i.checked) : sel === 'input' ? inputs : []);
   Object.defineProperty(body, 'inputs', { get: () => inputs });
@@ -48,7 +51,7 @@ function bodyElement() {
 
 function loadAssessment({ globals = {}, webhookUrl } = {}) {
   const parts = {
-    '.as-body': bodyElement(), '.as-bar i': element(), '.as-count': element(),
+    '.as-body': bodyElement(globals), '.as-bar i': element(), '.as-count': element(),
     '[data-back]': element(), '[data-next]': element(), '.as-live': element(), '.as-nav': element(),
   };
   const root = { querySelector: sel => parts[sel] };
@@ -61,12 +64,14 @@ function loadAssessment({ globals = {}, webhookUrl } = {}) {
   }
   vm.runInNewContext(source, { navigator: {}, setTimeout, clearTimeout, AbortController, ...globals, document });
 
-  const body = parts['.as-body'], next = parts['[data-next]'];
+  const body = parts['.as-body'], next = parts['[data-next]'], back = parts['[data-back]'];
   const page = {
-    body, nextButton: next, live: parts['.as-live'],
+    body, nextButton: next, backButton: back, bar: parts['.as-bar i'], count: parts['.as-count'], live: parts['.as-live'],
     options: () => body.inputs.map(i => i.label),
     question: () => body.inputs[0] && body.inputs[0].name,
     checked: () => body.inputs.filter(i => i.checked).map(i => i.label),
+    setRect(rect) { globals.rect = rect; },
+    setScrollHandler(handler) { globals.scrollHandler = handler; },
     // Click one option by its visible label.
     pick(label) {
       const input = body.inputs.find(i => i.label === label);
@@ -76,6 +81,8 @@ function loadAssessment({ globals = {}, webhookUrl } = {}) {
       body.fire('change', { target: input });
     },
     next() { assert.strictEqual(next.disabled, false, `Next enabled on "${page.question()}"`); next.fire('click'); },
+    back() { back.fire('click'); },
+    restart() { body.querySelector('[data-restart]').fire('click'); },
     // Answer every question. `answers` maps question id to a label, label list, or option index.
     complete(answers = {}) {
       const all = { ...DEFAULTS, ...answers };

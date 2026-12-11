@@ -26,7 +26,7 @@
 .prose p{max-width:68ch}
 .prose h2{margin-top:var(--space-2xl);font-size:clamp(1.5rem,1.2vw + 1rem,2rem);max-width:none;line-height:1.2}
 .prose h3{margin-top:var(--space-xl)}
-.prose a:not(.btn){padding-block:2px;color:var(--color-accent);text-decoration:underline;text-decoration-color:color-mix(in oklab,var(--color-accent) 40%,transparent)}
+.prose a:not(.btn){padding-block:var(--space-3xs);color:var(--color-accent);text-decoration:underline;text-decoration-color:color-mix(in oklab,var(--color-accent) 40%,transparent)}
 .prose a:not(.btn):hover{text-decoration-color:var(--color-accent)}
 /* citation links ([1]): a 44 px target without taller lines; a pair grows outwards so the two targets do not meet */
 .prose a[href^="#"]{position:relative}

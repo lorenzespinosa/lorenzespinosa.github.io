@@ -81,7 +81,7 @@
 }
 </script>
 </head>
-<body>
+<body class="assessment-page">
 
 <a href="#content" class="skip">Skip to content</a>
 <div id="progress" aria-hidden="true"></div>
@@ -120,29 +120,29 @@
   </div>
 </nav>
 
-<header class="post-hero" id="top">
-  <div class="wrap">
+<main id="content" class="post-main assessment-main">
+<div class="wrap assessment-layout">
+<div class="assessment-context">
+<header class="assessment-intro" id="top">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page">Automation assessment</li></ol></nav>
+    <h1 class="post-title">How much of your business still runs by hand?</h1>
+    <p class="post-lede">Eleven quick questions about intake, follow-up and handoffs. You get a score, a rough estimate of the staff time involved, and the three workflows I would automate first for a business like yours.</p>
     <div class="post-meta">
       <span class="post-tag">Free tool</span>
       <span class="post-tag">Any industry</span>
       <span>About 3 minutes</span>
     </div>
-    <h1 class="post-title">How much of your business still runs by hand?</h1>
-    <p class="post-lede">Eleven quick questions about intake, follow-up and handoffs. You get a score, a rough estimate of the staff time involved, and the three workflows I would automate first for a business like yours.</p>
-    <div class="post-author">
-      <img src="../lorenz.webp" alt="Lorenz Espinosa" class="post-author-img" width="44" height="44" fetchpriority="high" decoding="async" />
-      <div>
-        <span class="post-author-name">Lorenz Leslie Espinosa</span>
-        <span class="post-author-role">IT Systems &amp; Automation Consultant</span>
-      </div>
-    </div>
-  </div>
 </header>
+<aside class="post-author">
+  <img src="../lorenz.webp" alt="Lorenz Espinosa" class="post-author-img" width="44" height="44" fetchpriority="high" decoding="async" />
+  <div>
+    <span class="post-author-name">Lorenz Leslie Espinosa</span>
+    <span class="post-author-role">IT Systems &amp; Automation Consultant</span>
+  </div>
+</aside>
+</div>
 
-<main id="content" class="post-main">
-<div class="wrap">
-<article class="post-body prose" id="main-content">
+<div class="assessment-workspace">
 <div class="assess" id="assess" role="group" aria-labelledby="as-label">
   <div class="as-top">
     <span class="as-count" id="as-label">Question 1 of 11</span>
@@ -156,12 +156,18 @@
   <p class="sr-only as-live" role="status" aria-live="polite"></p>
 </div>
 
-<div class="callout">
+<div class="callout assessment-privacy">
   <p><b>Private by default:</b> your answers stay in this browser. Nothing is sent unless you choose to email the results, and the questions never ask for customer names or confidential details.</p>
 </div>
+</div>
+</div>
 
+<div class="wrap assessment-support">
+<article class="post-body prose" id="main-content">
+<section class="assessment-score-note">
 <h2>How the score works</h2>
 <p>Each answer about intake, first replies, handoffs between steps, call and email records, document collection and reporting adds points for work that depends on someone remembering or retyping. Your lead volume and the problem you said costs the most decide which areas come first. The hours figure is a rough planning estimate, not a promise of savings.</p>
+</section>
 
 <div class="post-cta">
   <h3>Rather talk it through?</h3>
