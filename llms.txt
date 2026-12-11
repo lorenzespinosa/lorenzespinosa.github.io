@@ -16,6 +16,7 @@ I work on IT systems and connect tools teams already use. Projects are scoped ar
 
 
 ## Service pages
+- [AI consulting for small business](https://lorenzespinosa.com/small-business-ai-consultant/): choosing one workflow, deciding where rules or AI fit, human approval for consequential actions, sending only needed data, failure recovery, handover documentation and support by agreement.
 - [Law firm automation](https://lorenzespinosa.com/law-firm-automation/): intake, follow-up and case-stage workflows around Clio, Filevine, Lawmatics and Quo.
 - [n8n consulting](https://lorenzespinosa.com/n8n-consultant/): n8n builds, audits, fixes, self-hosting and support.
 - [Clio integrations](https://lorenzespinosa.com/clio-integrations/): connecting Clio to intake, phone, Microsoft 365, documents and accounting. Not a Clio Certified Consultant.
