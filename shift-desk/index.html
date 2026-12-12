@@ -214,6 +214,109 @@ dd { color: var(--color-ink) }
   button:active { transform: none }
   .packet { display: none }
 }
+
+/* Guided walkthrough: one message, one decision, one clear hand-off. */
+.walkthrough-wrap { max-width: 1100px }
+.intro { display: block; max-width: 880px; margin: var(--space-xl) auto var(--space-lg) }
+.intro h1 { font-size: var(--text-lead); letter-spacing: -.015em }
+.intro .lede {
+  max-width: 31ch; margin-top: var(--space-xs); font-family: var(--font-display);
+  font-size: clamp(1.9rem,3.2vw + .65rem,2.85rem); font-weight: var(--display-weight);
+  line-height: 1.12; letter-spacing: var(--tracking-display); text-wrap: balance;
+}
+.desk { max-width: 900px; margin-inline: auto }
+#ticket-detail { overflow: hidden; border-radius: 18px; box-shadow: 0 24px 70px -48px var(--color-ink) }
+.request { padding: var(--space-xl) var(--space-xl) var(--space-lg) }
+.step-line { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap }
+#step-count { color: var(--color-ink); font-size: var(--text-sm); font-weight: 600 }
+.sample-note { color: var(--color-muted); font-size: var(--text-sm) }
+.message { display: flex; align-items: flex-start; gap: var(--space-md); margin-top: var(--space-lg) }
+.message-mark {
+  display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px;
+  border-radius: 50%; background: var(--color-accent-soft); color: var(--action);
+}
+.message-mark svg { width: 22px; height: 22px }
+.message blockquote {
+  margin: 0; padding: var(--space-md) var(--space-lg); border-radius: 4px 18px 18px 18px;
+  background: var(--color-paper); font-size: clamp(1.45rem,2.4vw,2rem); line-height: 1.3;
+}
+.route { margin: var(--space-lg) 0 0; padding: var(--space-md) var(--space-md) var(--space-sm); border-radius: 12px; background: var(--color-paper) }
+.route::before { display: none }
+.horizontal { max-width: 720px; margin-inline: auto }
+.labels { grid-template-columns: repeat(3,minmax(0,1fr)); max-width: 720px; margin-inline: auto }
+.labels li { gap: 0 }
+.labels strong { font-family: var(--font-body); font-size: var(--text-md); letter-spacing: 0 }
+.labels #gate-state { color: var(--signal) }
+.diagram { stroke-width: 2 }
+.inbound { stroke: var(--action); stroke-width: 3 }
+.outbound { stroke: var(--out); stroke-width: 3 }
+.gate { color: var(--signal) }
+.decision { display: block; padding: 0 var(--space-xl) var(--space-xl); border: 0; background: var(--color-surface) }
+.verdict { max-width: 68ch }
+#ticket-status { color: var(--color-ink); font-size: clamp(1.5rem,2.4vw,2rem); line-height: 1.2 }
+#guidance { margin-top: var(--space-sm); font-size: var(--text-lead); line-height: 1.45 }
+#decision-actions, #completion-actions, #review-actions { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-lg) }
+#decision-actions .btn-primary, #completion-actions .btn-primary, #retry { min-width: 180px }
+#reject { margin-left: var(--space-xs) }
+#completion-actions { padding-top: var(--space-md); border-top: 1px solid var(--color-rule) }
+#retry { margin-top: var(--space-lg) }
+#checklist-section { margin: var(--space-lg) 0 0 }
+#checklist-heading { font-size: var(--text-lead) }
+#checklist { display: grid; gap: var(--space-xs) }
+.check-step { width: 100%; padding: var(--space-sm); border-radius: var(--radius-sm) }
+.examples { margin: var(--space-lg) auto; max-width: 900px }
+.example { border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-surface) }
+.supporting { max-width: 900px; margin: var(--space-xl) auto var(--space-2xl); border-top: 1px solid var(--color-rule) }
+.supporting > summary { display: flex; align-items: center; min-height: 56px; color: var(--color-muted); font-size: var(--text-md); font-weight: 600 }
+.supporting > summary:hover { color: var(--action) }
+.supporting-body { padding-top: var(--space-md) }
+.supporting .records { padding-inline: 0 }
+.supporting .tools { padding-inline: 0 }
+#studies { margin-block: var(--space-lg) 0 }
+#replay-note:not(:empty) { padding-inline: 0 }
+#replay-note:not(:empty) { margin: 0 var(--space-xl) var(--space-md) }
+@media (min-width: 68.8125em) and (max-width: 89.99em) and (min-height: 35em) {
+  :root { --gutter: var(--space-xl) }
+}
+@media (max-width: 58rem) {
+  .choices { display: none }
+  .picker { display: flex }
+  .request, .decision { padding-inline: var(--space-lg) }
+}
+@media (max-width: 44rem) {
+  .intro { margin: var(--space-md) auto }
+  .intro .lede { font-size: clamp(1.55rem,6vw,2rem); max-width: 28ch }
+  .request { padding: var(--space-md) var(--space-md) var(--space-sm) }
+  .decision { padding: 0 var(--space-md) var(--space-md) }
+  .step-line { gap: var(--space-2xs) var(--space-sm) }
+  .message { gap: var(--space-sm); margin-top: var(--space-md) }
+  .message-mark { flex-basis: 36px; width: 36px; height: 36px }
+  .message blockquote { padding: var(--space-sm) var(--space-md); font-size: var(--text-lg) }
+  #ticket-status { font-size: var(--text-title) }
+  #guidance { font-size: var(--text-md) }
+  .route { display: grid; grid-template-columns: 76px minmax(0,1fr); padding: var(--space-sm); }
+  .horizontal { display: none }
+  .vertical { display: block; width: 68px; height: 216px }
+  .labels { grid-template-columns: 1fr; grid-template-rows: repeat(3,1fr); min-height: 216px; text-align: left }
+  .labels li { padding-left: var(--space-xs) }
+  .labels strong { font-size: var(--text-md) }
+  #decision-actions, #completion-actions, #review-actions { align-items: stretch; flex-direction: column }
+  #decision-actions .btn, #completion-actions .btn, #retry, #review-actions .btn { width: 100% }
+  #reject, #replay { align-self: center; margin: 0 }
+  #completion-actions { padding-top: var(--space-sm) }
+  #replay-note:not(:empty) { margin-inline: var(--space-md) }
+  .supporting { margin-block: var(--space-lg) }
+  .supporting .records { grid-template-columns: 1fr }
+  #studies { grid-template-columns: 1fr }
+}
+@media (max-width: 22rem) {
+  .intro { margin-block: var(--space-sm) }
+  .intro .lede { font-size: 1.5rem; line-height: 1.1 }
+  .request { padding-top: var(--space-sm) }
+  .message { margin-top: var(--space-sm) }
+  .message blockquote { font-size: 1.2rem }
+  #decision-actions { margin-top: var(--space-md) }
+}
   </style>
 </head>
 <body>
@@ -255,43 +358,48 @@ dd { color: var(--color-ink) }
   </div>
 </nav>
 
-  <main class="wrap" id="main" tabindex="-1">
+  <main class="wrap walkthrough-wrap" id="main" tabindex="-1">
     <header class="intro">
       <div>
         <h1>Shift Desk</h1>
-        <p class="lede">Route a fictional request. Nothing is sent or changed outside this demo.</p>
+        <p class="lede">Shift Desk gets each request to the right person so it doesn’t get lost in a busy inbox.</p>
       </div>
-      <a href="#studies">Case studies</a>
     </header>
-    <h2 class="sr-only" id="task">Review the suggested team.</h2>
+    <h2 class="sr-only" id="task">A guided sample request.</h2>
+    <p class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></p>
     <noscript>Enable JavaScript to route a sample request offline, or read the case studies below.</noscript>
     <div class="desk" id="desk" hidden>
-      <section class="examples" id="queue-ticket" tabindex="-1" aria-label="Examples" aria-describedby="switch-note">
+      <section class="examples" id="queue-ticket" tabindex="-1" aria-label="More examples" aria-describedby="switch-note" hidden>
         <div class="choices">
-          <h3 class="sr-only" id="queue-heading">Examples</h3>
+          <h3 class="sr-only" id="queue-heading">More examples</h3>
           <button type="button" class="example" data-example="routing"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7V5a2 2 0 0 1 2-2h5l3 4h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7h10"/></svg>Folder access<small>Review a suggestion</small></button>
-          <button type="button" class="example" data-example="email"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17H5zM9 2h6v4H9zm0 10 2 2 4-5m-6 8h6"/></svg>New starter<small>Check two steps</small></button>
-          <button type="button" class="example" data-example="failure"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8.5 8.5 0 1 1 0 7M4 4v5h5m3-1v5m0 3v.1"/></svg>Lost confirmation<small>Avoid a duplicate</small></button>
-          <button type="button" class="example" data-example="review"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6 4V4a1 1 0 0 1 1-1zm6 5c0-3 5-3 5 0 0 2-3 2-3 4m0 2v.1"/></svg>Unclear request<small>Pick a team yourself</small></button>
+          <button type="button" class="example" data-example="email"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17H5zM9 2h6v4H9zm0 10 2 2 4-5m-6 8h6"/></svg>New hire<small>Check two steps</small></button>
+          <button type="button" class="example" data-example="failure"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8.5 8.5 0 1 1 0 7M4 4v5h5m3-1v5m0 3v.1"/></svg>Lost confirmation<small>Try again without a duplicate</small></button>
+          <button type="button" class="example" data-example="review"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6 4V4a1 1 0 0 1 1-1zm6 5c0-3 5-3 5 0 0 2-3 2-3 4m0 2v.1"/></svg>Unclear request<small>Choose a team yourself</small></button>
         </div>
         <label class="picker">Example
           <select id="example-select" name="example" aria-describedby="switch-note">
             <option value="routing">Folder access</option>
-            <option value="email">New starter</option>
+            <option value="email">New hire</option>
             <option value="failure">Lost confirmation</option>
             <option value="review">Unclear request</option>
           </select>
         </label>
-        <p class="meta sr-only" id="switch-note">Switch examples to start fresh.</p>
+        <p class="meta sr-only" id="switch-note">Choose another sample request to start fresh.</p>
       </section>
-      <article id="ticket-detail" aria-labelledby="ticket-subject">
+      <article id="ticket-detail" data-step="1" data-status="pending" aria-labelledby="ticket-status">
         <section class="request">
-          <div class="row">
-            <h2 id="ticket-subject" tabindex="-1"></h2>
-            <p class="meta priority"><strong id="ticket-priority"></strong> <span id="priority-reason"></span></p>
+          <div class="step-line">
+            <span id="step-count">Step 1 of 3</span>
+            <span class="sample-note">Sample request. Nothing is sent.</span>
           </div>
-          <blockquote>“<span id="ticket-body"></span>”</blockquote>
-          <div class="route">
+          <h2 class="sr-only" id="ticket-subject" tabindex="-1"></h2>
+          <p class="meta priority sr-only"><strong id="ticket-priority"></strong> <span id="priority-reason"></span></p>
+          <div class="message">
+            <span class="message-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/></svg></span>
+            <blockquote>“<span id="ticket-body">Can I open the shared folder?</span>”</blockquote>
+          </div>
+          <div class="route" id="route" hidden>
             <svg width="0" height="0" aria-hidden="true" style="position:absolute">
               <defs>
                 <linearGradient id="steel" x2="0" y2="1">
@@ -311,128 +419,120 @@ dd { color: var(--color-ink) }
                   <path d="M9-39v14a3 3 0 0 0 3 3h14M-14-8h25M-14 3h28M-14 14H2"/>
                 </g>
                 <g id="entry">
-                  <use href="#paper" transform="translate(-12 4) rotate(-16)" opacity=".45"/>
-                  <use href="#paper" transform="translate(-6 2) rotate(-8)" opacity=".78"/>
                   <use href="#paper"/>
                   <circle cx="22" cy="28" r="15" fill="var(--action)"/>
                   <path d="m15 28 5 5 9-10" stroke="var(--color-surface)" stroke-width="3.5"/>
                 </g>
-                <g id="router">
-                  <path d="m-54 0 54 32L54 0v16L0 49l-54-33Z" fill="var(--color-surface)"/>
-                  <path d="m-54 0 54-33L54 0 0 33Z" fill="url(#steel)"/>
-                  <path d="m-44 14 34 21m01-4 13 7m8-2 6-4m6-4 6-4" opacity=".7"/>
-                  <path d="m-54-13 54-33 54 33L0 20Z" fill="url(#steel)"/>
-                  <g transform="translate(-51 -30) scale(.6)" fill="none" stroke-width="3.5">
-                    <path opacity=".45" d="M37 28h18c18 0 12-20 32-20h46M37 28h96M55 28c18 0 12 20 32 20h46"/>
-                    <path id="track" stroke="var(--color-ink)" style="stroke-width:5"/>
-                  </g>
-                </g>
                 <g id="dial">
                   <circle r="90" fill="url(#halo)" stroke="none"/>
-                  <circle r="62" opacity=".35" stroke-width="1"/>
                   <circle r="54" stroke-width="5" stroke-dasharray="1 7.48" opacity=".7"/>
                   <circle r="46" fill="url(#brass)" stroke-width="3"/>
                   <circle r="39" opacity=".45" stroke-width="1"/>
-                  <path d="M-4-62h8l-4 6ZM-4 62h8l-4-6Z" fill="currentColor"/>
                 </g>
                 <g id="inbox" fill="url(#steel)">
                   <path d="M-44 9l16-38h56L44 9v26h-88Z"/>
                   <path d="M-44 9h25l6 11h26l6-11h25M-37 43h74"/>
                 </g>
                 <g id="slip">
-                  <path d="M-22 1v-46h44V1l-7-4-8 4-7-4-7 4-8-4Z" fill="var(--pass-light)"/>
+                  <path d="M-22 1v-46h44V1l-7-4-8 4-7-4-8-4Z" fill="var(--pass-light)"/>
                   <path d="m-10-24 7 7 14-15" stroke-width="4"/>
                 </g>
                 <path id="arrow" d="m-5-6 6 6-6 6" stroke-width="3"/>
               </defs>
             </svg>
-            <svg class="diagram horizontal" viewBox="0 0 1000 166" aria-hidden="true">
-              <path class="wires" d="M156 91h34c38 0 29-27 66-27h26c31 0 27 27 57 27M190 91c38 0 29 27 66 27h26c31 0 27-27 57-27M420 91h17c30 0 28-20 58-20h62M437 91c30 0 28 20 58 20h62" opacity=".45"/>
-              <path class="inbound" d="M152 91H563"/>
-              <use href="#arrow" x="242" y="91"/>
-              <use href="#arrow" x="514" y="91"/>
-              <path class="outbound" d="M687 91H823"/>
-              <use href="#arrow" x="789" y="91" stroke="var(--out)"/>
+            <svg class="diagram horizontal" viewBox="0 0 760 120" aria-hidden="true">
+              <path class="inbound" d="M126 60H320"/>
+              <use href="#arrow" x="258" y="60"/>
+              <path class="outbound" d="M440 60H634"/>
+              <use href="#arrow" x="570" y="60" stroke="var(--out)"/>
               <g class="return">
-                <path class="loop" d="M927 91h12q24 0 24-24V45q0-24-24-24H745q-24 0-24 24v22q0 24 24 24H823"/>
-                <use class="done" href="#arrow" transform="translate(838 21) rotate(180)"/>
-                <g class="lost" transform="translate(838 21)">
+                <path class="loop" d="M714 60h12q24 0 24-24V30q0-24-24-24H638q-24 0-24 24v12q0 24 24 24h28"/>
+                <use class="done" href="#arrow" transform="translate(676 6) rotate(180)"/>
+                <g class="lost" transform="translate(676 6)">
                   <circle r="12" fill="var(--color-surface)"/>
                   <path d="m-4-4 8 8m-8 0 8-8"/>
                 </g>
-                <text x="780" y="61" id="loop-label"></text>
+                <text x="610" y="25" id="loop-label"></text>
               </g>
-              <circle class="packet" r="5"/>
-              <use href="#entry" transform="translate(125 91)"/>
-              <use href="#router" transform="translate(375 91)"/>
-              <g class="gate" transform="translate(625 91)">
+              <circle class="packet" r="6"/>
+              <use href="#entry" transform="translate(80 60) scale(.65)"/>
+              <g class="gate" transform="translate(380 60) scale(.65)">
                 <use href="#dial"/>
                 <path class="pause" d="M-9-14v28M9-14v28" stroke-width="9"/>
                 <path class="done" d="m-18 0 12 12 24-25" stroke-width="7"/>
                 <path class="stop" d="m-13-13 26 26m-26 0 26-26" stroke-width="7"/>
               </g>
-              <g class="tray" transform="translate(875 91)">
+              <g class="tray" transform="translate(680 60) scale(.75)">
                 <use href="#inbox"/>
                 <use class="saved" href="#slip"/>
               </g>
             </svg>
-            <svg class="diagram vertical" viewBox="0 0 94 268" aria-hidden="true">
-              <path class="wires" d="M46 48c0 10-12 10-12 20s12 10 12 20M46 48c0 10 12 10 12 20s-12 10-12 20" opacity=".55"/>
-              <path class="inbound" d="M46 50V140"/>
-              <path class="outbound" d="M46 195v23"/>
+            <svg class="diagram vertical" viewBox="0 0 80 240" aria-hidden="true">
+              <path class="inbound" d="M40 55V84"/>
+              <path class="outbound" d="M40 154V184"/>
               <g class="return">
-                <path class="loop" d="M66 235h2q12 0 12-12v-6q0-12-12-12H58q-12 0-12 12v2"/>
-                <use class="done" href="#arrow" transform="translate(61 205) rotate(180) scale(.65)"/>
-                <path class="lost" d="m57 201 8 8m-8 0 8-8"/>
+                <path class="loop" d="M64 210h2q12 0 12-12v-6q0-12-12-12H54q-12 0-12 12v2"/>
+                <use class="done" href="#arrow" transform="translate(59 180) rotate(180) scale(.65)"/>
+                <path class="lost" d="m55 176 8 8m-8 0 8-8"/>
               </g>
-              <circle class="packet" r="5"/>
-              <use href="#entry" transform="translate(46 33.5) scale(.42)"/>
-              <use href="#router" transform="translate(46 100.5) scale(.42)"/>
-              <g class="gate" transform="translate(46 167.5) scale(.42)">
+              <circle class="packet" r="4"/>
+              <use href="#entry" transform="translate(40 30) scale(.38)"/>
+              <g class="gate" transform="translate(40 120) scale(.45)">
                 <use href="#dial"/>
                 <path class="pause" d="M-9-14v28M9-14v28" stroke-width="9"/>
                 <path class="done" d="m-18 0 12 12 24-25" stroke-width="7"/>
                 <path class="stop" d="m-13-13 26 26m-26 0 26-26" stroke-width="7"/>
               </g>
-              <g class="tray" transform="translate(46 234.5) scale(.42)">
+              <g class="tray" transform="translate(40 210) scale(.48)">
                 <use href="#inbox"/>
                 <use class="saved" href="#slip"/>
               </g>
             </svg>
-            <ol class="labels" aria-label="Request route">
-              <li><span id="ticket-reference"></span><strong>Received</strong></li>
-              <li><span id="team-label"></span><strong id="ticket-queue"></strong></li>
-              <li><span id="gate-label">Human review</span><strong id="gate-state"></strong></li>
-              <li><span id="outcome"></span><strong id="destination"></strong></li>
+            <ol class="labels" aria-label="Request path">
+              <li><span>Request</span><strong id="ticket-reference">Received</strong></li>
+              <li><span id="gate-label">Your review</span><strong id="gate-state">Waiting</strong></li>
+              <li><span id="team-label">Team</span><strong id="ticket-queue">Access team</strong></li>
             </ol>
+            <span class="sr-only" id="outcome"></span><span class="sr-only" id="destination"></span>
           </div>
-          <section id="checklist-section" hidden>
-            <h3 id="checklist-heading">Setup checklist</h3>
+          <section id="checklist-section" aria-labelledby="checklist-heading" hidden>
+            <h3 id="checklist-heading">Two setup steps</h3>
             <ol id="checklist"></ol>
           </section>
         </section>
         <section class="decision" aria-labelledby="ticket-status">
           <div class="verdict">
-            <h3 id="ticket-status" tabindex="-1" aria-describedby="guidance"></h3>
-            <p id="guidance"></p>
-            <p id="receipt" hidden>
+            <h2 id="ticket-status" tabindex="-1">A teammate asks for help</h2>
+            <p id="guidance" hidden></p>
+            <p id="receipt" class="sr-only" hidden>
               <span id="counts"></span>
               <span id="receipt-label">Receipt <code id="receipt-id"></code></span>
               <span id="retry-proof" hidden></span>
             </p>
           </div>
-          <div id="review-actions" hidden>
-            <button type="button" class="btn btn-ghost" data-queue="Identity">Select Identity</button>
-            <button type="button" class="btn btn-ghost" data-queue="Workplace">Select Workplace</button>
-            <button type="button" class="btn btn-ghost" data-queue="Service">Select Service</button>
+          <div id="review-actions" aria-label="Choose a team" hidden>
+            <button type="button" class="btn btn-ghost" data-queue="Identity">Access team</button>
+            <button type="button" class="btn btn-ghost" data-queue="Workplace">Workplace team</button>
+            <button type="button" class="btn btn-ghost" data-queue="Service">Service team</button>
           </div>
           <div id="decision-actions">
-            <button type="button" id="approve" class="btn btn-primary"></button>
-            <button type="button" id="reject" class="btn btn-ghost">Reject request</button>
+            <button type="button" id="begin" class="btn btn-primary">See who can help</button>
+            <button type="button" id="approve" class="btn btn-primary" hidden></button>
+            <button type="button" id="reject" class="quiet" hidden>Don’t send</button>
           </div>
-          <button type="button" id="retry" class="btn btn-primary" hidden>Retry to get receipt</button>
-          <button type="button" id="next" class="btn btn-primary" hidden></button>
+          <button type="button" id="retry" class="btn btn-primary" hidden>Try again</button>
+          <div id="completion-actions" hidden>
+            <button type="button" id="next" class="btn btn-primary" hidden></button>
+            <button type="button" id="reset" class="btn btn-ghost" hidden>Start over</button>
+            <button type="button" id="replay" class="quiet" hidden>Replay this request</button>
+          </div>
         </section>
+        <p class="meta" id="replay-note" role="status" tabindex="-1"></p>
+      </article>
+    </div>
+    <details class="supporting" id="supporting">
+      <summary>Example details, evidence and case studies</summary>
+      <div class="supporting-body">
         <div class="records">
           <details>
             <summary>How the suggestion works</summary>
@@ -459,28 +559,25 @@ dd { color: var(--color-ink) }
           </details>
         </div>
         <div class="tools">
-          <button type="button" class="quiet" id="reset"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8.5 8.5 0 1 1 0 7M4 4v5h5"/></svg>Reset example</button>
-          <button type="button" class="quiet" id="replay"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12l-3-3m3 3-3 3M3 12V9a3 3 0 0 1 3-3m12 12H6l3 3m-3-3 3-3m12-3v3a3 3 0 0 1-3 3"/></svg>Replay same request</button>
-          <a href="#queue-ticket">Back to examples</a>
+          <a href="#queue-ticket">Browse all examples</a>
         </div>
-        <p class="meta" id="replay-note" role="status"></p>
-      </article>
-    </div>
-    <aside id="studies" tabindex="-1" aria-labelledby="studies-title">
-      <div>
-        <h2 id="studies-title">Case studies</h2>
-        <nav aria-label="Read the case studies">
-          <a href="/shift-desk/routing/">Folder access routing</a>
-          <a href="/shift-desk/onboarding-checklist/">Onboarding checklist</a>
-          <a href="/shift-desk/failure-recovery/">Failure recovery</a>
-        </nav>
+        <aside id="studies" tabindex="-1" aria-labelledby="studies-title">
+          <div>
+            <h2 id="studies-title">Case studies</h2>
+            <nav aria-label="Read the case studies">
+              <a href="/shift-desk/routing/">Folder access routing</a>
+              <a href="/shift-desk/onboarding-checklist/">Onboarding checklist</a>
+              <a href="/shift-desk/failure-recovery/">Failure recovery</a>
+            </nav>
+          </div>
+          <div>
+            <h2>Why review matters</h2>
+            <p class="meta">On 12 fictional tests, the model got 5 right, got 3 wrong and left 4 for review. Every assignment needs your approval.</p>
+            <a href="/shift-desk/results.json">View test results (JSON)</a>
+          </div>
+        </aside>
       </div>
-      <div>
-        <h2>Why review matters</h2>
-        <p class="meta">On 12 fictional tests, the model got 5 right, got 3 wrong and left 4 for review. Every assignment needs your approval.</p>
-        <a href="/shift-desk/results.json">View test results (JSON)</a>
-      </div>
-    </aside>
+    </details>
   </main>
   <footer class="site-footer">
     <div class="wrap foot-in">
@@ -766,21 +863,48 @@ dd { color: var(--color-ink) }
     const write = (id, value) => { get(id).textContent = value }
     const picker = get('example-select')
     const examples = document.querySelectorAll('[data-example]')
-    const tracks = {
-      Identity: 'M37 28h18c18 0 12-20 32-20h46m-6-6 6 6-6 6',
-      Workplace: 'M37 28h96m-6-6 6 6-6 6',
-      Service: 'M37 28h18c18 0 12 20 32 20h46m-6-6 6 6-6 6'
+    const teamNames = {Identity: 'access team', Workplace: 'workplace team', Service: 'service team'}
+    const nextName = {routing: 'email', email: 'failure', failure: 'review', review: 'routing'}
+    const checklistLabels = {
+      K2: 'Confirm the new hire’s start date.',
+      K3: 'Prepare the laptop and equipment.'
     }
-    const guidance = {
-      routing: 'The folder owner must confirm access. Routing doesn’t grant it.',
-      email: 'Review both steps. The checklist goes to Workplace with this request.',
-      failure: 'Route the outage to Service. If confirmation gets lost, you can retry safely.',
-      review: 'The request gives no clear clues. Pick a team first, then decide whether to route it.'
+    const content = {
+      routing: {
+        ask: 'A teammate asks for help', body: 'Can I open the shared folder?',
+        review: 'The access team checks who can open shared folders. Sending this request won’t give anyone access.',
+        completeTitle: 'The access team has the request',
+        complete: 'The team can now check the request. Nobody’s access changed.',
+        next: 'Try a new hire request'
+      },
+      email: {
+        ask: 'A new hire is joining', body: 'Please set up a laptop for our new hire.',
+        review: 'The workplace team handles new hire setup. Check the two steps, then decide whether to send this request.',
+        completeTitle: 'The workplace team has the request',
+        complete: 'The team can now check the request and its two setup steps.',
+        next: 'Try a lost confirmation request'
+      },
+      failure: {
+        ask: 'A team can’t get online', body: 'Our team is offline. Can someone help?',
+        review: 'The service team handles outages. Sending this request won’t change any systems.',
+        completeTitle: 'The service team has the request',
+        complete: 'The team can now check the request. No duplicate was created.',
+        next: 'Try an unclear request'
+      },
+      review: {
+        ask: 'A teammate asks for help', body: 'Can you help with this?',
+        review: 'This request isn’t clear enough to suggest a team. Choose the team that should review it.',
+        completeTitle: 'The chosen team has the request',
+        complete: 'The team can now check the request. Nothing else has changed.',
+        next: 'Try the folder request again'
+      }
     }
     let current = 'routing'
+    let started = false
     write('threshold', root.Operations.threshold)
 
     function focus(id) {
+      write('announcer', `${get('step-count').textContent}. ${get('ticket-status').textContent}`)
       const target = get(id)
       target.focus({preventScroll: true})
       target.scrollIntoView({block: 'nearest'})
@@ -807,14 +931,18 @@ dd { color: var(--color-ink) }
       const {ticket, snapshot} = desk.view()
       const {action, sources, receipt, status} = ticket
       const {queue} = action
-      const [channel, formId] = ticket.id.split(':')
       const pending = status === 'pending'
       const failed = status === 'failed'
       const complete = status === 'completed'
+      const rejected = status === 'rejected'
+      const finished = complete || rejected
       const assignments = snapshot.assignments.length
       const attempts = snapshot.attempts.length
       const manual = ticket.decision === 'review'
       const urgent = action.priority === 'urgent'
+      const step = !started ? 1 : pending ? 2 : 3
+      const team = teamNames[queue] || 'team'
+      const copy = content[current]
       picker.value = current
       for (const button of examples) {
         if (button.dataset.example === current) button.setAttribute('aria-current', 'true')
@@ -822,44 +950,43 @@ dd { color: var(--color-ink) }
       }
       write('replay-note', '')
       get('ticket-detail').dataset.status = status
+      get('ticket-detail').dataset.step = String(step)
       get('ticket-detail').toggleAttribute('data-return', failed || attempts > 1)
-      write('gate-state', pending ? 'Waiting for you' : status === 'rejected' ? 'Rejected' : 'Approved')
-      write('loop-label', failed ? 'Retry' : receipt ? `Reuse ${receipt.id}` : '')
+      write('step-count', `Step ${step} of 3`)
+      write('gate-state', pending ? (manual && !queue ? 'Choose a team' : 'Waiting for you') : rejected ? 'Not sent' : 'Approved')
+      write('loop-label', failed ? 'Try again' : receipt ? 'Same request' : '')
       write('outcome', failed ? 'Confirmation lost' : attempts > 1 ? 'Retry matched' : complete ? 'Receipt ' + receipt.id : 'Assignment')
-      write('destination', attempts > 1 ? 'Same assignment' : assignments ? '1 assignment' : pending ? 'Not sent yet' : 'Not sent')
+      write('destination', attempts > 1 ? 'Same request' : assignments ? 'With the team' : pending ? 'Not sent yet' : 'Not sent')
       write('ticket-subject', ticket.subject)
-      write('ticket-reference', `${channel === 'email' ? 'Email' : 'Form'} ${formId}`)
-      write('ticket-body', ticket.body)
-      write('team-label', assignments ? 'Assigned team' : manual ? (queue ? 'Your selection' : 'No suggestion') : 'Suggested team')
-      write('ticket-queue', queue ?? 'No team yet')
-      get('track').setAttribute('d', tracks[queue] ?? 'M37 28h18')
+      write('ticket-reference', 'Received')
+      write('ticket-body', copy.body)
+      write('team-label', manual ? (queue ? 'Your team' : 'Choose a team') : 'Suggested team')
+      write('ticket-queue', queue ? team : 'No team yet')
       write('ticket-priority', urgent ? 'Urgent priority.' : 'Routine priority.')
       write('priority-reason', ticket.impact === 'team' ? 'Affects a team.' : 'Affects one person.')
       get('priority-reason').classList.toggle('urgent', urgent)
 
-      let title = queue ? 'Your decision' : 'Choose a team'
-      let note = guidance[current]
-      if (manual && queue) {
-        title = `Route to ${queue}?`
-        note = action.steps.length ? 'Review the setup checklist before routing. Nothing has been assigned yet.'
-          : 'You selected this team. No assignment has been made yet.'
-      }
-      if (complete) {
-        title = `Routed to ${queue}.`
-        note = current === 'routing' ? 'Folder access has not changed.'
-          : attempts > 1 ? 'The retry confirmed the original assignment.'
-          : action.steps.length ? 'The assignment includes the setup checklist.' : 'Your chosen team can now review the request.'
+      let title = copy.ask
+      let note = ''
+      if (started && pending) {
+        title = 'You decide who gets it'
+        note = manual && queue ? `You chose the ${team}. Sending this request only asks them to review it.` : copy.review
+      } else if (rejected) {
+        title = 'This request wasn’t sent'
+        note = 'No team received it and nothing changed.'
       } else if (failed) {
-        title = 'Confirmation lost'
-        note = 'Service already has the request. Retry to recover the receipt without assigning it twice.'
-      } else if (!pending) {
-        title = 'Request rejected.'
-        note = 'No assignment was created.'
+        title = `The ${team} has the request`
+        note = 'The confirmation was lost. Try again to confirm it without sending a duplicate.'
+      } else if (complete) {
+        title = current === 'review' ? `The ${team} has the request` : copy.completeTitle
+        note = attempts > 1 ? 'The retry confirmed the original request. No duplicate was created.' : copy.complete
       }
-      write('task', pending ? (manual ? 'Choose who should review this request.' : 'Review the suggested team.')
-        : failed ? 'Recover the missing confirmation.' : 'Review your decision.')
+      write('task', `Step ${step} of 3. ${title}`)
       write('ticket-status', title)
       write('guidance', note)
+      get('guidance').hidden = !started
+      if (started) get('ticket-status').setAttribute('aria-describedby', assignments ? 'guidance receipt' : 'guidance')
+      else get('ticket-status').removeAttribute('aria-describedby')
       get('receipt').hidden = !assignments
       get('receipt-label').hidden = !receipt
       write('receipt-id', receipt?.id ?? '')
@@ -869,14 +996,21 @@ dd { color: var(--color-ink) }
         write('retry-proof', `Action key: ${[...keys].join(', ')}. Records written: ${snapshot.writes.length}.`)
       }
       write('counts', attempts > 1 ? `${attempts} attempts, ${assignments} assignment. No duplicate.` : `${assignments} assignment saved.`)
-      get('ticket-status').setAttribute('aria-describedby', assignments ? 'guidance receipt' : 'guidance')
-      get('review-actions').hidden = !pending || !!queue
-      get('decision-actions').hidden = !pending
-      get('approve').hidden = !queue
-      write('approve', queue ? `Route to ${queue}` : '')
+      get('route').hidden = !started
+      get('begin').hidden = started
+      get('review-actions').hidden = !started || !pending || !!queue
+      get('decision-actions').hidden = started && !pending
+      get('approve').hidden = !started || !pending || !queue
+      get('reject').hidden = !started || !pending
+      write('approve', 'Send for review')
+      write('reject', 'Don’t send')
       get('retry').hidden = !failed
-      get('next').hidden = pending || failed
-      write('next', `Next: ${nextExample().text}`)
+      get('completion-actions').hidden = !started || pending || failed
+      get('next').hidden = !started || pending || failed
+      get('reset').hidden = !started || pending || failed
+      get('replay').hidden = !started || pending || failed
+      get('queue-ticket').hidden = !(finished || root.location?.hash === '#queue-ticket')
+      write('next', copy.next)
 
       write('prediction', manual ? 'No suggestion' : ticket.prediction)
       write('prediction-margin', ticket.margin.toFixed(2))
@@ -888,10 +1022,10 @@ dd { color: var(--color-ink) }
       get('weak-match').hidden = !manual || !sources.length || !sources.every(s => s.matched.join(' ') === 'with')
       get('sources').hidden = !sources.length
       get('no-sources').hidden = !!sources.length
-      get('checklist').replaceChildren(...action.steps.map(({id, revision, excerpt}, index) => {
+      get('checklist').replaceChildren(...action.steps.map(({id, excerpt}, index) => {
         const item = document.createElement('li')
-        const label = `${index + 1}. ${excerpt}`
-        if (!pending) {
+        const label = `${index + 1}. ${checklistLabels[id] || excerpt}`
+        if (!started || !pending) {
           item.textContent = label
           return item
         }
@@ -899,7 +1033,7 @@ dd { color: var(--color-ink) }
         button.type = 'button'
         button.className = 'check-step'
         button.dataset.step = id
-        button.title = `${id} (revision ${revision})`
+        // Fixed inline SVG; the checklist label is appended as text.
         button.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m4 9 3 3 7-7"/></svg>'
         button.append(label)
         button.setAttribute('aria-pressed', 'false')
@@ -909,7 +1043,7 @@ dd { color: var(--color-ink) }
         item.append(button)
         return item
       }))
-      get('checklist-section').hidden = !action.steps.length
+      get('checklist-section').hidden = !started || !action.steps.length
       write('revision', `${ticket.id} (revision ${ticket.revision}). ${action.reason}.`)
       get('dispatch').hidden = !assignments
       write('assignment', snapshot.assignments[0]?.queue ?? '')
@@ -923,32 +1057,36 @@ dd { color: var(--color-ink) }
       }))
     }
 
-    function nextExample() {
-      return picker.options[(picker.selectedIndex + 1) % picker.length]
-    }
     function start(name) {
       if (name) desk.open(name)
       else desk.reset()
       current = name || current
-      for (const detail of document.querySelectorAll('details')) detail.open = false
+      started = false
+      get('supporting').open = false
+      for (const detail of document.querySelectorAll('.records details')) detail.open = false
       render()
-      trace('.inbound')
-      focus('ticket-subject')
+      focus('ticket-status')
     }
     picker.addEventListener('change', () => start(picker.value))
     for (const button of examples) {
       button.addEventListener('click', () => {
-        if (button.dataset.example === current) focus('ticket-subject')
+        if (button.dataset.example === current) focus('ticket-status')
         else start(button.dataset.example)
       })
     }
-    get('next').addEventListener('click', () => start(nextExample().value))
+    get('begin').addEventListener('click', () => {
+      started = true
+      render()
+      trace('.inbound')
+      focus('ticket-status')
+    })
+    get('next').addEventListener('click', () => start(nextName[current]))
     get('reset').addEventListener('click', () => start())
     get('replay').addEventListener('click', () => {
       desk.replay()
       trace('.inbound')
-      write('replay-note', 'Same ticket received again. No new record was created.')
-      get('replay-note').scrollIntoView({block: 'nearest'})
+      write('replay-note', 'The same request was received again. No new request was created.')
+      focus('replay-note')
     })
     for (const choice of ['approve', 'reject', 'retry']) {
       get(choice).addEventListener('click', () => {
@@ -968,6 +1106,16 @@ dd { color: var(--color-ink) }
     }
     render()
     get('desk').hidden = false
+    if (root.location?.hash === '#studies') get('supporting').open = true
+    root.addEventListener?.('hashchange', () => {
+      if (root.location.hash === '#queue-ticket') {
+        const target = get('queue-ticket')
+        target.hidden = false
+        target.focus({preventScroll: true})
+        target.scrollIntoView({block: 'nearest'})
+      }
+      if (root.location.hash === '#studies') get('supporting').open = true
+    })
   }
 
   if (isNode) module.exports = {createDesk}
