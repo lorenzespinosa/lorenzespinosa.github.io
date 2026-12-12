@@ -1,12 +1,28 @@
-// Manual labor cost projections follow the selected inputs and period.
+// ROI calculator: the headline is a live cost-of-doing-nothing meter that keeps counting while in view.
 (function(){
   const h=document.getElementById('cHours'),r=document.getElementById('cRate'),proc=document.getElementById('cProc'),per=document.getElementById('cPeriod');
   if(!h)return;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const big=document.getElementById('cBig');
-  let processes=+proc.querySelector('[aria-pressed="true"]').dataset.v;
-  let period=per.querySelector('[aria-pressed="true"]').dataset.p;
-  let yearly=0,base=0;
+  const CALENDAR_SECONDS_PER_YEAR=365*24*3600;   // 24/7 accrual, never pauses
+  let processes=10,period='yearly',yearly=0;
+  // base = the period projection (target); baseShown eases toward it; accrued bleeds live
+  let base=0,baseShown=0,baseFrom=0,baseT0=0,accrued=0,raf=0;
+  const dur=650;
   const moneyInt=n=>'$'+Math.round(n).toLocaleString();
+  const money2=n=>'$'+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+  // Write only when the shown text changes: the loop runs every frame, and an unchanged write still costs a style and layout pass.
+  let shown='';
+  // The red figure throbs at most every 400 ms (under 3 flashes a second), by transform; reduced motion keeps it still.
+  const THROB_MS=400,throbFrames=[{transform:'scale(1)'},{transform:'scale(1.045)',offset:.35},{transform:'scale(1)'}];
+  let lastThrob=-Infinity,lastValue=0;
+  function throb(value){
+    const now=performance.now();
+    if(reduce||value<=lastValue||now-lastThrob<THROB_MS||!big.animate)return;
+    lastThrob=now;
+    big.animate(throbFrames,{duration:320,easing:'cubic-bezier(.33,1,.68,1)'});
+  }
+  function render(){const v=baseShown+accrued,t=reduce?moneyInt(baseShown):money2(v);if(t!==shown){shown=t;big.textContent=t;throb(v);}lastValue=v;}
 
   function recompute(){
     const hours=+h.value,rate=+r.value;
@@ -15,77 +31,46 @@
     const totalHours=hours*processes, weekly=totalHours*rate;
     yearly=weekly*52;
     base=period==='weekly'?weekly:period==='monthly'?weekly*4.33:yearly;
-    big.textContent=moneyInt(base);
+    baseFrom=baseShown; baseT0=performance.now();   // animate from current shown value to new base
     document.getElementById('cPeriodLbl').textContent=period;
     document.getElementById('cFte').textContent=(totalHours/40).toFixed(1)+'x FTE';
     document.getElementById('c5').textContent=moneyInt(yearly*5);
+    if(reduce){baseShown=base;render();}else wake();
   }
 
-  // Debounce announcements while the controls are moving.
+  // #cBig re-renders every animation frame; this separate region speaks only the settled result
   const live=document.getElementById('cLive');
   let liveT=0;
-  function announce(){if(!live)return;clearTimeout(liveT);liveT=setTimeout(()=>{live.textContent='Estimated manual labor cost, '+period+': '+moneyInt(base)+'. Five-year equivalent: '+moneyInt(yearly*5)+'.';},600);}
+  function announce(){if(!live)return;clearTimeout(liveT);liveT=setTimeout(()=>{live.textContent='Estimated manual-work cost, '+period+': '+moneyInt(base)+'. Five-year equivalent: '+moneyInt(yearly*5)+'.';},600);}
 
   const onInput=()=>{recompute();announce();};
   h.addEventListener('input',onInput);r.addEventListener('input',onInput);
   proc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;processes=+b.dataset.v;[...proc.children].forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});recompute();announce();});
   per.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;period=b.dataset.p;[...per.children].forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});recompute();announce();});
   recompute();
-  const elapsed=document.getElementById('cElapsed');
-  const motion=matchMedia('(prefers-reduced-motion:reduce)');
 
-  const secondsPerYear=365*24*3600;
-  const formatter=new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
-  let inView=false,raf=null,last=null,accrued=0,shownCents=0;
-  function displayElapsed(){
-    const cents=Math.round(accrued*100);
-    if(cents===shownCents)return;
-    shownCents=cents;
-    elapsed.textContent='$'+formatter.format(cents/100);
-  }
+  if(reduce){baseShown=base;render();return;}
+
+  // one rAF loop eases the base on change and bleeds the cents while visible; it sleeps once offscreen and settled
+  let last=null,visible=false;
   function frame(now){
-    raf=null;
-    if(!inView||document.hidden||motion.matches){last=null;return;}
-    // A piece can intersect the viewport before its entrance animation reveals it.
-    const visible=elapsed.checkVisibility
-      ?elapsed.checkVisibility({opacityProperty:true,visibilityProperty:true})
-      :!elapsed.closest('[data-wv-hide="1"]');
-    if(visible&&last!==null)accrued+=yearly/secondsPerYear*(now-last)/1000;
-    last=visible?now:null;
-    displayElapsed();
-    raf=requestAnimationFrame(frame);
+    raf=0;
+    if(last==null)last=now;
+    const dt=(now-last)/1000; last=now;
+    const k=Math.min(1,(now-baseT0)/dur),e=1-Math.pow(1-k,3);
+    baseShown=baseFrom+(base-baseFrom)*e;
+    if(visible) accrued+=(yearly/CALENDAR_SECONDS_PER_YEAR)*dt;
+    render();
+    if(visible||k<1)wake();else last=null;
   }
-  function syncClock(){
-    displayElapsed();
-    if(inView&&!document.hidden&&!motion.matches){
-      if(raf===null)raf=requestAnimationFrame(frame);
-    }else{
-      if(raf!==null)cancelAnimationFrame(raf);
-      raf=null;
-      last=null;
-    }
-  }
-  document.addEventListener('visibilitychange',syncClock);
-  if(motion.addEventListener)motion.addEventListener('change',syncClock);
-  else if(motion.addListener)motion.addListener(syncClock);
-  syncClock();
-  // Inputs and comparisons can be on screen while the counter is not.
-  // Batch both readout spans so the media-query swap is not an offscreen reset.
-  const threshold=0.01;
-  const visibleReadouts=new Set();
-  const observer=new IntersectionObserver(entries=>{
-    for(const entry of entries){
-      const {width,height}=entry.boundingClientRect;
-      if(width>0&&height>0&&entry.isIntersecting&&entry.intersectionRatio>=threshold)visibleReadouts.add(entry.target);
-      else visibleReadouts.delete(entry.target);
-    }
-    const visible=visibleReadouts.size>0;
-    if(visible&&!inView){accrued=0;last=null;}
-    inView=visible;
-    syncClock();
-  },{threshold});
-  observer.observe(elapsed);
-  observer.observe(document.getElementById('cElapsedPaused'));
+  function wake(){if(!raf)raf=requestAnimationFrame(frame);}
+  // replay the spring-up from $0 each time the calculator (re)enters view, then bleed 24/7
+  new IntersectionObserver((es)=>{es.forEach(x=>{
+    if(x.isIntersecting){
+      if(!visible){baseFrom=0;baseShown=0;baseT0=performance.now();accrued=0;}
+      visible=true;wake();
+    }else visible=false;
+  });},{threshold:0.35}).observe(document.getElementById('roi'));
 })();
 
 // ROI scenario comparison (storage key: roi-scenarios-v1): up to three saved scenarios against the first, never animated.

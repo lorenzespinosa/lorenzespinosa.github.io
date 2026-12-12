@@ -596,17 +596,17 @@
     <div class="calc">
       <div class="calc-inputs" data-build="calc">
         <div class="calc-field">
-          <div class="row"><label for="cHours">Hours per process, each week</label><span class="val" id="cHoursV" data-build-op="place" data-build-whole>5h</span></div>
-          <input type="range" data-build-op="place" id="cHours" min="1" max="40" value="5" aria-label="Hours per process each week">
+          <div class="row"><label for="cHours">Hours per process, each week</label><span class="val" id="cHoursV">40h</span></div>
+          <input type="range" data-build-op="place" id="cHours" min="1" max="40" value="40" aria-label="Hours per process each week">
         </div>
         <div class="calc-field">
-          <div class="row"><label for="cRate">Loaded cost per hour</label><span class="val" id="cRateV" data-build-op="place" data-build-whole>$45</span></div>
+          <div class="row"><label for="cRate">Loaded cost per hour</label><span class="val" id="cRateV">$45</span></div>
           <input type="range" data-build-op="place" id="cRate" min="10" max="200" step="5" value="45" aria-label="Loaded cost per hour">
         </div>
         <div class="calc-field">
           <div class="row"><span class="calc-label" id="cProcL">Processes to automate</span></div>
           <div class="proc-btns" id="cProc" role="group" aria-labelledby="cProcL">
-            <button type="button" data-v="1" class="on" aria-pressed="true">1</button><button type="button" data-v="3" aria-pressed="false">3</button><button type="button" data-v="5" aria-pressed="false">5</button><button type="button" data-v="10" aria-pressed="false">10</button>
+            <button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="3" aria-pressed="false">3</button><button type="button" data-v="5" aria-pressed="false">5</button><button type="button" data-v="10" class="on" aria-pressed="true">10</button>
           </div>
         </div>
         <div class="calc-field">
@@ -615,12 +615,12 @@
         </div>
       </div>
       <div class="calc-result" data-build="calc-result">
-        <p class="lbl" data-build-op="place" data-build-whole>Estimated manual labor cost, <span id="cPeriodLbl">yearly</span></p>
-        <div class="big" id="cBig" data-build-op="place" data-build-whole>$11,700</div>
+        <p class="lbl">Estimated manual-work cost, <span id="cPeriodLbl">yearly</span></p>
+        <div class="big" id="cBig">$936,000</div>
         <p class="sr-only" id="cLive" role="status" aria-live="polite"></p>
-        <p class="bleed" data-build-op="place" data-build-whole>Estimated cost while visible: <span id="cElapsed">$0.00</span><span id="cElapsedPaused">Paused</span> (resets offscreen)</p>
-        <div class="calc-stat" data-build-op="draw"><span class="k">Team capacity represented</span><span class="v" id="cFte" data-build-op="place" data-build-whole>0.1x FTE</span></div>
-        <div class="calc-stat" data-build-op="draw"><span class="k">Five-year equivalent</span><span class="v" id="c5" data-build-op="place" data-build-whole>$58,500</span></div>
+        <p class="bleed">Estimate based on the inputs you selected</p>
+        <div class="calc-stat" data-build-op="draw"><span class="k">Team capacity represented</span><span class="v" id="cFte">10.0x FTE</span></div>
+        <div class="calc-stat" data-build-op="draw"><span class="k">Five-year equivalent</span><span class="v" id="c5">$4,680,000</span></div>
       </div>
       <div class="calc-contact">
         <div class="calc-copy">
@@ -635,7 +635,7 @@
 
     <div>
     <details class="scn-box" id="scnBox" data-build="scenarios">
-    <summary class="scn-toggle"><h3 class="scn-title" id="scn-h">Manual labor cost comparison</h3></summary>
+    <summary class="scn-toggle"><h3 class="scn-title" id="scn-h">ROI scenario comparison</h3></summary>
     <div class="scn-region" id="scnRegion" role="region" aria-labelledby="scn-h">
       <p class="scn-intro" data-build-op="place" data-build-whole>Save up to three named scenarios and compare them side by side. Weekly cost uses hours &times; process count &times; rate; monthly is weekly &times; 4.33 and yearly is weekly &times; 52. The <b>Yearly difference</b> column is measured against the first saved scenario, so the first row reads $0.00 and later rows show how much more or less they cost per year.</p>
       <div class="scn-form">
@@ -662,9 +662,9 @@
         </div>
       </div>
       <p class="scn-status" id="sStatus" role="status" aria-live="polite"></p>
-      <div class="scn-tablewrap" tabindex="0" role="region" aria-label="Saved manual labor cost scenarios">
+      <div class="scn-tablewrap" tabindex="0" role="region" aria-label="Saved ROI scenarios">
         <table class="scn-table" id="scnTable">
-          <caption class="sr-only">Saved manual labor cost scenarios</caption>
+          <caption class="sr-only">Saved ROI scenarios</caption>
           <thead>
             <tr>
               <th scope="col">Scenario</th>

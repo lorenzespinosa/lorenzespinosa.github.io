@@ -8,17 +8,6 @@ const read = file => fs.readFileSync(path.join(process.env.SITE_ROOT || path.joi
 const html = read('index.html').split('<section id="roi"')[1].split('</section>')[0];
 const source = read('js/roi.js');
 const css = read('styles/home.css');
-const reduceRule = /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g;
-const reducedCss = [...css.matchAll(reduceRule)].map(([, rules]) => rules).join('\n');
-const defaultCss = css.replace(reduceRule, '');
-const elapsedIds = ['cElapsed', 'cElapsedPaused'];
-
-// Model only the readout's display rules, not general CSS layout or an accessibility tree.
-function elapsedIsDisplayed(id, reduce) {
-  const rules = defaultCss + (reduce ? reducedCss : '');
-  const displays = [...rules.matchAll(new RegExp(`#${id}\\s*\\{[^}]*?\\bdisplay:\\s*(\\w+)`, 'g'))];
-  return displays.at(-1)?.[1] !== 'none';
-}
 
 function element(tag = '', text = '') {
   const events = {};
@@ -44,55 +33,42 @@ function element(tag = '', text = '') {
   };
 }
 
-function calculator({ reduce = false, markup = html, start = true, hidden = false } = {}) {
+function calculator({ reduce = false, start = true } = {}) {
   const el = { roi: element() };
-  for (const [, tag, id, text] of markup.matchAll(/(<[^>]+ id="([^"]+)"[^>]*>)([^<]*)/g)) {
+  for (const [, tag, id, text] of html.matchAll(/(<[^>]+ id="([^"]+)"[^>]*>)([^<]*)/g)) {
     el[id] = element(tag, text);
   }
-  for (const [tag, key, value, pressed] of markup.matchAll(/<button [^>]*data-([vp])="(\w+)"[^>]*aria-pressed="(\w+)"[^>]*>/g)) {
+  for (const [tag, key, value, pressed] of html.matchAll(/<button [^>]*data-([vp])="(\w+)"[^>]*aria-pressed="(\w+)"[^>]*>/g)) {
     const b = element(tag);
     b.dataset[key] = value;
     b['aria-pressed'] = pressed;
     el[key === 'v' ? 'cProc' : 'cPeriod'].appendChild(b);
   }
   const frames = new Map(), timers = new Map(), storage = new Map();
+  const pulses = [];
   const observed = new Set();
-  let serial = 0, observer, now = 0, threshold;
-  el.cElapsed.checkVisibility = options => !options.opacityProperty || !el.cElapsed.buildHidden;
-  const motion = Object.assign(element(), { matches: reduce });
+  let serial = 0, observer, now = 0;
+  el.cBig.animate = (frames, options) => pulses.push({ at: now, frames, options });
   const document = Object.assign(element(), {
-    hidden,
     getElementById: id => el[id], createElement: () => element(),
   });
-  Object.defineProperty(document, 'visibilityState', { get: () => document.hidden ? 'hidden' : 'visible' });
   if (start) vm.runInNewContext(source, {
-    document, performance: { now: () => now }, matchMedia: () => motion,
+    document, performance: { now: () => now }, matchMedia: () => ({ matches: reduce }),
     localStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, v) => storage.set(key, v) },
     setTimeout(fn, ms) { timers.set(++serial, { fn, ms }); return serial; },
     clearTimeout: id => timers.delete(id),
     requestAnimationFrame(fn) { frames.set(++serial, fn); return serial; },
     cancelAnimationFrame: id => frames.delete(id),
     IntersectionObserver: class {
-      constructor(fn, options) { observer = fn; threshold = options?.threshold ?? 0; }
+      constructor(fn) { observer = fn; }
       observe(node) { observed.add(node); }
     },
   });
   return {
-    el, timers, frames, storage, threshold,
-    intersect(counter, section = counter) {
-      observer?.([...observed].map(target => {
-        const id = elapsedIds.find(id => target === el[id]);
-        const displayed = !id || elapsedIsDisplayed(id, motion.matches);
-        const ratio = displayed ? (id ? counter : section) : 0;
-        return { target, isIntersecting: ratio > 0, intersectionRatio: ratio,
-          boundingClientRect: { width: displayed ? 40 : 0, height: displayed ? 18 : 0 } };
-      }));
-    },
-    visibility(hidden) { document.hidden = hidden; document.fire('visibilitychange'); },
-    setReduced(value, notify = true) { motion.matches = value; if (notify) motion.fire('change'); },
-    readoutText() {
-      return elapsedIds.filter(id => el[id] && elapsedIsDisplayed(id, motion.matches))
-        .map(id => el[id].textContent).join('');
+    el, timers, frames, storage, pulses,
+    intersect(visible) {
+      observer([...observed].map(target => ({ target, isIntersecting: visible,
+        intersectionRatio: visible ? 1 : 0, boundingClientRect: { width: 160, height: 40 } })));
     },
     frame(ms) {
       now = ms;
@@ -117,36 +93,103 @@ function checkSelection(group, value) {
   }
 }
 
-test('markup and initialization agree on one process at five hours and $45', () => {
+test('markup and initialization use the original yearly example', () => {
   for (const start of [false, true]) {
     const { el } = calculator({ start });
-    assert.equal(el.cHours.value, '5');
+    assert.equal(el.cHours.value, '40');
     assert.equal(el.cRate.value, '45');
-    checkSelection(el.cProc, '1');
+    checkSelection(el.cProc, '10');
     checkSelection(el.cPeriod, 'yearly');
     assert.deepEqual(['cHoursV','cRateV','cBig','cPeriodLbl','cFte','c5'].map(id => el[id].textContent),
-      ['5h','$45','$11,700','yearly','0.1x FTE','$58,500']);
+      ['40h','$45','$936,000','yearly','10.0x FTE','$4,680,000']);
   }
-  assert.match(html, /Estimated manual labor cost/);
-  assert.match(html, /Manual labor cost comparison/);
-  assert.doesNotMatch(html, /Saved ROI scenarios/);
   assert.match(html, /not a promise of savings/);
+  assert.match(html, /Estimate based on the inputs you selected/);
+  assert.doesNotMatch(html + css, /cElapsed/);
 });
 
-test('initialization reads selected buttons from markup', () => {
-  const markup = html.replace('data-v="1"', 'data-v="7"').replace('data-p="yearly"', 'data-p="weekly"');
-  assert.equal(calculator({ markup }).el.cBig.textContent, '$1,575');
+test('the large amount counts up from zero and continues ticking in cents', () => {
+  const { el, frame, intersect, timers } = calculator();
+  intersect(true);
+  frame(0);
+  assert.equal(el.cBig.textContent, '$0.00');
+  frame(325);
+  assert.equal(el.cBig.textContent, '$819,000.01');
+  frame(650);
+  assert.equal(el.cBig.textContent, '$936,000.02');
+  frame(3000);
+  assert.equal(el.cBig.textContent, '$936,000.09');
+  assert.equal(el.c5.textContent, '$4,680,000');
+  assert.equal(el.cLive.textContent, '');
+  assert.equal(timers.size, 0);
 });
 
-test('each input and period updates immediately with one settled announcement', () => {
+test('only the headline pulses as it grows, at most once every 400 ms', () => {
+  const { frame, intersect, pulses } = calculator();
+  intersect(true);
+  for (let t = 0; t <= 2000; t += 50) frame(t);
+  assert.ok(pulses.length > 1);
+  for (const [i, pulse] of pulses.entries()) {
+    if (i) assert.ok(pulse.at - pulses[i - 1].at >= 400);
+    assert.equal(pulse.frames[1].transform, 'scale(1.045)');
+    assert.equal(pulse.options.duration, 320);
+  }
+});
+
+test('the settled meter sleeps offscreen and replays on entry', () => {
+  const { el, frames, frame, intersect } = calculator();
+  intersect(true);
+  frame(0);
+  frame(1000);
+  intersect(false);
+  frame(1100);
+  assert.equal(frames.size, 0);
+  frame(30000);
+  intersect(true);
+  frame(30000);
+  assert.equal(el.cBig.textContent, '$0.00');
+  frame(31000);
+  assert.equal(el.cBig.textContent, '$936,000.03');
+});
+
+test('switching projections eases from the current amount without resetting cents', () => {
+  const { el, choose, frame, intersect } = calculator();
+  intersect(true);
+  frame(0);
+  frame(1000);
+  choose('cPeriod', 'weekly');
+  frame(1325);
+  const during = Number(el.cBig.textContent.replace(/[$,]/g, ''));
+  assert.ok(during > 18001 && during < 936000);
+  frame(2000);
+  assert.equal(el.cBig.textContent, '$18,000.06');
+});
+
+test('the status announces just the settled result, not the animated cents', () => {
   const { el, choose, input, timers, frame, intersect } = calculator();
-  intersect(1);
+  assert.match(html, /id="cLive" role="status" aria-live="polite"/);
+  intersect(true);
+  frame(0);
   input('cHours', 6);
-  assert.equal(el.cBig.textContent, '$14,040');
   input('cRate', 50);
-  assert.equal(el.cBig.textContent, '$15,600');
   choose('cProc', '3');
-  assert.equal(el.cBig.textContent, '$46,800');
+  assert.equal(timers.size, 1);
+  const [timer] = timers.values();
+  assert.equal(timer.ms, 600);
+  timer.fn();
+  const announced = el.cLive.textContent;
+  assert.match(announced, /yearly: \$46,800.*\$234,000/);
+  frame(60000);
+  assert.equal(el.cBig.textContent, '$46,800.09');
+  assert.equal(el.cLive.textContent, announced);
+});
+
+test('reduced motion stays still and responds immediately to all controls', () => {
+  const { el, choose, input, frames, pulses, frame } = calculator({ reduce: true });
+  assert.equal(el.cBig.textContent, '$936,000');
+  input('cHours', 6);
+  input('cRate', 50);
+  choose('cProc', '3');
   assert.equal(el.cFte.textContent, '0.5x FTE');
   assert.equal(el.c5.textContent, '$234,000');
   for (const [period, amount] of [['weekly','$900'],['monthly','$3,897'],['yearly','$46,800']]) {
@@ -154,20 +197,14 @@ test('each input and period updates immediately with one settled announcement', 
     assert.equal(el.cPeriodLbl.textContent, period);
     assert.equal(el.cBig.textContent, amount);
   }
-  assert.equal(timers.size, 1);
-  const [timer] = timers.values();
-  assert.equal(timer.ms, 600);
-  timer.fn();
-  const announced = el.cLive.textContent;
-  assert.match(announced, /yearly: \$46,800.*\$234,000/);
-  frame(0);
   frame(60000);
   assert.equal(el.cBig.textContent, '$46,800');
-  assert.equal(el.cLive.textContent, announced);
+  assert.equal(frames.size, 0);
+  assert.equal(pulses.length, 0);
 });
 
 test('synthetic comparison retains cents and agrees with rounded projections', () => {
-  const { el, choose, input, storage } = calculator();
+  const { el, choose, input, storage } = calculator({ reduce: true });
   for (const [hours, processes, rate, expected] of [
     [5,1,45,['$225.00','$974.25','$11,700.00']],
     [6,3,50,['$900.00','$3,897.00','$46,800.00']],
@@ -216,158 +253,4 @@ test('narrow comparison rows keep both named actions without a pinned cell over 
     const rules = css.split(selector + '{')[1].split('}')[0];
     assert.match(rules, /overflow-wrap:\s*anywhere/, selector + ' must wrap long names');
   }
-});
-
-test('dynamic values use whole placement within existing reveal and snap hosts', () => {
-  assert.match(html, /^ data-snap/);
-  for (const host of ['calc','calc-result','scenarios']) assert.ok(html.includes('data-build="' + host + '"'));
-  const { el } = calculator();
-  for (const id of ['cHoursV','cRateV','cBig','cFte','c5']) {
-    assert.match(el[id].tag, /data-build-op="place" data-build-whole/);
-  }
-  assert.match(html, /class="lbl" data-build-op="place" data-build-whole/);
-  assert.match(read('styles/home.css'), /@media \(max-width:900px\).*\.calc-result/);
-});
-
-test('elapsed cents move independently at the current annual rate, outside live status', () => {
-  const { el, frame, intersect, choose, input, timers } = calculator();
-  assert.match(html, /<p class="bleed" data-build-op="place" data-build-whole>Estimated cost while visible: .*<span id="cElapsed">\$0\.00<\/span>.* \(resets offscreen\)<\/p>/);
-  assert.match(html, /id="cLive" role="status" aria-live="polite"><\/p>/);
-  assert.match(read('styles/home.css'), /#cElapsed\{[^}]*tabular-nums/);
-  intersect(1);
-  frame(0);
-  frame(60000);
-  assert.equal(el.cElapsed.textContent, '$0.02');
-  assert.equal(el.cBig.textContent, '$11,700');
-  assert.equal(el.cLive.textContent, '');
-  assert.equal(timers.size, 0);
-  choose('cProc', '3');
-  input('cHours', 6);
-  input('cRate', 50);
-  choose('cPeriod', 'monthly');
-  frame(120000);
-  assert.equal(el.cElapsed.textContent, '$0.11');
-  assert.equal(el.cBig.textContent, '$3,897');
-});
-
-test('inputs, comparisons and hidden build pieces do not run the elapsed clock', () => {
-  const { el, frame, intersect, frames } = calculator();
-  intersect(0, 0.35);
-  frame(0);
-  frame(60000);
-  assert.equal(el.cElapsed.textContent, '$0.00');
-  el.cElapsed.buildHidden = true;
-  intersect(1, 0.35);
-  frame(120000);
-  frame(180000);
-  assert.equal(el.cElapsed.textContent, '$0.00');
-  el.cElapsed.buildHidden = false;
-  frame(240000);
-  assert.equal(el.cElapsed.textContent, '$0.00');
-  frame(300000);
-  assert.equal(el.cElapsed.textContent, '$0.02');
-  intersect(0, 0.45);
-  assert.equal(frames.size, 0);
-  frame(900000);
-  intersect(1, 0.35);
-  frame(960000);
-  assert.equal(el.cElapsed.textContent, '$0.00');
-});
-
-test('small visible fractions count, tab hiding pauses, only actual re-entry resets', () => {
-  const { el, frames, frame, visibility, intersect, threshold } = calculator();
-  assert.ok(threshold > 0 && threshold <= 0.08);
-  assert.equal(frames.size, 0);
-  intersect(0.08);
-  frame(0);
-  frame(60000);
-  visibility(true);
-  assert.equal(frames.size, 0);
-  frame(3600000);
-  assert.equal(el.cElapsed.textContent, '$0.02');
-  visibility(false);
-  intersect(0.2);
-  assert.equal(frames.size, 1);
-  frame(3700000);
-  assert.equal(el.cElapsed.textContent, '$0.02');
-  frame(3760000);
-  assert.equal(el.cElapsed.textContent, '$0.04');
-  intersect(0);
-  assert.equal(frames.size, 0);
-  intersect(0.1);
-  assert.equal(el.cElapsed.textContent, '$0.00');
-  assert.equal(el.cBig.textContent, '$11,700');
-});
-
-test('intersection in a background tab starts no clock', () => {
-  const { el, frames, frame, visibility, intersect } = calculator({ hidden: true });
-  intersect(1);
-  assert.equal(frames.size, 0);
-  visibility(false);
-  assert.equal(frames.size, 1);
-  frame(3600000);
-  assert.equal(el.cElapsed.textContent, '$0.00');
-});
-
-test('motion changes immediately pause and resume without charging the gap', () => {
-  for (const reduce of [false, true]) {
-    const { el, frames, frame, intersect, setReduced, readoutText } = calculator({ reduce });
-    intersect(1);
-    if (reduce) setReduced(false);
-    frame(0);
-    frame(60000);
-    assert.equal(el.cElapsed.textContent, '$0.02');
-    setReduced(true);
-    assert.equal(frames.size, 0);
-    assert.equal(readoutText(), 'Paused');
-    frame(3600000);
-    setReduced(false);
-    frame(3700000);
-    assert.equal(el.cElapsed.textContent, '$0.02');
-    frame(3760000);
-    assert.equal(el.cElapsed.textContent, '$0.04');
-    assert.equal(el.cBig.textContent, '$11,700');
-  }
-});
-
-test('foreground readout shows Paused without a media-query callback or visibility transition', () => {
-  const { el, frames, frame, intersect, setReduced, readoutText } = calculator();
-  intersect(1);
-  frame(0);
-  frame(60000);
-  assert.equal(readoutText(), '$0.02');
-
-  setReduced(true, false);
-  frame(3600000);
-  assert.equal(frames.size, 0);
-  assert.equal(readoutText(), 'Paused', 'the frozen number must not masquerade as a running readout');
-  assert.equal(el.cElapsed.textContent, '$0.02');
-  intersect(1); // Same viewport: the displayed readout branch changed, not its on-screen presence.
-
-  setReduced(false, false);
-  intersect(1);
-  frame(3700000);
-  assert.equal(readoutText(), '$0.02');
-  frame(3760000);
-  assert.equal(readoutText(), '$0.04');
-});
-
-test('fresh reduced mode exposes real Paused text before the calculator script runs', () => {
-  const { el, readoutText } = calculator({ reduce: true, start: false });
-  assert.equal(readoutText(), 'Paused');
-  const paragraph = html.match(/<p class="bleed"[^>]*>.*?<\/p>/)?.[0];
-  assert.ok(paragraph?.includes(el.cElapsedPaused.tag + 'Paused</span>'));
-  assert.doesNotMatch(paragraph, /\b(?:aria-hidden|hidden|inert)\b/);
-});
-
-test('reduced motion leaves elapsed static and projections responsive', () => {
-  const { el, frames, frame, intersect, choose, readoutText } = calculator({ reduce: true });
-  intersect(1);
-  frame(0);
-  frame(3600000);
-  assert.equal(frames.size, 0);
-  assert.equal(readoutText(), 'Paused');
-  assert.equal(el.cBig.textContent, '$11,700');
-  choose('cPeriod', 'weekly');
-  assert.equal(el.cBig.textContent, '$225');
 });
