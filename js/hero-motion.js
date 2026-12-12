@@ -85,8 +85,11 @@
   flow.setAttribute('data-tidy','idle');
   if(!window.IntersectionObserver) return;
   const scene = flow.querySelector('.flow-viz');
+  const panel = flow.querySelector('.flow-mid');
   function playOnLanding(){
     if(played || window.wvSwarm?.canBuild?.(flow) === false) return;
+    // Wait for the crew to put the panel down before measuring the chips.
+    if(panel.dataset.wvHide === '1' || panel.style.transform) return;
     const rect = scene.getBoundingClientRect();
     if(rect.bottom <= 0 || rect.top >= innerHeight) return;
     start();
@@ -95,5 +98,6 @@
     if(entries.some(entry => entry.isIntersecting)) playOnLanding();
   }, { threshold: 0.35 });
   observer.observe(scene);
+  panel.addEventListener('wv-landed', playOnLanding, {once:true});
   addEventListener('wv-screen-rest', playOnLanding);
 })();
