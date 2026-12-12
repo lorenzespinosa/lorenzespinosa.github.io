@@ -112,7 +112,7 @@ function mount() {
 }
 
 test('first screen is one calm fictional request with one primary action', () => {
-  assert.match(html, /Shift Desk gets each request to the right person so it doesn’t get lost in a busy inbox\./)
+  assert.match(html, /Get each request to the right person before it gets lost in your inbox\./)
   assert.match(html, /<article id="ticket-detail"[^>]*data-step="1"/)
   assert.match(html, /<button type="button" id="begin" class="btn btn-primary">See who can help<\/button>/)
   assert.match(html, /Sample request\. Nothing is sent\./)
@@ -136,7 +136,7 @@ test('folder request moves through review and approval with the approved copy', 
   get('begin').click()
   assert.equal(get('ticket-detail').dataset.step, '2')
   assert.equal(get('ticket-status').textContent, 'You decide who gets it')
-  assert.equal(get('guidance').textContent, 'The access team checks who can open shared folders. Sending this request won’t give anyone access.')
+  assert.equal(get('guidance').textContent, 'The access team handles shared folders. You’re asking them to check, not giving anyone access.')
   assert.equal(get('approve').textContent, 'Send for review')
   assert.equal(get('reject').textContent, 'Don’t send')
   assert.equal(get('route').hidden, false)
@@ -146,11 +146,13 @@ test('folder request moves through review and approval with the approved copy', 
   get('approve').click()
   assert.equal(get('ticket-detail').dataset.step, '3')
   assert.equal(get('ticket-status').textContent, 'The access team has the request')
-  assert.equal(get('guidance').textContent, 'The team can now check the request. Nobody’s access changed.')
+  assert.equal(get('guidance').textContent, 'Now you know who’s handling it. Nobody’s access changed.')
   assert.equal(get('next').textContent, 'Try a new hire request')
   assert.equal(get('next').hidden, false)
   assert.equal(get('reset').hidden, false)
   assert.equal(get('queue-ticket').hidden, false)
+  assert.equal(get('team-label').textContent, 'Sent to')
+  assert.ok(html.indexOf('id="queue-ticket"') > html.indexOf('id="completion-actions"'))
 })
 
 test('new hire, lost confirmation, unclear request, reject and replay stay guided', () => {
@@ -179,7 +181,7 @@ test('new hire, lost confirmation, unclear request, reject and replay stay guide
   get('next').click()
   get('begin').click()
   assert.equal(get('approve').hidden, true)
-  get('review-actions').hidden = false
+  assert.equal(get('review-actions').hidden, false)
   const access = get('review-actions').document.queues.find(button => button.dataset.queue === 'Identity')
   access.click()
   assert.equal(get('approve').hidden, false)

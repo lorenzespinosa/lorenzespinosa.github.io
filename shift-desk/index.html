@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shift Desk | Ticket automation demo by Lorenz Espinosa</title>
-  <meta name="description" content="Try routing a fictional ticket, reviewing a new starter checklist and recovering a lost confirmation. Explore three case studies with recorded test results.">
+  <title>Shift Desk | A guided request walkthrough by Lorenz Espinosa</title>
+  <meta name="description" content="See how a request gets from a busy inbox to the right team, with you deciding what gets sent. Try a three-step example without sending anything.">
   <link rel="canonical" href="https://lorenzespinosa.com/shift-desk/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" id="theme-color" content="#f6f7f8" />
@@ -217,10 +217,10 @@ dd { color: var(--color-ink) }
 
 /* Guided walkthrough: one message, one decision, one clear hand-off. */
 .walkthrough-wrap { max-width: 1100px }
-.intro { display: block; max-width: 880px; margin: var(--space-xl) auto var(--space-lg) }
+.intro { display: block; max-width: 900px; margin: var(--space-xl) auto var(--space-lg) }
 .intro h1 { font-size: var(--text-lead); letter-spacing: -.015em }
 .intro .lede {
-  max-width: 31ch; margin-top: var(--space-xs); font-family: var(--font-display);
+  color: var(--color-ink); max-width: 34ch; margin-top: var(--space-xs); font-family: var(--font-display);
   font-size: clamp(1.9rem,3.2vw + .65rem,2.85rem); font-weight: var(--display-weight);
   line-height: 1.12; letter-spacing: var(--tracking-display); text-wrap: balance;
 }
@@ -243,8 +243,10 @@ dd { color: var(--color-ink) }
 .route { margin: var(--space-lg) 0 0; padding: var(--space-md) var(--space-md) var(--space-sm); border-radius: 12px; background: var(--color-paper) }
 .route::before { display: none }
 .horizontal { max-width: 720px; margin-inline: auto }
-.labels { grid-template-columns: repeat(3,minmax(0,1fr)); max-width: 720px; margin-inline: auto }
+.labels { grid-template-columns: 1fr 1fr 1fr; max-width: 720px; margin-inline: auto }
 .labels li { gap: 0 }
+.labels li:first-child { justify-self: start; min-width: 64% }
+.labels li:last-child { justify-self: end; min-width: 64% }
 .labels strong { font-family: var(--font-body); font-size: var(--text-md); letter-spacing: 0 }
 .labels #gate-state { color: var(--signal) }
 .diagram { stroke-width: 2 }
@@ -253,10 +255,11 @@ dd { color: var(--color-ink) }
 .gate { color: var(--signal) }
 .decision { display: block; padding: 0 var(--space-xl) var(--space-xl); border: 0; background: var(--color-surface) }
 .verdict { max-width: 68ch }
+.verdict #ticket-status { max-width: none; text-wrap: balance }
 #ticket-status { color: var(--color-ink); font-size: clamp(1.5rem,2.4vw,2rem); line-height: 1.2 }
 #guidance { margin-top: var(--space-sm); font-size: var(--text-lead); line-height: 1.45 }
 #decision-actions, #completion-actions, #review-actions { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-lg) }
-#decision-actions .btn-primary, #completion-actions .btn-primary, #retry { min-width: 180px }
+#decision-actions .btn-primary, #completion-actions .btn-primary, #retry { min-width: min(180px,100%) }
 #reject { margin-left: var(--space-xs) }
 #completion-actions { padding-top: var(--space-md); border-top: 1px solid var(--color-rule) }
 #retry { margin-top: var(--space-lg) }
@@ -268,6 +271,8 @@ dd { color: var(--color-ink) }
 .example { border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-surface) }
 .supporting { max-width: 900px; margin: var(--space-xl) auto var(--space-2xl); border-top: 1px solid var(--color-rule) }
 .supporting > summary { display: flex; align-items: center; min-height: 56px; color: var(--color-muted); font-size: var(--text-md); font-weight: 600 }
+.supporting > summary::before { content: '+'; color: var(--action); margin-right: var(--space-sm); font-size: var(--text-lg) }
+.supporting[open] > summary::before { content: '−' }
 .supporting > summary:hover { color: var(--action) }
 .supporting-body { padding-top: var(--space-md) }
 .supporting .records { padding-inline: 0 }
@@ -294,16 +299,17 @@ dd { color: var(--color-ink) }
   .message blockquote { padding: var(--space-sm) var(--space-md); font-size: var(--text-lg) }
   #ticket-status { font-size: var(--text-title) }
   #guidance { font-size: var(--text-md) }
-  .route { display: grid; grid-template-columns: 76px minmax(0,1fr); padding: var(--space-sm); }
+  .route { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: var(--space-sm); padding: var(--space-xs); margin-top: var(--space-sm) }
   .horizontal { display: none }
-  .vertical { display: block; width: 68px; height: 216px }
-  .labels { grid-template-columns: 1fr; grid-template-rows: repeat(3,1fr); min-height: 216px; text-align: left }
-  .labels li { padding-left: var(--space-xs) }
+  .vertical { display: block; width: 58px; height: 174px }
+  .labels { grid-template-columns: 1fr; grid-template-rows: repeat(3,1fr); min-height: 174px; text-align: left }
+  .labels li, .labels li:first-child, .labels li:last-child { justify-self: stretch; padding-left: var(--space-xs) }
   .labels strong { font-size: var(--text-md) }
   #decision-actions, #completion-actions, #review-actions { align-items: stretch; flex-direction: column }
   #decision-actions .btn, #completion-actions .btn, #retry, #review-actions .btn { width: 100% }
   #reject, #replay { align-self: center; margin: 0 }
   #completion-actions { padding-top: var(--space-sm) }
+  #decision-actions, #completion-actions, #review-actions { margin-top: var(--space-md) }
   #replay-note:not(:empty) { margin-inline: var(--space-md) }
   .supporting { margin-block: var(--space-lg) }
   .supporting .records { grid-template-columns: 1fr }
@@ -362,31 +368,13 @@ dd { color: var(--color-ink) }
     <header class="intro">
       <div>
         <h1>Shift Desk</h1>
-        <p class="lede">Shift Desk gets each request to the right person so it doesn’t get lost in a busy inbox.</p>
+        <p class="lede">Get each request to the right person before it gets lost in your inbox.</p>
       </div>
     </header>
     <h2 class="sr-only" id="task">A guided sample request.</h2>
     <p class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></p>
     <noscript>Enable JavaScript to route a sample request offline, or read the case studies below.</noscript>
     <div class="desk" id="desk" hidden>
-      <section class="examples" id="queue-ticket" tabindex="-1" aria-label="More examples" aria-describedby="switch-note" hidden>
-        <div class="choices">
-          <h3 class="sr-only" id="queue-heading">More examples</h3>
-          <button type="button" class="example" data-example="routing"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7V5a2 2 0 0 1 2-2h5l3 4h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7h10"/></svg>Folder access<small>Review a suggestion</small></button>
-          <button type="button" class="example" data-example="email"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17H5zM9 2h6v4H9zm0 10 2 2 4-5m-6 8h6"/></svg>New hire<small>Check two steps</small></button>
-          <button type="button" class="example" data-example="failure"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8.5 8.5 0 1 1 0 7M4 4v5h5m3-1v5m0 3v.1"/></svg>Lost confirmation<small>Try again without a duplicate</small></button>
-          <button type="button" class="example" data-example="review"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6 4V4a1 1 0 0 1 1-1zm6 5c0-3 5-3 5 0 0 2-3 2-3 4m0 2v.1"/></svg>Unclear request<small>Choose a team yourself</small></button>
-        </div>
-        <label class="picker">Example
-          <select id="example-select" name="example" aria-describedby="switch-note">
-            <option value="routing">Folder access</option>
-            <option value="email">New hire</option>
-            <option value="failure">Lost confirmation</option>
-            <option value="review">Unclear request</option>
-          </select>
-        </label>
-        <p class="meta sr-only" id="switch-note">Choose another sample request to start fresh.</p>
-      </section>
       <article id="ticket-detail" data-step="1" data-status="pending" aria-labelledby="ticket-status">
         <section class="request">
           <div class="step-line">
@@ -394,7 +382,7 @@ dd { color: var(--color-ink) }
             <span class="sample-note">Sample request. Nothing is sent.</span>
           </div>
           <h2 class="sr-only" id="ticket-subject" tabindex="-1"></h2>
-          <p class="meta priority sr-only"><strong id="ticket-priority"></strong> <span id="priority-reason"></span></p>
+          <p class="sr-only"><strong id="ticket-priority"></strong> <span id="priority-reason"></span></p>
           <div class="message">
             <span class="message-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/></svg></span>
             <blockquote>“<span id="ticket-body">Can I open the shared folder?</span>”</blockquote>
@@ -452,7 +440,7 @@ dd { color: var(--color-ink) }
                   <circle r="12" fill="var(--color-surface)"/>
                   <path d="m-4-4 8 8m-8 0 8-8"/>
                 </g>
-                <text x="610" y="25" id="loop-label"></text>
+                <text x="550" y="25" id="loop-label"></text>
               </g>
               <circle class="packet" r="6"/>
               <use href="#entry" transform="translate(80 60) scale(.65)"/>
@@ -520,18 +508,36 @@ dd { color: var(--color-ink) }
             <button type="button" id="approve" class="btn btn-primary" hidden></button>
             <button type="button" id="reject" class="quiet" hidden>Don’t send</button>
           </div>
-          <button type="button" id="retry" class="btn btn-primary" hidden>Try again</button>
+          <button type="button" id="retry" class="btn btn-primary" hidden>Check again</button>
           <div id="completion-actions" hidden>
             <button type="button" id="next" class="btn btn-primary" hidden></button>
             <button type="button" id="reset" class="btn btn-ghost" hidden>Start over</button>
-            <button type="button" id="replay" class="quiet" hidden>Replay this request</button>
+            <button type="button" id="replay" class="quiet" hidden>Test a duplicate</button>
           </div>
         </section>
         <p class="meta" id="replay-note" role="status" tabindex="-1"></p>
       </article>
+      <section class="examples" id="queue-ticket" tabindex="-1" aria-label="More examples" aria-describedby="switch-note" hidden>
+        <div class="choices">
+          <h3 class="sr-only" id="queue-heading">More examples</h3>
+          <button type="button" class="example" data-example="routing"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7V5a2 2 0 0 1 2-2h5l3 4h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7h10"/></svg>Folder access<small>Review a suggestion</small></button>
+          <button type="button" class="example" data-example="email"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17H5zM9 2h6v4H9zm0 10 2 2 4-5m-6 8h6"/></svg>New hire<small>Check two steps</small></button>
+          <button type="button" class="example" data-example="failure"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8.5 8.5 0 1 1 0 7M4 4v5h5m3-1v5m0 3v.1"/></svg>Internet outage<small>Try again without a duplicate</small></button>
+          <button type="button" class="example" data-example="review"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6 4V4a1 1 0 0 1 1-1zm6 5c0-3 5-3 5 0 0 2-3 2-3 4m0 2v.1"/></svg>Unclear request<small>Choose a team yourself</small></button>
+        </div>
+        <label class="picker">Example
+          <select id="example-select" name="example" aria-describedby="switch-note">
+            <option value="routing">Folder access</option>
+            <option value="email">New hire</option>
+            <option value="failure">Internet outage</option>
+            <option value="review">Unclear request</option>
+          </select>
+        </label>
+        <p class="meta sr-only" id="switch-note">Choose another sample request to start fresh.</p>
+      </section>
     </div>
     <details class="supporting" id="supporting">
-      <summary>Example details, evidence and case studies</summary>
+      <summary>How it works and more examples</summary>
       <div class="supporting-body">
         <div class="records">
           <details>
@@ -559,7 +565,7 @@ dd { color: var(--color-ink) }
           </details>
         </div>
         <div class="tools">
-          <a href="#queue-ticket">Browse all examples</a>
+          <a href="#queue-ticket">Choose a different request</a>
         </div>
         <aside id="studies" tabindex="-1" aria-labelledby="studies-title">
           <div>
@@ -872,9 +878,9 @@ dd { color: var(--color-ink) }
     const content = {
       routing: {
         ask: 'A teammate asks for help', body: 'Can I open the shared folder?',
-        review: 'The access team checks who can open shared folders. Sending this request won’t give anyone access.',
+        review: 'The access team handles shared folders. You’re asking them to check, not giving anyone access.',
         completeTitle: 'The access team has the request',
-        complete: 'The team can now check the request. Nobody’s access changed.',
+        complete: 'Now you know who’s handling it. Nobody’s access changed.',
         next: 'Try a new hire request'
       },
       email: {
@@ -882,7 +888,7 @@ dd { color: var(--color-ink) }
         review: 'The workplace team handles new hire setup. Check the two steps, then decide whether to send this request.',
         completeTitle: 'The workplace team has the request',
         complete: 'The team can now check the request and its two setup steps.',
-        next: 'Try a lost confirmation request'
+        next: 'Try an internet outage'
       },
       failure: {
         ask: 'A team can’t get online', body: 'Our team is offline. Can someone help?',
@@ -907,7 +913,8 @@ dd { color: var(--color-ink) }
       write('announcer', `${get('step-count').textContent}. ${get('ticket-status').textContent}`)
       const target = get(id)
       target.focus({preventScroll: true})
-      target.scrollIntoView({block: 'nearest'})
+      if (id === 'replay-note') target.scrollIntoView({block: 'nearest'})
+      else get('ticket-detail').scrollIntoView({block: 'start', behavior: 'instant'})
     }
 
     // Trace only the segment that changed. Labels and controls update immediately.
@@ -954,14 +961,14 @@ dd { color: var(--color-ink) }
       get('ticket-detail').toggleAttribute('data-return', failed || attempts > 1)
       write('step-count', `Step ${step} of 3`)
       write('gate-state', pending ? (manual && !queue ? 'Choose a team' : 'Waiting for you') : rejected ? 'Not sent' : 'Approved')
-      write('loop-label', failed ? 'Try again' : receipt ? 'Same request' : '')
+      write('loop-label', failed ? 'Check again' : receipt ? 'Same request' : '')
       write('outcome', failed ? 'Confirmation lost' : attempts > 1 ? 'Retry matched' : complete ? 'Receipt ' + receipt.id : 'Assignment')
       write('destination', attempts > 1 ? 'Same request' : assignments ? 'With the team' : pending ? 'Not sent yet' : 'Not sent')
       write('ticket-subject', ticket.subject)
       write('ticket-reference', 'Received')
       write('ticket-body', copy.body)
-      write('team-label', manual ? (queue ? 'Your team' : 'Choose a team') : 'Suggested team')
-      write('ticket-queue', queue ? team : 'No team yet')
+      write('team-label', assignments ? 'Sent to' : rejected ? 'Not sent' : manual ? (queue ? 'Your choice' : 'Needs your help') : 'Suggested team')
+      write('ticket-queue', rejected ? 'No team' : queue ? team[0].toUpperCase() + team.slice(1) : 'Choose below')
       write('ticket-priority', urgent ? 'Urgent priority.' : 'Routine priority.')
       write('priority-reason', ticket.impact === 'team' ? 'Affects a team.' : 'Affects one person.')
       get('priority-reason').classList.toggle('urgent', urgent)
@@ -976,10 +983,10 @@ dd { color: var(--color-ink) }
         note = 'No team received it and nothing changed.'
       } else if (failed) {
         title = `The ${team} has the request`
-        note = 'The confirmation was lost. Try again to confirm it without sending a duplicate.'
+        note = 'You didn’t get a confirmation. Check again without sending a second request.'
       } else if (complete) {
         title = current === 'review' ? `The ${team} has the request` : copy.completeTitle
-        note = attempts > 1 ? 'The retry confirmed the original request. No duplicate was created.' : copy.complete
+        note = attempts > 1 ? 'Confirmed. The team received just one request, even after the second check.' : copy.complete
       }
       write('task', `Step ${step} of 3. ${title}`)
       write('ticket-status', title)
@@ -1009,7 +1016,7 @@ dd { color: var(--color-ink) }
       get('next').hidden = !started || pending || failed
       get('reset').hidden = !started || pending || failed
       get('replay').hidden = !started || pending || failed
-      get('queue-ticket').hidden = !(finished || root.location?.hash === '#queue-ticket')
+      get('queue-ticket').hidden = !(finished || (!started && root.location?.hash === '#queue-ticket'))
       write('next', copy.next)
 
       write('prediction', manual ? 'No suggestion' : ticket.prediction)
@@ -1070,8 +1077,7 @@ dd { color: var(--color-ink) }
     picker.addEventListener('change', () => start(picker.value))
     for (const button of examples) {
       button.addEventListener('click', () => {
-        if (button.dataset.example === current) focus('ticket-status')
-        else start(button.dataset.example)
+        start(button.dataset.example)
       })
     }
     get('begin').addEventListener('click', () => {
@@ -1112,7 +1118,8 @@ dd { color: var(--color-ink) }
         const target = get('queue-ticket')
         target.hidden = false
         target.focus({preventScroll: true})
-        target.scrollIntoView({block: 'nearest'})
+        if (id === 'replay-note') target.scrollIntoView({block: 'nearest'})
+      else get('ticket-detail').scrollIntoView({block: 'start', behavior: 'instant'})
       }
       if (root.location.hash === '#studies') get('supporting').open = true
     })
