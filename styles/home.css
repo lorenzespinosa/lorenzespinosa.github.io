@@ -396,7 +396,8 @@ main>.sec>.wrap,main>.final>.wrap{width:100%}
   #work .sec-lede{grid-column:2;grid-row:1 / span 2;align-self:end}
   #work .cta-band{grid-column:1;justify-content:flex-start;margin:0;padding:0;border:0}
   #work .cta-band p{font-size:var(--text-lg)}
-  #services .card{gap:calc(var(--space-xs) + var(--fit-room) / 2);padding:calc(var(--fit-card) + var(--fit-room));grid-template-columns:auto minmax(0,1fr);column-gap:var(--space-sm);align-items:baseline}
+  /* Keep spare height around the grid. Wider padding wraps the copy onto extra lines. */
+  #services .card{gap:var(--space-xs) var(--space-sm);padding:var(--fit-card) min(var(--fit-card),1.25vw,var(--space-lg));grid-template-columns:auto minmax(0,1fr);align-items:baseline}
   #services .card>*{grid-column:1 / -1}
   #services .card .num{grid-column:1}
   #services .card h3{grid-column:2}
@@ -448,6 +449,10 @@ main>.sec>.wrap,main>.final>.wrap{width:100%}
   #process .chips li{font-size:var(--text-xs)}
   #who .quote,#services .card>p:not([class]),#work .work p:not([class]){font-size:var(--text-md)}
   #who .persona{padding-block:var(--space-sm)}
+}
+@media (min-width:68.8125em) and (min-height:35em) and ((max-width:79.99em) or (max-height:48.125em)){
+  #services .card{padding:var(--space-sm);row-gap:6px}
+  #services .sec-head{margin-bottom:var(--space-sm)}
 }
 @media (min-width:68.8125em) and (max-width:74.99em) and (min-height:35em){
   .process-foot{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
