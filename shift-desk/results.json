@@ -1,0 +1,1031 @@
+{
+  "scope": "Fictional offline demonstration",
+  "train": {
+    "size": 9,
+    "counts": {
+      "access": 3,
+      "onboarding": 3,
+      "incident": 3
+    },
+    "sha256": "b9cef71efc9e2a6c5b1fa201b6f00ec2dbfa11e41ec39378e16c250e4bc8ca39"
+  },
+  "heldout": {
+    "size": 12,
+    "counts": {
+      "access": 4,
+      "onboarding": 4,
+      "incident": 4
+    },
+    "sha256": "a203aef12d622996e4ba23fd3081d69b98a35a760621cfd482ab919fc88e5b55"
+  },
+  "policy": {
+    "minimumLogMargin": 1.2,
+    "review": [
+      "unknown",
+      "tie",
+      "low margin"
+    ],
+    "ratios": [
+      "numerator",
+      "denominator",
+      "value or null"
+    ]
+  },
+  "rows": [
+    {
+      "id": "H01",
+      "actual": "access",
+      "prediction": "access",
+      "margin": 3.295836866004329,
+      "decision": "access",
+      "reason": null,
+      "analysis": "correct"
+    },
+    {
+      "id": "H02",
+      "actual": "access",
+      "prediction": "access",
+      "margin": 0,
+      "decision": "review",
+      "reason": "unknown",
+      "analysis": "unknown"
+    },
+    {
+      "id": "H03",
+      "actual": "access",
+      "prediction": "onboarding",
+      "margin": 1.7917594692280545,
+      "decision": "onboarding",
+      "reason": null,
+      "analysis": "Miss: onboarding outranked access on training vocabulary"
+    },
+    {
+      "id": "H04",
+      "actual": "access",
+      "prediction": "access",
+      "margin": 0,
+      "decision": "review",
+      "reason": "tie",
+      "analysis": "tie"
+    },
+    {
+      "id": "H05",
+      "actual": "onboarding",
+      "prediction": "onboarding",
+      "margin": 2.8903717578961654,
+      "decision": "onboarding",
+      "reason": null,
+      "analysis": "correct"
+    },
+    {
+      "id": "H06",
+      "actual": "onboarding",
+      "prediction": "onboarding",
+      "margin": 2.079441541679836,
+      "decision": "onboarding",
+      "reason": null,
+      "analysis": "correct"
+    },
+    {
+      "id": "H07",
+      "actual": "onboarding",
+      "prediction": "access",
+      "margin": 0,
+      "decision": "review",
+      "reason": "unknown",
+      "analysis": "unknown"
+    },
+    {
+      "id": "H08",
+      "actual": "onboarding",
+      "prediction": "access",
+      "margin": 1.7917594692280616,
+      "decision": "access",
+      "reason": null,
+      "analysis": "Miss: access outranked onboarding on training vocabulary"
+    },
+    {
+      "id": "H09",
+      "actual": "incident",
+      "prediction": "incident",
+      "margin": 3.5835189384561126,
+      "decision": "incident",
+      "reason": null,
+      "analysis": "correct"
+    },
+    {
+      "id": "H10",
+      "actual": "incident",
+      "prediction": "incident",
+      "margin": 2.197224577336219,
+      "decision": "incident",
+      "reason": null,
+      "analysis": "correct"
+    },
+    {
+      "id": "H11",
+      "actual": "incident",
+      "prediction": "access",
+      "margin": 0,
+      "decision": "review",
+      "reason": "tie",
+      "analysis": "tie"
+    },
+    {
+      "id": "H12",
+      "actual": "incident",
+      "prediction": "access",
+      "margin": 2.1972245773362182,
+      "decision": "access",
+      "reason": null,
+      "analysis": "Miss: access outranked incident on training vocabulary"
+    }
+  ],
+  "metrics": {
+    "confusion": {
+      "access": {
+        "access": 1,
+        "onboarding": 1,
+        "incident": 0,
+        "review": 2
+      },
+      "onboarding": {
+        "access": 1,
+        "onboarding": 2,
+        "incident": 0,
+        "review": 1
+      },
+      "incident": {
+        "access": 1,
+        "onboarding": 0,
+        "incident": 2,
+        "review": 1
+      }
+    },
+    "errors": [
+      "H03",
+      "H08",
+      "H12"
+    ],
+    "reviews": [
+      "H02",
+      "H04",
+      "H07",
+      "H11"
+    ],
+    "coverage": [
+      8,
+      12,
+      0.6666666666666666
+    ],
+    "all": [
+      5,
+      12,
+      0.4166666666666667
+    ],
+    "decided": [
+      5,
+      8,
+      0.625
+    ]
+  },
+  "cases": {
+    "routing": {
+      "fixture": "routing",
+      "id": "form:F1",
+      "pending": {
+        "tickets": {
+          "form:F1": {
+            "id": "form:F1",
+            "impact": "individual",
+            "subject": "Folder access",
+            "body": "Please grant shared folder permission",
+            "revision": 1,
+            "prediction": "access",
+            "margin": 6.186208623900498,
+            "decision": "access",
+            "reason": null,
+            "sources": [
+              {
+                "id": "K1",
+                "revision": 2,
+                "excerpt": "Confirm shared folder access permission with steward.",
+                "matched": [
+                  "shared",
+                  "folder",
+                  "access",
+                  "permission"
+                ]
+              }
+            ],
+            "action": {
+              "queue": "Identity",
+              "priority": "routine",
+              "reason": "Individual impact",
+              "steps": []
+            },
+            "status": "pending"
+          }
+        },
+        "assignments": [],
+        "attempts": [],
+        "writes": [],
+        "audit": [
+          {
+            "seq": 1,
+            "id": "form:F1",
+            "event": "intake"
+          }
+        ]
+      },
+      "approved": {
+        "tickets": {
+          "form:F1": {
+            "id": "form:F1",
+            "impact": "individual",
+            "subject": "Folder access",
+            "body": "Please grant shared folder permission",
+            "revision": 1,
+            "prediction": "access",
+            "margin": 6.186208623900498,
+            "decision": "access",
+            "reason": null,
+            "sources": [
+              {
+                "id": "K1",
+                "revision": 2,
+                "excerpt": "Confirm shared folder access permission with steward.",
+                "matched": [
+                  "shared",
+                  "folder",
+                  "access",
+                  "permission"
+                ]
+              }
+            ],
+            "action": {
+              "queue": "Identity",
+              "priority": "routine",
+              "reason": "Individual impact",
+              "steps": []
+            },
+            "status": "approved"
+          }
+        },
+        "assignments": [],
+        "attempts": [],
+        "writes": [],
+        "audit": [
+          {
+            "seq": 1,
+            "id": "form:F1",
+            "event": "intake"
+          },
+          {
+            "seq": 2,
+            "id": "form:F1",
+            "event": "approve"
+          }
+        ]
+      },
+      "after": {
+        "tickets": {
+          "form:F1": {
+            "id": "form:F1",
+            "impact": "individual",
+            "subject": "Folder access",
+            "body": "Please grant shared folder permission",
+            "revision": 1,
+            "prediction": "access",
+            "margin": 6.186208623900498,
+            "decision": "access",
+            "reason": null,
+            "sources": [
+              {
+                "id": "K1",
+                "revision": 2,
+                "excerpt": "Confirm shared folder access permission with steward.",
+                "matched": [
+                  "shared",
+                  "folder",
+                  "access",
+                  "permission"
+                ]
+              }
+            ],
+            "action": {
+              "queue": "Identity",
+              "priority": "routine",
+              "reason": "Individual impact",
+              "steps": []
+            },
+            "status": "completed",
+            "receipt": {
+              "id": "R1",
+              "key": "form:F1/1"
+            }
+          }
+        },
+        "assignments": [
+          {
+            "id": "form:F1",
+            "queue": "Identity"
+          }
+        ],
+        "attempts": [
+          {
+            "key": "form:F1/1",
+            "payload": {
+              "queue": "Identity",
+              "priority": "routine",
+              "reason": "Individual impact",
+              "steps": []
+            }
+          }
+        ],
+        "writes": [
+          {
+            "key": "form:F1/1",
+            "payload": {
+              "queue": "Identity",
+              "priority": "routine",
+              "reason": "Individual impact",
+              "steps": []
+            },
+            "receipt": {
+              "id": "R1",
+              "key": "form:F1/1"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "seq": 1,
+            "id": "form:F1",
+            "event": "intake"
+          },
+          {
+            "seq": 2,
+            "id": "form:F1",
+            "event": "approve"
+          },
+          {
+            "seq": 3,
+            "id": "form:F1",
+            "event": "assignment"
+          },
+          {
+            "seq": 4,
+            "id": "form:F1",
+            "event": "attempt"
+          },
+          {
+            "seq": 5,
+            "id": "form:F1",
+            "event": "insert"
+          },
+          {
+            "seq": 6,
+            "id": "form:F1",
+            "event": "acknowledge"
+          }
+        ]
+      },
+      "receipt": {
+        "id": "R1",
+        "key": "form:F1/1"
+      },
+      "controls": {
+        "premature": "approval required",
+        "stale": "invalid decision",
+        "pendingReplayUnchanged": true,
+        "completedReplayUnchanged": true
+      }
+    },
+    "onboarding-checklist": {
+      "fixture": "email",
+      "id": "email:F1",
+      "pending": {
+        "tickets": {
+          "email:F1": {
+            "id": "email:F1",
+            "impact": "individual",
+            "subject": "New starter",
+            "body": "Laptop setup for new hire",
+            "revision": 1,
+            "prediction": "onboarding",
+            "margin": 5.780743515792334,
+            "decision": "onboarding",
+            "reason": null,
+            "sources": [
+              {
+                "id": "K2",
+                "revision": 1,
+                "excerpt": "Check new starter setup date.",
+                "matched": [
+                  "new",
+                  "starter",
+                  "setup"
+                ]
+              },
+              {
+                "id": "K3",
+                "revision": 3,
+                "excerpt": "Reserve starter laptop and equipment.",
+                "matched": [
+                  "starter",
+                  "laptop"
+                ]
+              }
+            ],
+            "action": {
+              "queue": "Workplace",
+              "priority": "routine",
+              "reason": "Individual impact",
+              "steps": [
+                {
+                  "id": "K2",
+                  "revision": 1,
+                  "excerpt": "Check new starter setup date."
+                },
+                {
+                  "id": "K3",
+                  "revision": 3,
+                  "excerpt": "Reserve starter laptop and equipment."
+                }
+              ]
+            },
+            "status": "pending"
+          }
+        },
+        "assignments": [],
+        "attempts": [],
+        "writes": [],
+        "audit": [
+          {
+            "seq": 1,
+            "id": "email:F1",
+            "event": "intake"
+          }
+        ]
+      },
+      "approved": {
+        "tickets": {
+          "email:F1": {
+            "id": "email:F1",
+            "impact": "individual",
+            "subject": "New starter",
+            "body": "Laptop setup for new hire",
+            "revision": 1,
+            "prediction": "onboarding",
+            "margin": 5.780743515792334,
+            "decision": "onboarding",
+            "reason": null,
+            "sources": [
+              {
+                "id": "K2",
+                "revision": 1,
+                "excerpt": "Check new starter setup date.",
+                "matched": [
+                  "new",
+                  "starter",
+                  "setup"
+                ]
+              },
+              {
+                "id": "K3",
+                "revision": 3,
+                "excerpt": "Reserve starter laptop and equipment.",
+                "matched": [
+                  "starter",
+                  "laptop"
+                ]
+              }
+            ],
+            "action": {
+              "queue": "Workplace",
+              "priority": "routine",
+              "reason": "Individual impact",
+              "steps": [
+                {
+                  "id": "K2",
+                  "revision": 1,
+                  "excerpt": "Check new starter setup date."
+                },
+                {
+                  "id": "K3",
+                  "revision": 3,
+                  "excerpt": "Reserve starter laptop and equipment."
+                }
+              ]
+            },
+            "status": "approved"
+          }
+        },
+        "assignments": [],
+        "attempts": [],
+        "writes": [],
+        "audit": [
+          {
+            "seq": 1,
+            "id": "email:F1",
+            "event": "intake"
+          },
+          {
+            "seq": 2,
+            "id": "email:F1",
+            "event": "approve"
+          }
+        ]
+      },
+      "after": {
+        "tickets": {
+          "email:F1": {
+            "id": "email:F1",
+            "impact": "individual",
+            "subject": "New starter",
+            "body": "Laptop setup for new hire",
+            "revision": 1,
+            "prediction": "onboarding",
+            "margin": 5.780743515792334,
+            "decision": "onboarding",
+            "reason": null,
+            "sources": [
+              {
+                "id": "K2",
+                "revision": 1,
+                "excerpt": "Check new starter setup date.",
+                "matched": [
+                  "new",
+                  "starter",
+                  "setup"
+                ]
+              },
+              {
+                "id": "K3",
+                "revision": 3,
+                "excerpt": "Reserve starter laptop and equipment.",
+                "matched": [
+                  "starter",
+                  "laptop"
+                ]
+              }
+            ],
+            "action": {
+              "queue": "Workplace",
+              "priority": "routine",
+              "reason": "Individual impact",
+              "steps": [
+                {
+                  "id": "K2",
+                  "revision": 1,
+                  "excerpt": "Check new starter setup date."
+                },
+                {
+                  "id": "K3",
+                  "revision": 3,
+                  "excerpt": "Reserve starter laptop and equipment."
+                }
+              ]
+            },
+            "status": "completed",
+            "receipt": {
+              "id": "R1",
+              "key": "email:F1/1"
+            }
+          }
+        },
+        "assignments": [
+          {
+            "id": "email:F1",
+            "queue": "Workplace"
+          }
+        ],
+        "attempts": [
+          {
+            "key": "email:F1/1",
+            "payload": {
+              "queue": "Workplace",
+              "priority": "routine",
+              "reason": "Individual impact",
+              "steps": [
+                {
+                  "id": "K2",
+                  "revision": 1,
+                  "excerpt": "Check new starter setup date."
+                },
+                {
+                  "id": "K3",
+                  "revision": 3,
+                  "excerpt": "Reserve starter laptop and equipment."
+                }
+              ]
+            }
+          }
+        ],
+        "writes": [
+          {
+            "key": "email:F1/1",
+            "payload": {
+              "queue": "Workplace",
+              "priority": "routine",
+              "reason": "Individual impact",
+              "steps": [
+                {
+                  "id": "K2",
+                  "revision": 1,
+                  "excerpt": "Check new starter setup date."
+                },
+                {
+                  "id": "K3",
+                  "revision": 3,
+                  "excerpt": "Reserve starter laptop and equipment."
+                }
+              ]
+            },
+            "receipt": {
+              "id": "R1",
+              "key": "email:F1/1"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "seq": 1,
+            "id": "email:F1",
+            "event": "intake"
+          },
+          {
+            "seq": 2,
+            "id": "email:F1",
+            "event": "approve"
+          },
+          {
+            "seq": 3,
+            "id": "email:F1",
+            "event": "assignment"
+          },
+          {
+            "seq": 4,
+            "id": "email:F1",
+            "event": "attempt"
+          },
+          {
+            "seq": 5,
+            "id": "email:F1",
+            "event": "insert"
+          },
+          {
+            "seq": 6,
+            "id": "email:F1",
+            "event": "acknowledge"
+          }
+        ]
+      },
+      "receipt": {
+        "id": "R1",
+        "key": "email:F1/1"
+      },
+      "controls": {
+        "premature": "approval required",
+        "stale": "invalid decision",
+        "pendingReplayUnchanged": true,
+        "completedReplayUnchanged": true
+      }
+    },
+    "failure-recovery": {
+      "fixture": "failure",
+      "id": "form:F3",
+      "pending": {
+        "tickets": {
+          "form:F3": {
+            "id": "form:F3",
+            "impact": "team",
+            "subject": "Service down",
+            "body": "Team offline during outage",
+            "revision": 1,
+            "prediction": "incident",
+            "margin": 5.087596335232387,
+            "decision": "incident",
+            "reason": null,
+            "sources": [
+              {
+                "id": "K4",
+                "revision": 1,
+                "excerpt": "Verify service outage scope with team.",
+                "matched": [
+                  "service",
+                  "outage",
+                  "team"
+                ]
+              }
+            ],
+            "action": {
+              "queue": "Service",
+              "priority": "urgent",
+              "reason": "Reported team impact",
+              "steps": []
+            },
+            "status": "pending"
+          }
+        },
+        "assignments": [],
+        "attempts": [],
+        "writes": [],
+        "audit": [
+          {
+            "seq": 1,
+            "id": "form:F3",
+            "event": "intake"
+          }
+        ]
+      },
+      "approved": {
+        "tickets": {
+          "form:F3": {
+            "id": "form:F3",
+            "impact": "team",
+            "subject": "Service down",
+            "body": "Team offline during outage",
+            "revision": 1,
+            "prediction": "incident",
+            "margin": 5.087596335232387,
+            "decision": "incident",
+            "reason": null,
+            "sources": [
+              {
+                "id": "K4",
+                "revision": 1,
+                "excerpt": "Verify service outage scope with team.",
+                "matched": [
+                  "service",
+                  "outage",
+                  "team"
+                ]
+              }
+            ],
+            "action": {
+              "queue": "Service",
+              "priority": "urgent",
+              "reason": "Reported team impact",
+              "steps": []
+            },
+            "status": "approved"
+          }
+        },
+        "assignments": [],
+        "attempts": [],
+        "writes": [],
+        "audit": [
+          {
+            "seq": 1,
+            "id": "form:F3",
+            "event": "intake"
+          },
+          {
+            "seq": 2,
+            "id": "form:F3",
+            "event": "approve"
+          }
+        ]
+      },
+      "failed": {
+        "tickets": {
+          "form:F3": {
+            "id": "form:F3",
+            "impact": "team",
+            "subject": "Service down",
+            "body": "Team offline during outage",
+            "revision": 1,
+            "prediction": "incident",
+            "margin": 5.087596335232387,
+            "decision": "incident",
+            "reason": null,
+            "sources": [
+              {
+                "id": "K4",
+                "revision": 1,
+                "excerpt": "Verify service outage scope with team.",
+                "matched": [
+                  "service",
+                  "outage",
+                  "team"
+                ]
+              }
+            ],
+            "action": {
+              "queue": "Service",
+              "priority": "urgent",
+              "reason": "Reported team impact",
+              "steps": []
+            },
+            "status": "failed"
+          }
+        },
+        "assignments": [
+          {
+            "id": "form:F3",
+            "queue": "Service"
+          }
+        ],
+        "attempts": [
+          {
+            "key": "form:F3/1",
+            "payload": {
+              "queue": "Service",
+              "priority": "urgent",
+              "reason": "Reported team impact",
+              "steps": []
+            }
+          }
+        ],
+        "writes": [
+          {
+            "key": "form:F3/1",
+            "payload": {
+              "queue": "Service",
+              "priority": "urgent",
+              "reason": "Reported team impact",
+              "steps": []
+            },
+            "receipt": {
+              "id": "R1",
+              "key": "form:F3/1"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "seq": 1,
+            "id": "form:F3",
+            "event": "intake"
+          },
+          {
+            "seq": 2,
+            "id": "form:F3",
+            "event": "approve"
+          },
+          {
+            "seq": 3,
+            "id": "form:F3",
+            "event": "assignment"
+          },
+          {
+            "seq": 4,
+            "id": "form:F3",
+            "event": "attempt"
+          },
+          {
+            "seq": 5,
+            "id": "form:F3",
+            "event": "insert"
+          },
+          {
+            "seq": 6,
+            "id": "form:F3",
+            "event": "fault"
+          }
+        ]
+      },
+      "after": {
+        "tickets": {
+          "form:F3": {
+            "id": "form:F3",
+            "impact": "team",
+            "subject": "Service down",
+            "body": "Team offline during outage",
+            "revision": 1,
+            "prediction": "incident",
+            "margin": 5.087596335232387,
+            "decision": "incident",
+            "reason": null,
+            "sources": [
+              {
+                "id": "K4",
+                "revision": 1,
+                "excerpt": "Verify service outage scope with team.",
+                "matched": [
+                  "service",
+                  "outage",
+                  "team"
+                ]
+              }
+            ],
+            "action": {
+              "queue": "Service",
+              "priority": "urgent",
+              "reason": "Reported team impact",
+              "steps": []
+            },
+            "status": "completed",
+            "receipt": {
+              "id": "R1",
+              "key": "form:F3/1"
+            }
+          }
+        },
+        "assignments": [
+          {
+            "id": "form:F3",
+            "queue": "Service"
+          }
+        ],
+        "attempts": [
+          {
+            "key": "form:F3/1",
+            "payload": {
+              "queue": "Service",
+              "priority": "urgent",
+              "reason": "Reported team impact",
+              "steps": []
+            }
+          },
+          {
+            "key": "form:F3/1",
+            "payload": {
+              "queue": "Service",
+              "priority": "urgent",
+              "reason": "Reported team impact",
+              "steps": []
+            }
+          }
+        ],
+        "writes": [
+          {
+            "key": "form:F3/1",
+            "payload": {
+              "queue": "Service",
+              "priority": "urgent",
+              "reason": "Reported team impact",
+              "steps": []
+            },
+            "receipt": {
+              "id": "R1",
+              "key": "form:F3/1"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "seq": 1,
+            "id": "form:F3",
+            "event": "intake"
+          },
+          {
+            "seq": 2,
+            "id": "form:F3",
+            "event": "approve"
+          },
+          {
+            "seq": 3,
+            "id": "form:F3",
+            "event": "assignment"
+          },
+          {
+            "seq": 4,
+            "id": "form:F3",
+            "event": "attempt"
+          },
+          {
+            "seq": 5,
+            "id": "form:F3",
+            "event": "insert"
+          },
+          {
+            "seq": 6,
+            "id": "form:F3",
+            "event": "fault"
+          },
+          {
+            "seq": 7,
+            "id": "form:F3",
+            "event": "attempt"
+          },
+          {
+            "seq": 8,
+            "id": "form:F3",
+            "event": "reuse"
+          },
+          {
+            "seq": 9,
+            "id": "form:F3",
+            "event": "acknowledge"
+          }
+        ]
+      },
+      "receipt": {
+        "id": "R1",
+        "key": "form:F3/1"
+      },
+      "controls": {
+        "premature": "approval required",
+        "stale": "invalid decision",
+        "pendingReplayUnchanged": true,
+        "dispatch": "acknowledgement lost",
+        "altered": "payload conflict",
+        "failedReplayUnchanged": true,
+        "completedReplayUnchanged": true
+      }
+    }
+  }
+}

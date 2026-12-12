@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Failure recovery | Shift Desk | Lorenz Espinosa</title>
+  <meta name="description" content="I simulated a lost acknowledgement in Shift Desk and traced how a manual retry returned the original receipt after two attempts and one write.">
+  <link rel="canonical" href="https://lorenzespinosa.com/shift-desk/failure-recovery/">
+  <link rel="stylesheet" href="/shift-desk/cases.css">
+</head>
+<body>
+  <header>
+    <a href="/">Lorenz Espinosa</a>
+    <a href="/shift-desk/">Open Shift Desk demo</a>
+  </header>
+  <main>
+    <article>
+      <p class="label">Shift Desk / 03 · Fictional offline test</p>
+      <h1>The record was saved. The reply was lost.</h1>
+      <p class="lead">I interrupted the reply just after the destination saved an incident. Could an operator retry without creating a second record?</p>
+
+      <section>
+        <h2>A blank receipt on the ticket</h2>
+        <p><strong>Before.</strong> With no confirmation, the operator could only guess whether sending the incident again would create a duplicate.</p>
+        <p><strong>After.</strong> I gave the approved action a key made from the ticket ID and revision. A manual retry sends the same details under that key, so the destination can find the original record and return its receipt.</p>
+      </section>
+
+      <figure>
+        <figcaption>Where the first attempt failed</figcaption>
+        <ol>
+          <li><strong>Approve urgent routing</strong> “Team offline during outage” indicated team impact. The operator checked K4, revision 1, “Verify service outage scope with team,” and approved the Service queue.</li>
+          <li><strong>Save the incident</strong> The simulated destination stored the action under <code>form:F3/1</code> and issued R1. A receipt pairs a confirmation number with the key for the saved action.</li>
+          <li><strong>Lose the reply</strong> I triggered the fault before confirmation reached the desk. The ticket showed no receipt, even though the stored record already contained R1.</li>
+          <li><strong>Retry manually</strong> The operator sent the same approved action again. The destination reused the record and returned R1. The desk could now match the ticket to the saved action.</li>
+        </ol>
+      </figure>
+
+      <section>
+        <p class="label">Recorded result</p>
+        <h2>2 attempts, 1 write</h2>
+        <p>At failure I counted 1 assignment, 1 attempt and 1 write. Audit events 5 and 6 show the save followed by the fault. Events 7 through 9 show the second attempt, reuse and confirmation. The assignment count stayed at 1.</p>
+        <p>I also checked two alternatives. Replaying the original form left the failed state unchanged. Sending changed details under the same key raised a conflict and preserved the first record.</p>
+        <p class="source"><strong>Sources.</strong> Form F3, rule K4 and the failed, controls and after records under <code>cases.failure-recovery</code> in the <a href="/shift-desk/results.json">recorded test results (JSON)</a>.</p>
+      </section>
+
+      <section>
+        <h2>The session boundary</h2>
+        <p>I kept the records in memory for one offline session. This run tells me what happened on a manual retry within that session. It leaves recovery after a restart and simultaneous deliveries untested.</p>
+      </section>
+    </article>
+    <nav aria-label="Other Shift Desk case studies">
+      <p class="label">More from Shift Desk</p>
+      <a href="/shift-desk/routing/">Folder access routing</a>
+      <a href="/shift-desk/onboarding-checklist/">Onboarding checklist</a>
+    </nav>
+  </main>
+  <footer>
+    <a href="/">Portfolio</a>
+    <a href="/Lorenz-Espinosa-CV.pdf">Lorenz Espinosa CV (PDF)</a>
+  </footer>
+</body>
+</html>

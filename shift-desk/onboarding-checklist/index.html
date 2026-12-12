@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Onboarding checklist | Shift Desk | Lorenz Espinosa</title>
+  <meta name="description" content="I traced two onboarding instructions from a fictional email through human approval to the checklist recorded by Shift Desk for Workplace.">
+  <link rel="canonical" href="https://lorenzespinosa.com/shift-desk/onboarding-checklist/">
+  <link rel="stylesheet" href="/shift-desk/cases.css">
+</head>
+<body>
+  <header>
+    <a href="/">Lorenz Espinosa</a>
+    <a href="/shift-desk/">Open Shift Desk demo</a>
+  </header>
+  <main>
+    <article>
+      <p class="label">Shift Desk / 02 · Fictional offline test</p>
+      <h1>Check the date before the laptop</h1>
+      <p class="lead">A laptop request left out the start date. I made the date check the first item in the plan an operator reviews.</p>
+
+      <section>
+        <h2>What the email left unsaid</h2>
+        <p><strong>Before.</strong> An operator copying “Laptop setup for new hire” into a task had to remember to check the date before reserving equipment.</p>
+        <p><strong>After.</strong> I attached the source and revision to each checklist item. The operator can see the order of work and check both instructions before handing the plan to Workplace.</p>
+      </section>
+
+      <figure>
+        <figcaption>The proposed Workplace checklist</figcaption>
+        <ol>
+          <li><strong>Identify the email</strong> I used the message ID to label the request <code>email:F1</code>. A form numbered F1 stays separate.</li>
+          <li><strong>Check the date first</strong> K2, revision 1, supplies the first instruction. “Check new starter setup date.”</li>
+          <li><strong>Plan the reservation second</strong> K3, revision 3, supplies the next instruction. “Reserve starter laptop and equipment.”</li>
+          <li><strong>Review the whole plan</strong> The operator checked routine priority, both steps and the Workplace queue, then approved the handoff. Rejection would stop it.</li>
+        </ol>
+      </figure>
+
+      <section>
+        <p class="label">Recorded result</p>
+        <h2>2 steps proposed, 2 recorded in order</h2>
+        <p>I compared the pending checklist with the saved plan. Both instructions kept their wording, order and source revisions. There were 0 attempts before approval. After approval I counted 1 assignment, 1 attempt and 1 write. Receipt R1 confirms the simulated destination saved the plan.</p>
+        <p class="source"><strong>Sources.</strong> The new starter email, rules K2 and K3 and <code>cases.onboarding-checklist</code> in the <a href="/shift-desk/results.json">recorded test results (JSON)</a>. I compared the pending ticket’s action steps with the steps in the first write.</p>
+      </section>
+
+      <section>
+        <h2>What still needs a person</h2>
+        <p>If the model offers no suggestion, an operator must choose a queue and then approve the revised action separately. I used a fixed sequence for Workplace. The offline test connected to no mailbox, verified no date and reserved no laptop.</p>
+      </section>
+    </article>
+    <nav aria-label="Other Shift Desk case studies">
+      <p class="label">More from Shift Desk</p>
+      <a href="/shift-desk/routing/">Folder access routing</a>
+      <a href="/shift-desk/failure-recovery/">Failure recovery</a>
+    </nav>
+  </main>
+  <footer>
+    <a href="/">Portfolio</a>
+    <a href="/Lorenz-Espinosa-CV.pdf">Lorenz Espinosa CV (PDF)</a>
+  </footer>
+</body>
+</html>

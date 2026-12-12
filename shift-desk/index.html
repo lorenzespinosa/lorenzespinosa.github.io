@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shift Desk | Ticket automation demo by Lorenz Espinosa</title>
+  <meta name="description" content="Try routing a fictional ticket, reviewing a new starter checklist and recovering a lost confirmation. Explore three case studies with recorded test results.">
+  <link rel="canonical" href="https://lorenzespinosa.com/shift-desk/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+:root {
+  --shell: #f4f7fa;
+  --sheet: #fff;
+  --ink: #1b2835;
+  --muted: #536273;
+  --primary: #174978;
+  --boundary: #778497;
+  --rule: #dce4ed;
+  --success: #145a48;
+  --success-surface: #e9f6f0;
+  --failure: #982f3c;
+  --failure-surface: #fff0f0;
+  color: var(--ink);
+  background: var(--shell);
+  font: 400 16px / 24px system-ui, sans-serif;
+  scroll-padding-block: 72px 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; overflow-wrap: anywhere; }
+h1, h2, h3, h4, p, dl, dd { margin: 0; }
+h1, h2 { font-size: 20px; line-height: 28px; font-weight: 600; }
+h3, h4, strong { font-size: 16px; line-height: 24px; font-weight: 600; }
+
+:is(button, a):focus-visible, #ticket-subject:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.desk-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 56px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--shell);
+}
+
+.desk-header p, .metadata, dt, .queue-id, .queue-status, .queue-selection {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  max-width: 1280px;
+  margin: 16px auto;
+  padding: 0 16px;
+}
+
+.queue, .ticket { min-width: 0; background: var(--sheet); }
+.queue { padding: 16px; border-right: 1px solid var(--rule); }
+.queue-list { margin: 8px 0 0; padding: 0; list-style: none; }
+.ticket { padding: 16px; }
+
+button, select {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--boundary);
+  border-radius: 4px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+select { min-height: 36px; padding: 4px 8px; }
+.desk-header label { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: 14px; }
+
+.queue-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-left: 4px solid var(--primary);
+  border-radius: 0;
+  background: var(--shell);
+  text-align: left;
+}
+
+.queue-subject, .queue-selection { font-weight: 600; }
+.queue-status, .queue-selection { text-align: right; }
+
+.ticket-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ticket-status {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--shell);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.ticket-status[data-status="completed"] {
+  background: var(--success-surface);
+  color: var(--success);
+}
+
+.ticket-status[data-status="failed"] { background: var(--failure-surface); color: var(--failure); }
+.ticket-status[data-status="rejected"] { color: var(--failure); }
+
+.ticket-section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 8px 16px;
+  margin-top: 8px;
+}
+
+.sources { margin: 8px 0 0; padding-left: 24px; }
+.sources li + li { margin-top: 8px; }
+#no-sources, .ticket h4 { margin-top: 8px; }
+
+.decision-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.primary { border-color: var(--primary); background: var(--primary); color: var(--sheet); }
+
+.audit {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.audit li { padding: 4px 0; }
+.audit li + li { border-top: 1px solid var(--rule); }
+.checklist { margin: 8px 0 0; padding-left: 0; list-style: none; }
+.checklist li + li { margin-top: 8px; }
+.check-step { width: 100%; text-align: left; }
+.check-step[aria-pressed="true"] { border-color: var(--success); background: var(--success-surface); }
+.recovery-note { margin-top: 8px; color: var(--failure); }
+.retry { margin-top: 8px; border-color: var(--failure); }
+
+.queue-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--primary);
+}
+
+@media (max-width: 760px) {
+  .desk-header { align-items: start; flex-wrap: wrap; }
+  .desk { grid-template-columns: minmax(0, 1fr); }
+  .queue { border-right: 0; border-bottom: 1px solid var(--rule); }
+}
+
+
+.desk { grid-template-rows: auto 1fr; }
+#example-select { min-height: 44px; font-size: 16px; }
+#example-select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+#replay-note { color: var(--muted); margin-top: 8px; }
+.queue-status { max-width: 10em; }
+.queue-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.check-step[aria-pressed="true"]::before { content: 'Reviewed · '; font-weight: 600; }
+.primary:disabled { background: var(--shell); color: var(--muted); border-color: var(--boundary); cursor: not-allowed; }
+@media (max-width:600px) {
+ :root { scroll-padding-top: 128px; }
+ .desk-header label { order: 1; width: 100%; justify-content: space-between; }
+ #example-select { max-width: 74%; }
+ .ticket-header { flex-wrap: wrap; }
+}
+@media (max-height:480px) { .desk-header { position: static; } }
+.ticket { grid-area: 1 / 2 / 3 / 3; }
+#studies { background: white; border-right: 1px solid var(--rule); padding: 16px; min-width: 0; }
+#studies nav:first-of-type { margin: 8px 0 16px; }
+#studies nav a { display: flex; border-bottom: 1px solid var(--rule); }
+#studies p { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 12px 0 4px; }
+#studies nav:last-child { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 16px; margin-top: 12px; }
+#studies a, .read-cases { display: inline-flex; align-items: center; color: var(--primary); min-height: 44px; text-underline-offset: 3px; }
+#studies:focus { outline: 2px solid var(--primary); outline-offset: -2px; }
+.read-cases { display: none; }
+@media (max-width:760px) {
+ .desk { grid-template-rows: auto; }
+ .ticket { grid-area: auto; }
+ #studies { border: 0; border-top: 4px solid var(--shell); }
+ .read-cases { display: inline-flex; float: right; margin: -8px 0 0 8px; font-size:14px; }
+}
+  </style>
+</head>
+<body>
+  <header class="desk-header">
+    <h1>Shift Desk</h1>
+    <label>Example <select id="example-select"><option value="routing">Routing</option><option value="email">Onboarding checklist</option><option value="failure">Failure recovery</option><option value="review">Manual review</option></select></label>
+    <p>Fictional · Offline</p>
+  </header>
+
+  <main class="desk">
+    <section class="queue" aria-labelledby="queue-heading">
+      <a class="read-cases" href="#studies">Case studies ↓</a>
+      <h2 id="queue-heading">Queue</h2>
+      <ul class="queue-list">
+        <li>
+          <button type="button" class="queue-row" id="queue-ticket" aria-current="true" aria-controls="ticket-detail">
+            <span id="queue-subject" class="queue-subject"></span>
+            <span id="queue-status" class="queue-status"></span>
+            <span id="queue-id" class="queue-id"></span>
+            <span class="queue-selection">Selected</span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <article id="ticket-detail" class="ticket" aria-labelledby="ticket-subject">
+      <header class="ticket-header">
+        <div>
+          <h2 id="ticket-subject" tabindex="-1"></h2>
+          <p class="metadata" id="ticket-reference"></p>
+        </div>
+        <p id="ticket-status" class="ticket-status" role="status"></p>
+      </header>
+      <p id="ticket-body"></p>
+
+      <section class="ticket-section" aria-labelledby="proposal-heading">
+        <h3 id="proposal-heading">Proposed routing</h3>
+        <dl class="fields">
+          <div><dt>Queue</dt><dd id="ticket-queue"></dd></div>
+          <div><dt>Priority</dt><dd id="ticket-priority"></dd></div>
+          <div><dt>Priority reason</dt><dd id="priority-reason"></dd></div>
+          <div><dt>Predicted class</dt><dd id="prediction"></dd></div>
+          <div><dt>Log-score margin</dt><dd id="prediction-margin"></dd></div>
+        </dl>
+      </section>
+
+      <section class="ticket-section" aria-labelledby="sources-heading">
+        <h3 id="sources-heading">Knowledge base matches</h3>
+        <ol id="sources" class="sources"></ol>
+        <p id="no-sources" hidden>No matching source</p>
+      </section>
+
+      <section id="checklist-section" class="ticket-section" aria-labelledby="checklist-heading" hidden>
+        <h3 id="checklist-heading">Ordered checklist</h3>
+        <ol id="checklist" class="checklist"></ol>
+      </section>
+
+      <div id="decision-actions" class="decision-actions" hidden>
+        <button type="button" id="reject">Reject</button>
+        <button type="button" id="approve" class="primary">Approve routing</button>
+      </div>
+      <div id="review-actions" class="decision-actions" hidden>
+        <span>Manual queue selection required</span>
+        <button type="button" data-queue="Identity">Select Identity</button>
+        <button type="button" data-queue="Workplace">Select Workplace</button>
+        <button type="button" data-queue="Service">Select Service</button>
+      </div>
+
+      <section class="ticket-section" aria-labelledby="dispatch-heading">
+        <h3 id="dispatch-heading">Dispatch record</h3>
+        <dl class="fields">
+          <div><dt>Assignment</dt><dd id="assignment"></dd></div>
+          <div><dt>Attempts</dt><dd id="attempt-count"></dd></div>
+          <div><dt>Writes</dt><dd id="write-count"></dd></div>
+          <div><dt>Receipt</dt><dd id="receipt-id"></dd></div>
+          <div><dt>Action key</dt><dd id="action-key"></dd></div>
+        </dl>
+        <h4>Audit trail</h4>
+        <ol id="audit" class="audit" role="list"></ol>
+        <p id="recovery-note" class="recovery-note" role="status"></p>
+        <button type="button" id="retry" class="retry" hidden>Retry same action</button>
+      </section>
+      <div class="decision-actions">
+        <button type="button" id="replay">Replay intake</button>
+        <button type="button" id="reset">Reset example</button>
+      </div>
+      <p id="replay-note" role="status"></p>
+      <a class="queue-link" href="#queue-ticket">Back to queue</a>
+    </article>
+    <aside id="studies" aria-labelledby="studies-title" tabindex="-1">
+      <h2 id="studies-title">Case studies</h2>
+      <nav aria-label="Read the case studies">
+        <a href="/shift-desk/routing/">01 · Folder access routing</a>
+        <a href="/shift-desk/onboarding-checklist/">02 · Onboarding checklist</a>
+        <a href="/shift-desk/failure-recovery/">03 · Failure recovery</a>
+      </nav>
+      <p>These examples run in your browser. Switching examples starts a fresh session. No emails go out and no permissions change.</p>
+      <p>On 12 fictional test tickets, the classifier got 5 right, missed 3 and left 4 for human review. Every handoff requires approval.</p>
+      <a href="/shift-desk/results.json">View test results (JSON)</a>
+      <nav aria-label="Portfolio"><a href="/">Lorenz Espinosa</a><a href="/Lorenz-Espinosa-CV.pdf">CV (PDF)</a></nav>
+    </aside>
+  </main>
+
+<script>
+;(function (root) {
+  'use strict'
+
+  const train = [
+    ['A1','access','grant folder access permission'],
+    ['A2','access','shared folder permission request'],
+    ['A3','access','access account grant login'],
+    ['O1','onboarding','new starter laptop setup'],
+    ['O2','onboarding','welcome new hire account'],
+    ['O3','onboarding','starter setup equipment request'],
+    ['I1','incident','service outage team offline'],
+    ['I2','incident','login service down outage'],
+    ['I3','incident','team offline connection broken']
+  ].map(([id, label, text]) => ({id, label, text}))
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = train
+  else (root.OperationsFixtures ??= {}).train = train
+})(globalThis)
+
+</script>
+<script>
+;(function (root) {
+  'use strict'
+
+  const kb = [
+    {id:'K1', revision:2, excerpt:'Confirm shared folder access permission with steward.'},
+    {id:'K2', revision:1, excerpt:'Check new starter setup date.'},
+    {id:'K3', revision:3, excerpt:'Reserve starter laptop and equipment.'},
+    {id:'K4', revision:1, excerpt:'Verify service outage scope with team.'}
+  ]
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = kb
+  else (root.OperationsFixtures ??= {}).kb = kb
+})(globalThis)
+
+</script>
+<script>
+;(function (root) {
+  'use strict'
+
+  const examples = {
+    routing: {source:'form', id:' F1 ', subject:' Folder  access ', body:'Please grant shared folder permission', impact:'individual'},
+    email: {source:'email', messageId:' F1 ', id:'ignored', subject:'New starter', text:' Laptop setup for new hire ', body:'ignored', impact:'individual'},
+    failure: {source:'form', id:'F3', subject:'Service down', body:'Team offline during outage', impact:'team'}
+  }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = examples
+  else (root.OperationsFixtures ??= {}).examples = examples
+})(globalThis)
+
+</script>
+<script>
+// Fictional offline operations. No shared session state.
+;(function (root) {
+  'use strict'
+  const copy = structuredClone
+  const clean = value => value.trim().replace(/\s+/g, ' ')
+  const tokens = text => text.toLowerCase().match(/[a-z0-9]+/g) || []
+  const queues = {access:'Identity', onboarding:'Workplace', incident:'Service'}
+  const byId = (a,b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0
+
+  function train(rows) {
+    const classes = Object.create(null)
+    const vocab = new Set()
+    for (const {label,text} of rows) {
+      const c = classes[label] ??= {docs:0, total:0, counts:Object.create(null)}
+      c.docs++
+      for (const word of tokens(text)) {
+        vocab.add(word)
+        c.total++
+        c.counts[word] = (c.counts[word] || 0) + 1
+      }
+    }
+    return {classes, vocab, size:rows.length}
+  }
+
+  const threshold = 1.2
+  function predict(model, text) {
+    const words = tokens(text).filter(w => model.vocab.has(w))
+    const scores = Object.entries(model.classes).map(([id,c]) => {
+      let score = Math.log(c.docs / model.size)
+      for (const w of words) score += Math.log(((c.counts[w] || 0) + 1) / (c.total + model.vocab.size))
+      return {id,score}
+    }).sort((a,b) => b.score - a.score || byId(a,b))
+    const margin = scores[0].score - scores[1].score
+    const reason = !words.length ? 'unknown' : !margin ? 'tie' : margin < threshold ? 'low margin' : null
+    return {prediction:scores[0].id, margin, decision:reason ? 'review' : scores[0].id, reason}
+  }
+
+  function rankKB(kb, text) {
+    const words = new Set(tokens(text))
+    return kb.map(entry => ({
+      ...entry, matched:[...new Set(tokens(entry.excerpt))].filter(w => words.has(w))
+    })).filter(e => e.matched.length)
+      .sort((a,b) => b.matched.length - a.matched.length || byId(a,b))
+  }
+
+  function createSession(rows, articles, options = {}) {
+    const model = train(rows)
+    const kb = copy(articles)
+    const state = {tickets:{}, assignments:[], attempts:[], writes:[], audit:[]}
+    function log(id, event) {
+      state.audit.push({seq:state.audit.length + 1, id, event})
+    }
+    function propose(queue,impact) {
+      const team = impact === 'team'
+      return {queue, priority:team ? 'urgent' : 'routine',
+        reason:team ? 'Reported team impact' : 'Individual impact',
+        steps:queue === 'Workplace' ? ['K2','K3'].map(id => kb.find(k => k.id === id)) : []}
+    }
+    function intake(raw) {
+      const email = raw.source === 'email'
+      if (!email && raw.source !== 'form') throw Error('unknown source')
+      const externalId = clean(email ? raw.messageId : raw.id)
+      if (!externalId) throw Error('missing ID')
+      const id = raw.source + ':' + externalId
+      const subject = clean(raw.subject)
+      const body = clean(email ? raw.text : raw.body)
+      const prior = state.tickets[id]
+      if (prior) {
+        if (prior.subject !== subject || prior.body !== body || prior.impact !== raw.impact) throw Error('intake conflict')
+        return copy(prior)
+      }
+      const text = subject + ' ' + body
+      const result = predict(model,text)
+      const action = propose(queues[result.decision] || null,raw.impact)
+      const ticket = {id, impact:raw.impact, subject, body, revision:1, ...result, sources:rankKB(kb,text), action, status:'pending'}
+      state.tickets[id] = ticket
+      log(id,'intake')
+      return copy(ticket)
+    }
+    function decide({id,revision,action,choice,queue}) {
+      const t = state.tickets[id]
+      if (t?.status !== 'pending' || t.revision !== revision ||
+          JSON.stringify(t.action) !== JSON.stringify(action)) throw Error('invalid decision')
+      if (choice === 'reject') {
+        t.status = 'rejected'
+        log(id,'reject')
+        return copy(t)
+      }
+      if (choice === 'select' && !action.queue && Object.values(queues).includes(queue)) {
+        t.action = propose(queue,t.impact)
+        t.revision++
+        log(id,'select')
+        return copy(t)
+      }
+      if (choice !== 'approve' || !action.queue) throw Error('invalid decision')
+      t.status = 'approved'
+      log(id,'approve')
+      return copy(t)
+    }
+    let loseAck = options.loseAck
+    function submit(t, requested = t.action) {
+      const key = t.id + '/' + t.revision
+      const stored = state.writes.find(w => w.key === key)
+      if (JSON.stringify(requested) !== JSON.stringify(stored?.payload ?? t.action)) throw Error('payload conflict')
+      const payload = copy(t.action)
+      state.attempts.push({key,payload})
+      log(t.id,'attempt')
+      const receipt = stored?.receipt ?? {id:'R' + (state.writes.length + 1),key}
+      if (stored) {
+        log(t.id,'reuse')
+      } else {
+        state.writes.push({key,payload,receipt})
+        log(t.id,'insert')
+        if (loseAck) {
+          loseAck = false
+          t.status = 'failed'
+          log(t.id,'fault')
+          throw Error('acknowledgement lost')
+        }
+      }
+      t.receipt = receipt
+      t.status = 'completed'
+      log(t.id,'acknowledge')
+      return copy(receipt)
+    }
+    function dispatch(id) {
+      const t = state.tickets[id]
+      if (t?.status !== 'approved') throw Error('approval required')
+      state.assignments.push({id, queue:t.action.queue})
+      log(id,'assignment')
+      return submit(t)
+    }
+    function retry(id, requested) {
+      if (state.tickets[id]?.status !== 'failed') throw Error('failed dispatch required')
+      return submit(state.tickets[id],requested)
+    }
+    return {intake, decide, dispatch, retry, snapshot:() => copy(state)}
+  }
+
+  const api = {threshold,train,predict,rankKB,createSession}
+  if (typeof module !== 'undefined' && module.exports) module.exports = api
+  else root.Operations = api
+})(globalThis)
+
+</script>
+<script>
+;(function (root) {
+  'use strict'
+
+  const isNode = typeof module !== 'undefined' && module.exports
+  const {createSession} = isNode ? require('./core.js') : root.Operations
+  const {train, kb, examples} = isNode ? {
+    train: require('./fixtures/train.js'),
+    kb: require('./fixtures/kb.js'),
+    examples: require('./fixtures/examples.js')
+  } : root.OperationsFixtures
+
+  const reviewExample = {
+    source: 'form', id: 'F2', subject: 'Unclear request',
+    body: 'Please help with this', impact: 'individual'
+  }
+
+  function createDesk(exampleName = 'routing') {
+    const available = {...examples, review: reviewExample}
+    let name = exampleName
+    let session
+    let id
+
+    function start(next = name) {
+      name = next
+      const example = available[name]
+      if (!example) throw Error('unknown example')
+      session = createSession(train, kb, {loseAck: name === 'failure'})
+      id = session.intake(example).id
+    }
+    start()
+
+    function view() {
+      const snapshot = session.snapshot()
+      return {ticket: snapshot.tickets[id], snapshot}
+    }
+
+    function decide(choice) {
+      const {id, revision, action} = view().ticket
+      session.decide({id, revision, action, choice})
+    }
+
+    return {
+      view,
+      approve() {
+        decide('approve')
+        try {
+          session.dispatch(id)
+        } catch (error) {
+          if (view().ticket.status !== 'failed') throw error
+        }
+      },
+      reject() {
+        decide('reject')
+      },
+      select(queue) {
+        const {id, revision, action} = view().ticket
+        session.decide({id, revision, action, choice: 'select', queue})
+      },
+      retry() {
+        session.retry(id)
+      },
+      reset() {
+        start()
+      },
+      open(next) {
+        start(next)
+      },
+      replay() {
+        session.intake(available[name])
+      }
+    }
+  }
+
+  function mountDesk(desk, document) {
+    const get = id => document.getElementById(id)
+    const write = (id, value) => { get(id).textContent = value }
+    const statuses = {pending: 'Pending', completed: 'Completed', rejected: 'Rejected', failed: 'Acknowledgement lost'}
+    const heading = get('ticket-subject')
+
+    function render() {
+      const {ticket, snapshot} = desk.view()
+      const {action, sources, receipt} = ticket
+      const [channel, formId] = ticket.id.split(':')
+      write('replay-note', '')
+      const status = ticket.status === 'pending' && !action.queue ? 'Needs review' : statuses[ticket.status]
+
+      write('queue-subject', ticket.subject)
+      write('queue-id', `${formId} · ${channel === 'email' ? 'Email' : 'Form'}`)
+      write('queue-status', status)
+      write('ticket-subject', ticket.subject)
+      write('ticket-reference', `${ticket.id} · revision ${ticket.revision}`)
+      write('ticket-status', status)
+      get('ticket-status').dataset.status = ticket.status
+      write('ticket-body', ticket.body)
+      write('ticket-queue', action.queue ?? 'Choose a queue')
+      write('ticket-priority', action.priority)
+      write('priority-reason', action.reason)
+      write('prediction', ticket.decision === 'review' ? 'No suggestion' : ticket.prediction)
+      write('prediction-margin', ticket.margin.toFixed(2))
+
+      get('sources').replaceChildren(...sources.map(({id, revision, excerpt, matched}) => {
+        const item = document.createElement('li')
+        const reference = document.createElement('strong')
+        const quotation = document.createElement('p')
+        const terms = document.createElement('p')
+        reference.textContent = `${id} · revision ${revision}`
+        quotation.textContent = excerpt
+        terms.className = 'metadata'
+        terms.textContent = `Matched terms: ${matched.join(', ')}`
+        item.append(reference, quotation, terms)
+        return item
+      }))
+      get('no-sources').hidden = sources.length > 0
+      get('decision-actions').hidden = ticket.status !== 'pending'
+      get('review-actions').hidden = ticket.status !== 'pending' || !!action.queue
+      get('approve').disabled = !action.queue
+      get('retry').hidden = ticket.status !== 'failed'
+      write('recovery-note', ticket.status === 'failed'
+        ? 'Acknowledgement lost. The original write is stored; retry the same action.' : '')
+      get('checklist').replaceChildren(...action.steps.map(({id, revision, excerpt}, index) => {
+        const item = document.createElement('li')
+        const button = document.createElement('button')
+        button.setAttribute('aria-pressed', 'false')
+        button.type = 'button'
+        button.className = 'check-step'
+        button.dataset.step = id
+        button.textContent = `${index + 1}. ${id} · revision ${revision} · ${excerpt}`
+        button.addEventListener('click', () => button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true'))
+        if (ticket.status !== 'pending') {
+          item.textContent = button.textContent
+          return item
+        }
+        item.append(button)
+        return item
+      }))
+      get('checklist-section').hidden = !action.steps.length
+
+      write('assignment', snapshot.assignments[0]?.queue ?? 'None')
+      write('attempt-count', snapshot.attempts.length)
+      write('write-count', snapshot.writes.length)
+      write('receipt-id', receipt?.id ?? 'None')
+      write('action-key', receipt?.key ?? 'None')
+      get('audit').replaceChildren(...snapshot.audit.map(({seq, event, id}) => {
+        const item = document.createElement('li')
+        item.textContent = `${seq}. ${event} · ${id}`
+        return item
+      }))
+    }
+
+    get('example-select').addEventListener('change', event => {
+      desk.open(event.target.value)
+      render()
+      heading.focus()
+    })
+    get('reset').addEventListener('click', () => { desk.reset(); render(); heading.focus() })
+    get('replay').addEventListener('click', () => {
+      desk.replay()
+      write('replay-note', 'Same ticket received again. No new record was created.')
+    })
+    get('queue-ticket').addEventListener('click', () => heading.focus())
+    for (const choice of ['approve', 'reject']) {
+      get(choice).addEventListener('click', () => {
+        desk[choice]()
+        render()
+        heading.focus()
+      })
+    }
+    for (const button of document.querySelectorAll('[data-queue]')) {
+      button.addEventListener('click', () => { desk.select(button.dataset.queue); render(); heading.focus() })
+    }
+    get('retry').addEventListener('click', () => { desk.retry(); render(); heading.focus() })
+    render()
+  }
+
+  if (isNode) module.exports = {createDesk}
+  else mountDesk(createDesk(), root.document)
+})(globalThis)
+
+</script>
+</body>
+</html>

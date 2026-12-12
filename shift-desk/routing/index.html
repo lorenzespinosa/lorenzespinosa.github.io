@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folder access routing | Shift Desk | Lorenz Espinosa</title>
+  <meta name="description" content="I tested a folder access handoff in Shift Desk. See the rule behind the Identity suggestion, the approval checks and one misclassified request.">
+  <link rel="canonical" href="https://lorenzespinosa.com/shift-desk/routing/">
+  <link rel="stylesheet" href="/shift-desk/cases.css">
+</head>
+<body>
+  <header>
+    <a href="/">Lorenz Espinosa</a>
+    <a href="/shift-desk/">Open Shift Desk demo</a>
+  </header>
+  <main>
+    <article>
+      <p class="label">Shift Desk / 01 · Fictional offline test</p>
+      <h1>Who should review a folder request?</h1>
+      <p class="lead">I put the steward rule beside the suggested queue so an operator could check why a folder request landed there.</p>
+
+      <section>
+        <h2>A missing reason for the handoff</h2>
+        <p><strong>Before.</strong> An operator had to look up the folder steward separately. The next person could see the destination but had to ask why it was chosen.</p>
+        <p><strong>After.</strong> I paired the request with the matching words in the rule. The operator can reject the proposal to stop dispatch or approve that specific ticket revision for review.</p>
+      </section>
+
+      <figure>
+        <figcaption>From form to Identity review</figcaption>
+        <ol>
+          <li><strong>Read the form</strong> “Please grant shared folder permission.” The form reported individual impact, so I set routine priority.</li>
+          <li><strong>Check the match</strong> K1, revision 2, says “Confirm shared folder access permission with steward.” The subject and message matched all four terms in “shared folder access permission.”</li>
+          <li><strong>Approve revision 1</strong> The operator checked the rule and approved the proposed Identity queue for <code>form:F1</code>.</li>
+          <li><strong>Record the request</strong> The simulated destination returned receipt R1, confirmation that it stored the handoff. Folder permissions stayed unchanged.</li>
+        </ol>
+      </figure>
+
+      <section>
+        <p class="label">Recorded result</p>
+        <h2>1 assignment, 1 attempt, 1 write</h2>
+        <p>While the form was pending, I counted 0 assignments and 0 attempts. Sending it early failed, as did approval for an outdated revision. After approval, Identity received one recorded request. Replaying the completed form left the record unchanged.</p>
+        <p class="source"><strong>Sources.</strong> Form F1, rule K1 and the pending, controls and after snapshots under <code>cases.routing</code> in the <a href="/shift-desk/results.json">recorded test results (JSON)</a>.</p>
+      </section>
+
+      <section>
+        <h2>When “folder” means an incident</h2>
+        <p>In held-out test H12 from the results file, a broken shared folder was an incident. The model picked access. That miss is why I kept the operator in charge of the decision. The match alone cannot establish what the person needs.</p>
+      </section>
+    </article>
+    <nav aria-label="Other Shift Desk case studies">
+      <p class="label">More from Shift Desk</p>
+      <a href="/shift-desk/onboarding-checklist/">Onboarding checklist</a>
+      <a href="/shift-desk/failure-recovery/">Failure recovery</a>
+    </nav>
+  </main>
+  <footer>
+    <a href="/">Portfolio</a>
+    <a href="/Lorenz-Espinosa-CV.pdf">Lorenz Espinosa CV (PDF)</a>
+  </footer>
+</body>
+</html>
