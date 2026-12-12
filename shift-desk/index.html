@@ -38,7 +38,7 @@
 [data-theme="dark"] { --action: var(--color-mark) }
 :where(h2,h3,aside,section)[tabindex="-1"]:focus { outline: none }
 main { line-height: 1.4 }
-main :is(a,button,select,summary) { min-height: 44px; cursor: pointer; touch-action: manipulation }
+:where(main) :is(a,button,select,summary) { min-height: 44px; cursor: pointer; touch-action: manipulation }
 main a { display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: .24em; text-decoration-thickness: 1px }
 main a:hover { color: var(--action) }
 :where(main button:not(.btn)), select { color: var(--color-ink); border: 1px solid var(--color-faint); background: var(--color-surface); border-radius: var(--radius-card); padding: var(--space-xs) var(--space-md); font-weight: 600 }
@@ -143,6 +143,17 @@ dd { color: var(--color-ink) }
 #studies p { max-width: 64ch; font-size: var(--text-md) }
 #studies nav { gap: 0 var(--space-lg) }
 
+/* Match the homepage laptop gutter without importing its scroll and editor rules. */
+@media (min-width: 68.8125em) and (max-width: 89.99em) and (min-height: 35em) {
+  :root { --gutter: var(--space-xl) }
+}
+@media (min-width: 44.01rem) and (max-height: 50rem) {
+  .intro { margin-top: var(--space-md) }
+  .intro .lede { margin-top: var(--space-2xs) }
+  .examples { margin-block: var(--space-md) var(--space-sm) }
+  .request { padding-top: var(--space-md) }
+  .decision { padding-block: var(--space-md) }
+}
 @media (max-width: 68rem) {
   .example { column-gap: var(--space-xs); padding: var(--space-2xs) var(--space-xs) }
   .example svg { width: 20px }
@@ -186,7 +197,7 @@ dd { color: var(--color-ink) }
   #ticket-status { font-size: var(--text-lg) }
   #guidance { margin-top: var(--space-2xs) }
   #decision-actions, #review-actions, .verdict, #next, #retry { flex: 1 1 100% }
-  .decision .btn { flex: auto; padding-inline: var(--space-sm); min-height: 44px; white-space: normal; line-height: 1.2 }
+  .decision .btn { flex: auto; padding-inline: var(--space-sm); white-space: normal; line-height: 1.2 }
   #review-actions { gap: var(--space-xs) }
   #receipt { font-size: var(--text-md); gap: var(--space-2xs) }
   #checklist li, .check-step { width: 100% }
