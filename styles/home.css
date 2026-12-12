@@ -321,6 +321,7 @@ main>.sec>.wrap,main>.final>.wrap{width:100%}
 .flow-tidy:hover{background:var(--color-ink-2)}
 .flow-tidy:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
 .flow-tidy:disabled{opacity:.55;cursor:wait}
+.flow-tidy[aria-disabled=true]{cursor:wait}
 .frame{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:var(--space-sm);transition:opacity var(--dur-long) var(--ease-out),transform var(--dur-long) var(--ease-out)}
 .frame-chaos{display:none;position:relative;min-height:inherit}
 .js .frame-chaos{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:var(--space-xs);opacity:0}
@@ -546,8 +547,17 @@ html.wv-motion body{position:relative}
   .wv-worker[data-work="parked"]{left:calc(var(--wv-slot-x) - 10.5px);top:calc(var(--wv-slot-y) - 9.8px)}
   .wv-worker[data-work="parked"] svg{transform:scale(.65)}
 }
-.wv-worker{position:absolute;left:0;top:0;width:28px;height:28px;pointer-events:none}
-.wv-worker svg{display:block;width:28px;height:28px;overflow:visible;transform-origin:3.5px 2.8px;filter:drop-shadow(0 1px 1.5px var(--wv-shadow-colour))}
+.wv-worker,.wv-visitor{position:absolute;left:0;top:0;width:28px;height:28px;pointer-events:none}
+.wv-worker svg,.wv-visitor svg{display:block;width:28px;height:28px;overflow:visible;transform-origin:3.5px 2.8px;filter:drop-shadow(0 1px 1.5px var(--wv-shadow-colour))}
+/* The compact menu hides the crew layer, not the visitor's pointer. */
+.wv-visitor{--wv-worker-colour:#2563EB;visibility:visible;z-index:2}
+.wv-visitor.wv-link svg{transform:scale(1.15)}
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  /* Replay can disable and re-enable under a stationary pointer. */
+  html.wv-motion.wv-pointing:not(:has(:disabled:hover,[aria-disabled=true]:hover)),
+  html.wv-motion.wv-pointing:not(:has(:disabled:hover,[aria-disabled=true]:hover)) *{cursor:none!important}
+  html.wv-pointing:has(:disabled:hover,[aria-disabled=true]:hover) .wv-visitor{display:none}
+}
 .wv-worker[data-shape="ibeam"] svg,.wv-worker[data-shape="cross"] svg,.wv-worker[data-shape="ew"] svg,.wv-worker[data-shape="ns"] svg{transform-origin:14px 14px}
 .wv-agent-tag{position:absolute;left:30px;top:11px;padding:7px 9px;border:2px solid var(--wv-on-colour);border-radius:11px;background:var(--wv-worker-colour);box-shadow:0 1px 1.5px var(--wv-shadow-colour);color:var(--wv-on-colour);font:400 14px/1 var(--font-body);text-align:center;white-space:nowrap;user-select:none}
 .wv-worker[data-work="parked"] .wv-agent-tag,.wv-out .wv-agent-tag{display:none}

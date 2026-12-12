@@ -193,15 +193,24 @@
     if (window.ResizeObserver) new ResizeObserver(() => enabled && crewSize !== crewFor() && (syncCrewSize(), dispatchEvent(new Event("wv-card")))).observe(card);
   }
 
-  function createAgent(number) {
+  function createPointer(className, label) {
     const node = document.createElement("span");
-    node.className = "wv-worker";
+    node.className = className;
+    const graphic = Et("svg", { viewBox: "0 0 28 28", width: "28", height: "28", focusable: "false" });
+    const tag = document.createElement("span");
+    tag.className = "wv-agent-tag";
+    tag.textContent = label;
+    node.append(graphic, tag);
+    return { node, graphic };
+  }
+
+  function createAgent(number) {
+    const { node, graphic } = createPointer("wv-worker", "Agent " + number);
     node.dataset.worker = String(number);
     node.dataset.shape = "arrow";
     const colour = colours[(number - 1) % colours.length];
     node.style.setProperty("--wv-worker-colour", colour);
 
-    const graphic = Et("svg", { viewBox: "0 0 28 28", width: "28", height: "28", focusable: "false" });
     for (const [shape, design] of Object.entries(shapes)) {
       const group = Et("g", { class: "wv-g wv-g-" + shape });
       if (design.fill) group.appendChild(Et("path", { d: design.fill, class: "wv-g-fill" }));
@@ -215,14 +224,45 @@
       }
       graphic.appendChild(group);
     }
-    const tag = document.createElement("span");
-    tag.className = "wv-agent-tag";
-    tag.textContent = "Agent " + number;
-    node.append(graphic, tag);
     return {
       number, node, graphic, job: null, grip: null, path: null, parked: false,
       shape: "arrow", x: 0, y: 0, press: 0, drawn: "", scale: "",
     };
+  }
+
+  // The visitor shares the crew's artwork but never takes a job or a parking slot.
+  const canTrackControls = window.CSS && CSS.supports("selector(:has(*))");
+  let visitor;
+  function createVisitor() {
+    const { node, graphic } = createPointer("wv-visitor", "You");
+    graphic.appendChild(Et("path", { d: arrow, class: "wv-g-fill" }));
+    layer.appendChild(node);
+    return node;
+  }
+
+  function hideVisitor() {
+    if (!visitor) return;
+    root.classList.remove("wv-pointing");
+    visitor.remove();
+    visitor = null;
+  }
+
+  function moveVisitor(event) {
+    const { clientX: x, clientY: y, target } = event;
+    if (!enabled || !canTrackControls || !fineInput.matches || event.pointerType !== "mouse" ||
+        target.closest("input,textarea,select,[contenteditable],.gnode")) {
+      hideVisitor();
+      return;
+    }
+    if (!visitor) {
+      visitor = createVisitor();
+      root.classList.add("wv-pointing");
+    }
+    const [hotX, hotY] = shapes.arrow.hot;
+    visitor.style.transform = `translate3d(${x - hotX}px,${y - hotY}px,0)`;
+    visitor.classList.toggle("wv-fx", x > I - 90);
+    visitor.classList.toggle("wv-fy", y > V - 48);
+    visitor.classList.toggle("wv-link", !!target.closest("a[href],button,summary,label"));
   }
 
   // two rows in the corner card
@@ -1912,6 +1952,7 @@
   }
 
   function disableCrew() {
+    hideVisitor();
     enabled = false;
     stopFrame();
     finishConstruction();
@@ -1954,6 +1995,17 @@
     return;
   }
 
+  document.addEventListener("pointermove", moveVisitor, { passive: true });
+  document.addEventListener("pointerover", event => { if (visitor) moveVisitor(event); });
+  document.addEventListener("pointerout", event => { if (!event.relatedTarget) hideVisitor(); });
+  document.addEventListener("pointerdown", event => { if (event.pointerType !== "mouse") hideVisitor(); });
+  document.addEventListener("pointercancel", hideVisitor);
+  document.addEventListener("dragstart", hideVisitor);
+  document.addEventListener("keydown", hideVisitor);
+  document.addEventListener("visibilitychange", hideVisitor);
+  window.addEventListener("blur", hideVisitor);
+  window.addEventListener("resize", hideVisitor);
+  if (fineInput.addEventListener) fineInput.addEventListener("change", hideVisitor);
   window.addEventListener("wv-motion-change", () => syncMotion());
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("wv-rest", waitForLanding);
