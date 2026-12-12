@@ -41,7 +41,13 @@ html.snap-on { scroll-snap-type:y mandatory; scroll-padding:var(--bar) 0 0; --pa
 html.snap-on:has(main details[open],.mobile-nav[open]) { scroll-snap-type:none; }
 .snap-on main>[data-snap],.snap-on #top.hero,.snap-on main>#work { min-height:var(--page);scroll-margin-block:0;scroll-snap-align:start;scroll-snap-stop:always;align-content:center; }
 .snap-on footer.site-footer {scroll-snap-align:end;scroll-margin:0;scroll-snap-stop:always}
-.snap-on main>.tools-stop {align-content:stretch;align-items:center}
+/* Keep a full wheel step between stops without stretching the directory. */
+.snap-on main>.tools-stop {
+  --travel:calc(var(--page) - 16rem);
+  grid-template-rows:minmax(var(--page),auto) var(--travel);
+  scroll-margin-bottom:calc(-1 * var(--travel));
+  align-items:center;
+}
 .snap-on .tools-stop>div {position:sticky;top:calc(var(--bar) + 12px)}
 .snap-on .projects .tools-list a {padding-block:clamp(9px,calc(5vh - 26px),23px)}
 .snap-on #top.hero,.snap-on main>[data-snap]:not(.library) {display:grid;grid-template-columns:minmax(0,1fr)}
