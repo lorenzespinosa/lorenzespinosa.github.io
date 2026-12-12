@@ -96,9 +96,11 @@ function loadAssessment({ globals = {}, webhookUrl } = {}) {
     },
     results() {
       const h = body.innerHTML;
+      const score = /class="as-num">([^<]*)</.exec(h);
+      const hours = /<b>(?:about )?(\d+) (minutes|staff hours?) a week<\/b>/.exec(h);
       return {
-        score: Number(/class="as-num">([^<]*)</.exec(h)[1]),
-        hours: Number((/about (\S+) staff hours/.exec(h) || [, 0])[1]),
+        score: score ? Number(score[1]) : null,
+        hours: hours ? Number(hours[1]) / (hours[2] === 'minutes' ? 60 : 1) : null,
         recs: [...h.matchAll(/<li><b>([^<]*)<\/b>/g)].map(m => m[1]),
         html: h,
       };

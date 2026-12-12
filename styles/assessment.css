@@ -4,6 +4,8 @@
  * axes: paper/display/accent · posture: quiet utility · contrast: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P3 H3 E2 S3 R3 V2 · weakest: hierarchy, tool below fold; split workspace and compact mobile */
 
+/* Finish keyboard scrolling before the next question takes focus. */
+html{scroll-behavior:auto}
 .assessment-page .assessment-main{padding:0}
 .assessment-page .assessment-main .wrap{max-width:var(--container)}
 .assessment-page .assessment-layout{display:grid;grid-template-areas:"intro" "workspace" "author";gap:var(--space-lg);padding-block:var(--space-md) var(--space-xl)}
@@ -52,6 +54,7 @@
 .assessment-page .btn:active{transform:translateY(0)}
 
 .as-res{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-lg);margin:var(--space-lg);border-radius:var(--radius-sm)}
+.as-res>div:only-child{grid-column:1/-1}
 .as-res:focus{outline:3px solid var(--color-focus);outline-offset:var(--space-3xs)}
 .as-score{display:flex;align-items:baseline;gap:var(--space-3xs);font-family:var(--font-display);font-weight:var(--display-weight);line-height:1;color:var(--color-ink)}
 .as-num{font-size:clamp(2.75rem,6vw,4rem);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -61,7 +64,7 @@
 .as-hrs{margin:0 var(--space-lg);padding:var(--space-md) 0;border-block:1px solid var(--color-rule-strong);color:var(--color-muted);font-size:.9375rem;line-height:1.55}
 .as-hrs b{color:var(--color-ink);font-size:1.125rem;line-height:1.35}
 .as-cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm);margin:var(--space-lg) var(--space-lg) 0}
-.assessment-page .as-cta .btn{margin:0}
+.assessment-page .as-cta .btn{margin:0;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
 .assessment-page .as-cta [data-restart]{min-block-size:2.75rem;margin-inline-start:auto;padding:var(--space-sm) 0;background:transparent;border:0;border-radius:0;box-shadow:none;color:var(--color-muted);font-size:.875rem;text-decoration:underline;text-underline-offset:var(--space-3xs)}
 .assessment-page .as-cta [data-restart]:hover,.assessment-page .as-cta [data-restart]:active{background:transparent;box-shadow:none;color:var(--color-ink);transform:none}
 .as-copy{margin:var(--space-md) var(--space-lg) 0;font-size:.875rem}

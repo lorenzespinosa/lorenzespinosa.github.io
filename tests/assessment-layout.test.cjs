@@ -33,7 +33,7 @@ test('generated results keep existing actions ahead of recommendations', () => {
   const recommendations = result.html.indexOf('class="as-recs"');
   assert.ok(actions >= 0 && recommendations >= 0);
   assert.ok(actions < recommendations);
-  for (const label of ['Send me your results', 'Copy summary', 'Start over']) {
+  for (const label of ['Email my results to Lorenz', 'Copy summary', 'Start over']) {
     assert.ok(result.html.includes(label));
   }
 });
@@ -64,6 +64,13 @@ test('review fixes target menu overflow, button reflow, contrast and result inse
   assert.match(css, /\[data-restart\]:active\{[^}]*color:var\(--color-ink\)/);
   assert.match(css, /\.as-body>\.cta-micro\{/);
   assert.match(css, /\.as-body>\.as-txt\{/);
+});
+
+test('rapid keyboard navigation cannot carry a smooth scroll past the next question', () => {
+  const shared = html.indexOf('href="../styles/main.css"');
+  assert.ok(shared >= 0 && html.indexOf('href="../styles/assessment.css"') > shared);
+  const rootScroll = css.match(/^html\s*\{[^}]*scroll-behavior:\s*([\w-]+)/m);
+  assert.equal(rootScroll?.[1], 'auto', 'Tab to Next must finish scrolling before the new legend is measured');
 });
 
 test('focused targets use native visual-viewport reveal with measured sticky-header padding', () => {
@@ -149,4 +156,25 @@ test('recommendations can wrap enlarged text without a fixed indent', () => {
   assert.match(css, /\.as-recs b,\.as-recs span\{[^}]*overflow-wrap:anywhere/);
   assert.match(css, /\.as-recs li\{[^}]*grid-template-columns:2rem minmax\(0,1fr\)/);
   assert.match(css, /@media \(max-width:40rem\)[\s\S]*\.as-recs li\{grid-template-columns:1\.5rem minmax\(0,1fr\)/);
+});
+
+test('assessment explains applicable scoring and limits', () => {
+  assert.match(html.match(/class="post-lede">([^<]+)/)[1], /up to three/i);
+  const note = html.split('class="assessment-score-note"')[1].split('</section>')[0];
+  assert.match(note, /3 points.*applicable/i);
+  assert.match(note, /Not applicable.*excluded/i);
+  assert.match(note, /reply speed.*context only/i);
+});
+
+test('confidentiality guidance precedes no-script email and travels in both drafts', () => {
+  const warning = 'Please keep this initial message general and leave out client names, matter details, or confidential information.';
+  const fallback = html.split('<noscript>')[1].split('</noscript>')[0];
+  assert.ok(fallback.split('<a ')[0].includes(warning));
+  for (const markup of [fallback, loadAssessment().complete().html]) {
+    const url = new URL(/href="(mailto:[^"]+)"/.exec(markup)[1].replaceAll('&amp;', '&'));
+    assert.ok(url.searchParams.get('body')?.includes(warning));
+  }
+  const { html: results } = loadAssessment().complete();
+  assert.match(results, />Email my results to Lorenz<\/a>/);
+  assert.match(results, />Copy summary<\/button>/);
 });

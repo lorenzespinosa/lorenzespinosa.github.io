@@ -28,7 +28,7 @@
     {id:'size',area:null,q:'How many people are on the team?',opts:[['Just me',0],['2 to 5',0],['6 to 20',0],['21 or more',0]]},
     {id:'tools',area:null,multi:true,q:'Which tools do you use today?',hint:'Pick all that apply.',
       opts:[['Microsoft 365'],['Google Workspace'],['A CRM (HubSpot, Salesforce or similar)'],['Clio, Filevine or Lawmatics'],['Airtable'],['Quo (OpenPhone) or another business phone'],['Slack or Teams'],['Mostly spreadsheets and email'],['None of these','only'],['Other','only']]}, // 'only' = cannot be combined
-    {id:'volume',area:null,q:()=>`About how many new ${noun().lead==='inquiry'?'inquiries':noun().lead+'s'} come in each week?`,opts:[['Fewer than 5',0],['5 to 20',1],['20 to 50',2],['More than 50',3]]},
+    {id:'volume',area:null,q:()=>`About how many new ${noun().lead==='inquiry'?'inquiries':noun().lead+'s'} come in each week?`,opts:[['Fewer than 5',0],['5 to 20',1],['21 to 50',2],['More than 50',3]]},
     {id:'intake',area:'intake',q:()=>`How does a new ${noun().lead} get into your CRM or main system?`,
       opts:[['Someone types it in by hand',3],['A form creates part of it, staff finish the rest',2],['Mostly automatic, with some cleanup',1],['Fully automatic, checked for duplicates',0],NA]},
     {id:'speed',area:null, // informational only: elapsed reply time is not manual work, so it is not scored
@@ -143,47 +143,57 @@
     });
     rows.sort((a,b)=>b.w-a.w||b.hrs-a.hrs);
     const total=rows.reduce((s,r)=>s+r.p,0);
-    const ready=rows.length?Math.round(100-total/(rows.length*3)*100):100;
+    if(!rows.length)return {rows,ready:null,hrs:null};
+    const ready=Math.round(100-total/(rows.length*3)*100);
     const hrs=rows.reduce((s,r)=>s+r.hrs,0);
     return {rows,ready,hrs};
   }
 
   function band(n){
-    if(n>=75)return ['Well automated','Most of the routine work already runs itself. The gains now are in the edge cases and in reporting.'];
-    if(n>=45)return ['Partly automated','Some handoffs run on their own, but staff still carry several steps by hand. One or two workflows would remove most of it.'];
-    return ['Mostly manual','Much of the routine work depends on people remembering and retyping. That is where the fastest wins are.'];
+    if(n>=75)return ['Well automated','Check how exceptions are flagged and who follows up.'];
+    if(n>=45)return ['Partly automated','Look for a handoff that still needs someone to move information or check progress.'];
+    return ['Mostly manual','Start with one repeated task and check how often someone has to step in.'];
   }
 
   function results(){
-    const t=toolCtx(),s=score(),[lbl,txt]=band(s.ready);
+    const t=toolCtx(),s=score(),scored=s.ready!==null;
+    const [lbl,txt]=scored?band(s.ready):[
+      'Not enough applicable answers to score',
+      'Start over and answer for at least one workflow your team uses.'
+    ];
+    const guidance=lbl+'. '+txt;
     const top=s.rows.filter(r=>r.p>0).slice(0,3);
-    const hrs=Math.max(0,Math.round(s.hrs));
+    const scope=`Based on ${s.rows.length} applicable workflow${s.rows.length===1?'':'s'}.`;
+    const hrs=scored?(s.hrs<1?Number(s.hrs.toFixed(2)):Math.round(s.hrs)):null;
+    const estimate=!scored?'':hrs===0?'0 staff hours a week':hrs<1
+      ?`about ${Math.round(hrs*60)} minutes a week`
+      :`about ${hrs} staff hour${hrs===1?'':'s'} a week`;
     bar.style.transform='scaleX(1)';
     count.textContent='Your results';
     root.querySelector('.as-nav').hidden=true;
     const summary=[
       'Automation assessment results',
-      `Score: ${s.ready}/100 (${lbl})`,
+      scored?`Score: ${s.ready}/100 (${lbl})\n${scope}`:guidance,
       `Industry: ${Qi('industry').opts[ans.industry][0]}`,
       `Team size: ${Qi('size').opts[ans.size][0]}`,
       `New leads per week: ${Qi('volume').opts[ans.volume][0]}`,
       `Tools: ${t.list.join(', ')||'not given'}`,
       `Biggest cost: ${Qi('pain').opts[ans.pain][0]}`,
-      `Estimated staff time on these steps: about ${hrs} hours a week`,
-      'Top areas:',...top.map((r,i)=>`${i+1}. ${AREAS[r.k].name}`)
+      ...(scored?[`Estimated staff time on these steps: ${estimate}`]:[]),
+      ...(top.length?['Top areas:']:[]),...top.map((r,i)=>`${i+1}. ${AREAS[r.k].name}`)
     ].join('\n');
     const mailBody=`Hi Lorenz,\n\nI took the automation assessment on your site.\n\n${summary}\n\nThe process I'd like to improve first: ${top[0]?AREAS[top[0].k].name:''}\nSystems/tools involved: ${t.list.join(', ')}\nTimeline:\n\nPlease keep this initial message general and leave out client names, matter details, or confidential information.\n`;
-    const mail=`mailto:${EMAIL}?subject=${encodeURIComponent('Automation assessment: '+s.ready+'/100')}&body=${encodeURIComponent(mailBody)}`;
+    const mail=`mailto:${EMAIL}?subject=${encodeURIComponent('Automation assessment: '+(scored?s.ready+'/100':guidance))}&body=${encodeURIComponent(mailBody)}`;
 
     // Recommendation text is escaped above; scores and band copy are local constants.
     body.innerHTML=`<div class="as-res">
-      <div class="as-score"><span class="as-num">${s.ready}</span><span class="as-of">/100</span></div>
-      <div><p class="as-band">${lbl}</p><p class="as-txt">${txt}</p></div>
+      ${scored?`<div class="as-score"><span class="as-num">${s.ready}</span><span class="as-of">/100</span></div>`:''}
+      <div><p class="as-band">${lbl}</p><p class="as-txt">${scored?scope+' ':''}${txt}</p></div>
     </div>
-    ${hrs?`<p class="as-hrs">These steps likely tie up <b>about ${hrs} staff hours a week</b>. This is a rough planning estimate from your answers, not a promise of savings.</p>`:''}
+    ${scored?`<p class="as-hrs">Estimated staff time on these steps: <b>${estimate}</b>. This is a rough planning estimate from your answers, not a promise of savings.</p>`:''}
     <div class="as-cta">
-      <a class="btn btn-primary" href="${mail}">Send me your results</a>
-      ${WEBHOOK_URL?'<button type="button" class="btn btn-ghost" data-send>Send without email</button>':''}
+      <a class="btn btn-primary" href="${mail}">Email my results to Lorenz</a>
+      ${scored&&WEBHOOK_URL?'<button type="button" class="btn btn-ghost" data-send>Send without email</button>':''}
       <button type="button" class="btn btn-ghost" data-copy>Copy summary</button>
       <button type="button" class="btn btn-ghost" data-restart>Start over</button>
     </div>
@@ -192,9 +202,9 @@
       <textarea readonly rows="10" aria-label="Assessment summary"></textarea>
     </div>
     <p class="cta-micro">The email opens in your own mail app with your answers filled in, so you can edit it before sending. Nothing leaves this page until you send it.</p>
-    ${top.length?`<h3 class="as-h">Where I'd start</h3><ol class="as-recs">${top.map(r=>`<li><b>${esc(AREAS[r.k].name)}</b><span>${esc(AREAS[r.k].fix(t))}</span></li>`).join('')}</ol>`
+    ${!scored?'':top.length?`<h3 class="as-h">Where I'd start</h3><ol class="as-recs">${top.map(r=>`<li><b>${esc(AREAS[r.k].name)}</b><span>${esc(AREAS[r.k].fix(t))}</span></li>`).join('')}</ol>`
       :`<p class="as-txt">No obvious gaps from these answers. A review of your exceptions and failure handling is the usual next step.</p>`}`;
-    live.textContent=`Your score is ${s.ready} out of 100, ${lbl}.`;
+    live.textContent=scored?`Your score is ${s.ready} out of 100, ${lbl}. ${scope} Estimated staff time: ${estimate}.`:guidance;
     const h=body.querySelector('.as-res');h.setAttribute('tabindex','-1');focusAndReveal(h);
     const copy=body.querySelector('[data-copy]'),box=body.querySelector('.as-copy'),area=body.querySelector('.as-copy textarea');
     const copied=()=>{box.hidden=true;area.value='';copy.textContent='Copied';live.textContent='Summary copied';};
@@ -212,7 +222,7 @@
       catch(_){copyByHand();}
     });
     body.querySelector('[data-restart]').addEventListener('click',()=>{
-      for(const k in ans)delete ans[k];step=0;root.querySelector('.as-nav').hidden=false;render();focusAndReveal(body.querySelector('legend'));
+      for(const k in ans)delete ans[k];step=0;live.textContent='';root.querySelector('.as-nav').hidden=false;render();focusAndReveal(body.querySelector('legend'));
     });
     const send=body.querySelector('[data-send]');
     if(send)send.addEventListener('click',async()=>{
