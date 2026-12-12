@@ -6,7 +6,9 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const html = fs.readFileSync(path.join(__dirname, '../automation-assessment/index.html'), 'utf8');
-const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('theme-toggle'));
+assert.match(html, /<script type="module" src="\/js\/nav\.js">/);
+const nav = fs.readFileSync(path.join(__dirname, '../js/nav.js'), 'utf8');
+const script = nav.slice(nav.indexOf('const mobileNav='));
 
 function target(extra = {}) {
   const listeners = {};
@@ -17,7 +19,7 @@ function target(extra = {}) {
   };
 }
 
-// Run the page's real inline script with a fake menu.
+// Run the shared navigation module's disclosure handlers with a fake menu.
 function load() {
   const summary = target({ focused: false, focus() { this.focused = true; } });
   const links = [target(), target()];

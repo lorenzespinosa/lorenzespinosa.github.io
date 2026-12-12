@@ -67,8 +67,8 @@ test('review fixes target menu overflow, button reflow, contrast and result inse
 });
 
 test('rapid keyboard navigation cannot carry a smooth scroll past the next question', () => {
-  const shared = html.indexOf('href="../styles/main.css"');
-  assert.ok(shared >= 0 && html.indexOf('href="../styles/assessment.css"') > shared);
+  const shared = html.indexOf('href="/styles/main.css"');
+  assert.ok(shared >= 0 && html.indexOf('href="/styles/assessment.css"') > shared);
   const rootScroll = css.match(/^html\s*\{[^}]*scroll-behavior:\s*([\w-]+)/m);
   assert.equal(rootScroll?.[1], 'auto', 'Tab to Next must finish scrolling before the new legend is measured');
 });

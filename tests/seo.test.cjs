@@ -92,7 +92,7 @@ test('new page: structured data matches page and visible FAQs', () => {
 
   // Any Service area or language claim must be backed by visible page text.
   const bodyText = stripTags(
-    /<body>([\s\S]*)<\/body>/.exec(html)[1].replace(/<script[\s\S]*?<\/script>/g, '')
+    /<body\b[^>]*>([\s\S]*)<\/body>/.exec(html)[1].replace(/<script[\s\S]*?<\/script>/g, '')
   );
   const asList = v => (v === undefined ? [] : [].concat(v));
   const label = v => (typeof v === 'string' ? v : v && v.name);
@@ -189,6 +189,11 @@ test('internal hrefs and fragments on changed pages resolve locally', () => {
     const hrefs = [...html.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)].map(m => decode(m[1]));
     for (const href of hrefs) {
       if (isSkippable(href)) continue;
+      // This exact route is served by a separate Pages project, not this tree.
+      if (href === '/missed-call-rescue/') {
+        assert.ok(read('sitemap.xml').includes('<loc>https://lorenzespinosa.com/missed-call-rescue/</loc>'));
+        continue;
+      }
       const { target, frag } = resolveHref(rel, href);
       assert.ok(fs.existsSync(path.join(root, target)), `${rel}: ${href} -> ${target} exists`);
       if (frag && target.endsWith('.html')) {

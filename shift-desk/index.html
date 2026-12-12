@@ -1,31 +1,22 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script><link rel="stylesheet" href="/styles/tokens.css"><link rel="stylesheet" href="/styles/typography.css"><link rel="stylesheet" href="/styles/main.css">
+
+
   <title>Shift Desk | A guided request walkthrough by Lorenz Espinosa</title>
   <meta name="description" content="See how a request gets from a busy inbox to the right team, with you deciding what gets sent. Try a three-step example without sending anything.">
   <link rel="canonical" href="https://lorenzespinosa.com/shift-desk/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" id="theme-color" content="#f6f7f8" />
-<script>
-  try {
-    const theme = localStorage.getItem('theme');
-    if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)) {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
-  } catch (_) { /* The default palette also works without storage. */ }
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/styles/tokens.css" />
-<link rel="stylesheet" href="/styles/typography.css" />
-<link rel="stylesheet" href="/styles/main.css" />
-<link rel="stylesheet" href="/styles/layout.css" />
-<link rel="stylesheet" href="/styles/glass.css" />
-<script type="module" src="/js/theme.js"></script>
-<script type="module" src="/js/nav.js"></script>
+
+
+
+
+
+
+
+
+
+
+
 <style>
 :root {
   --action: var(--color-accent);
@@ -335,37 +326,24 @@ dd { color: var(--color-ink) }
   .labels strong { font-size: var(--text-sm) }
 }
   </style>
-</head>
-<body>
-<a href="#main" class="skip">Skip to content</a>
-<div id="progress" class="progress-x" aria-hidden="true"></div>
-
-<nav id="nav" class="site-nav" aria-label="Main">
+<link rel="stylesheet" href="/coral.css"><script type="module" src="/js/theme.js"></script><script type="module" src="/js/nav.js"></script></head><body class="coral shift "><a class="skip" href="#main">Skip to content</a><div id="progress" class="progress-x" aria-hidden="true"></div><nav id="nav" class="site-nav portfolio-home" aria-label="Main">
   <div class="nav-in">
     <a href="/" class="brand"><span class="dot" aria-hidden="true"></span>Lorenz Espinosa</a>
     <div class="nav-links">
-      <a href="/#work">Work</a>
+      <a href="/projects/">Projects</a>
       <a href="/#services">Services</a>
-      <a href="/#roi">Cost estimate</a>
-      <a href="/#about">About</a>
-      <a href="/#opensource">Open source</a>
-      <a href="/#blog">Blog</a>
-      <a href="/#faq">FAQ</a>
-      <a href="/automation-assessment/">Assessment</a>
-      <a class="btn btn-primary btn-sm nav-cta" href="mailto:renzespinosa13@gmail.com?subject=Systems%20and%20automation%20inquiry&body=Hi%20Lorenz%2C%0A%0AThe%20process%20I%27d%20like%20to%20improve%3A%0ASystems%2Ftools%20involved%3A%0ATimeline%3A%0A%0APlease%20keep%20this%20initial%20message%20general%20and%20leave%20out%20client%20names%2C%20matter%20details%2C%20or%20confidential%20information.%0A"><span class="nav-cta-full">Start a conversation</span><span class="nav-cta-short">Contact</span></a>
-      <details class="mobile-nav">
+      <a href="/#roi">Calculator</a>
+      <a href="/#about">About</a>      <a href="/blog/">Blog</a><a href="/#contact" class="btn btn-primary btn-sm nav-cta">Let’s talk</a>      <details class="mobile-nav">
         <summary aria-label="Sections menu">Menu</summary>
         <div class="mobile-nav-panel" role="group" aria-label="Site sections">
-          <a href="/#work">Work</a>
+          <a href="/projects/">Projects</a>
           <a href="/#services">Services</a>
-          <a href="/#roi">Cost estimate</a>
+          <a href="/#roi">Calculator</a>
           <a href="/#about">About</a>
           <a href="/#opensource">Open source</a>
-          <a href="/#blog">Blog</a>
+          <a href="/blog/">Blog</a>
           <a href="/#faq">FAQ</a>
-          <a href="/automation-assessment/">Assessment</a>
-          <a href="mailto:renzespinosa13@gmail.com?subject=Systems%20and%20automation%20inquiry&body=Hi%20Lorenz%2C%0A%0AThe%20process%20I%27d%20like%20to%20improve%3A%0ASystems%2Ftools%20involved%3A%0ATimeline%3A%0A%0APlease%20keep%20this%20initial%20message%20general%20and%20leave%20out%20client%20names%2C%20matter%20details%2C%20or%20confidential%20information.%0A">Contact</a>
-        </div>
+          <a href="/automation-assessment/">Assessment</a><a href="/#contact">Let’s talk</a>        </div>
       </details>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle light/dark theme">
         <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -373,12 +351,10 @@ dd { color: var(--color-ink) }
       </button>
     </div>
   </div>
-</nav>
-
-  <main class="wrap walkthrough-wrap" id="main" tabindex="-1">
-    <header class="intro">
+</nav><main class="wrap walkthrough-wrap" id="main" tabindex="-1">
+    <header class="intro"><img class="object" src="/art/shift.svg" width="560" height="410" alt="" decoding="async">
       <div>
-        <h1>Shift Desk</h1>
+        <div class="kicker">Interactive demo</div><h1>Shift Desk<span class="pearl">.</span></h1>
         <p class="lede">Get each request to the right person before it gets lost in your inbox.</p>
       </div>
     </header>
@@ -597,15 +573,27 @@ dd { color: var(--color-ink) }
         </aside>
       </div>
     </details>
-  </main>
-  <footer class="site-footer">
-    <div class="wrap foot-in">
-      <p class="foot-who">Shift Desk<span>Runs in your browser. No permissions change.</span></p>
-      <nav class="foot-links" aria-label="Portfolio"><a href="/">Lorenz Espinosa</a><a href="/Lorenz-Espinosa-CV.pdf">CV (PDF)</a></nav>
+  <aside class="study frame" aria-label="Shift Desk case studies"><h2>Inside Shift Desk<span class="pearl">.</span></h2><div class="index-grid"><a href="/shift-desk/routing/"><img class="object" src="/art/routing.svg" width="560" height="410" alt="" decoding="async"><strong>Folder access <span>→</span></strong></a><a href="/shift-desk/onboarding-checklist/"><img class="object" src="/art/onboarding.svg" width="560" height="410" alt="" decoding="async"><strong>Onboarding checklist <span>→</span></strong></a><a href="/shift-desk/failure-recovery/"><img class="object" src="/art/retry.svg" width="560" height="410" alt="" decoding="async"><strong>Failure recovery <span>→</span></strong></a></div></aside></main><footer class="site-footer">
+  <div class="wrap foot-in">
+    <p class="foot-who">© 2026 Lorenz Leslie Espinosa<span>AI Automation Engineer</span></p>
+    <div class="foot-contact">
+      <ul class="foot-links"><li><a href="/projects/">All projects</a></li>
+        <li><a href="/missed-call-rescue/">Missed Call Rescue</a></li><li><a href="/shift-desk/">Shift Desk</a></li>
+        <li><a href="/Lorenz-Espinosa-CV.pdf">CV (PDF)</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/law-firm-automation/">Law firm automation</a></li>
+        <li><a href="/n8n-consultant/">n8n consulting</a></li>
+        <li><a href="/small-business-ai-consultant/">Small business AI</a></li><li><a href="/clio-integrations/">Clio integrations</a></li>
+        <li><a href="/automation-assessment/">Automation assessment</a></li>
+        <li><a href="https://github.com/lorenzespinosa" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/lorenz-leslie-espinosa/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:renzespinosa13@gmail.com?subject=Systems%20and%20automation%20inquiry&body=Hi%20Lorenz%2C%0A%0AThe%20process%20I%27d%20like%20to%20improve%3A%0ASystems%2Ftools%20involved%3A%0ATimeline%3A%0A%0APlease%20keep%20this%20initial%20message%20general%20and%20leave%20out%20client%20names%2C%20matter%20details%2C%20or%20confidential%20information.%0A">Email</a></li>
+      </ul>
+      <p class="cta-micro">Start with a general, non-confidential description</p>
     </div>
-  </footer>
-
-<script>
+    <p class="credit">Created by <a href="https://weavendo.com/">Weavendo</a></p>
+  </div>
+</footer><script>
 ;(function (root) {
   'use strict'
 
@@ -1152,6 +1140,4 @@ dd { color: var(--color-ink) }
   else mountDesk(createDesk(), root.document)
 })(globalThis)
 
-</script>
-</body>
-</html>
+</script></body></html>

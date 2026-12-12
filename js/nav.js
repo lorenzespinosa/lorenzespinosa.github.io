@@ -31,6 +31,9 @@ if(mobileNav){
   mobileNav.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&mobileNav.open){mobileNav.open=false;summary.focus();}
   });
+  mobileNav.addEventListener('focusout',e=>{
+    if(mobileNav.open&&!mobileNav.contains(e.relatedTarget))mobileNav.open=false;
+  });
   document.addEventListener('pointerdown',e=>{
     if(mobileNav.open&&!mobileNav.contains(e.target))mobileNav.open=false;
   });

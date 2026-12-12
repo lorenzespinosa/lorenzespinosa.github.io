@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-<script>/* Pre-paint: theme and the js flag. */(function(){var d=document.documentElement;d.classList.add('js');try{var s=localStorage.getItem('theme');var m=window.matchMedia('(prefers-color-scheme:dark)').matches;if(s==='dark'||(!s&&m))d.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script><link rel="stylesheet" href="/styles/tokens.css"><link rel="stylesheet" href="/styles/typography.css"><link rel="stylesheet" href="/styles/main.css">
+
+
+
+
 <title>Blog · Lorenz Espinosa | Systems and automation</title>
 <meta name="description" content="Notes on dependable systems, practical automation, responsible AI use, and lessons from building workflows that have to hold up in real operations." />
 <meta property="og:title" content="Blog · Lorenz Espinosa" />
@@ -27,19 +25,19 @@
 <meta name="theme-color" id="theme-color" content="#f6f7f8" />
 <link rel="canonical" href="https://lorenzespinosa.com/blog/" />
 <link rel="alternate" type="application/rss+xml" title="Lorenz Espinosa · Blog" href="/blog/feed.xml" />
-<link rel="stylesheet" href="../styles/tokens.css" />
-<link rel="stylesheet" href="../styles/typography.css" />
-<link rel="stylesheet" href="../styles/main.css" />
-<link rel="stylesheet" href="../styles/layout.css" />
-<link rel="stylesheet" href="../styles/glass.css" />
-<link rel="stylesheet" href="../styles/blog.css" />
+
+
+
+
+
+
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet" />
+
+
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -100,35 +98,24 @@
   "description": "Notes on dependable systems, practical automation, responsible AI use, and workflows built for real operations."
 }
 </script>
-</head>
-<body>
-<a href="#main" class="skip">Skip to content</a>
-
-<nav id="nav" class="site-nav" aria-label="Main">
+<link rel="stylesheet" href="/coral.css"><script type="module" src="/js/theme.js"></script><script type="module" src="/js/nav.js"></script></head><body class="coral blog "><a class="skip" href="#top">Skip to content</a><div id="progress" class="progress-x" aria-hidden="true"></div><nav id="nav" class="site-nav portfolio-home" aria-label="Main">
   <div class="nav-in">
     <a href="/" class="brand"><span class="dot" aria-hidden="true"></span>Lorenz Espinosa</a>
     <div class="nav-links">
-      <a href="/#about">About</a>
-      <a href="/#work">Work</a>
-      <a href="/#opensource">Open source</a>
+      <a href="/projects/">Projects</a>
       <a href="/#services">Services</a>
-      <a href="/blog/" aria-current="page">Blog</a>
-      <a href="/#faq">FAQ</a>
-      <a href="/automation-assessment/">Assessment</a>
-      <a class="btn btn-primary btn-sm nav-cta" href="mailto:renzespinosa13@gmail.com?subject=Systems%20and%20automation%20inquiry&body=Hi%20Lorenz%2C%0A%0AThe%20process%20I%27d%20like%20to%20improve%3A%0ASystems%2Ftools%20involved%3A%0ATimeline%3A%0A%0APlease%20keep%20this%20initial%20message%20general%20and%20leave%20out%20client%20names%2C%20matter%20details%2C%20or%20confidential%20information.%0A"><span class="nav-cta-full">Start a conversation</span><span class="nav-cta-short">Contact</span></a>
-      <details class="mobile-nav">
+      <a href="/#roi">Calculator</a>
+      <a href="/#about">About</a>      <a href="/blog/">Blog</a><a href="/#contact" class="btn btn-primary btn-sm nav-cta">Let’s talk</a>      <details class="mobile-nav">
         <summary aria-label="Sections menu">Menu</summary>
         <div class="mobile-nav-panel" role="group" aria-label="Site sections">
-          <a href="/#about">About</a>
-          <a href="/#work">Work</a>
-          <a href="/#opensource">Open source</a>
+          <a href="/projects/">Projects</a>
           <a href="/#services">Services</a>
-          <a href="/#roi">Cost estimate</a>
-          <a href="/blog/" aria-current="page">Blog</a>
+          <a href="/#roi">Calculator</a>
+          <a href="/#about">About</a>
+          <a href="/#opensource">Open source</a>
+          <a href="/blog/">Blog</a>
           <a href="/#faq">FAQ</a>
-          <a href="/automation-assessment/">Assessment</a>
-          <a href="mailto:renzespinosa13@gmail.com?subject=Systems%20and%20automation%20inquiry&body=Hi%20Lorenz%2C%0A%0AThe%20process%20I%27d%20like%20to%20improve%3A%0ASystems%2Ftools%20involved%3A%0ATimeline%3A%0A%0APlease%20keep%20this%20initial%20message%20general%20and%20leave%20out%20client%20names%2C%20matter%20details%2C%20or%20confidential%20information.%0A">Contact</a>
-        </div>
+          <a href="/automation-assessment/">Assessment</a><a href="/#contact">Let’s talk</a>        </div>
       </details>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle light/dark theme">
         <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -136,48 +123,39 @@
       </button>
     </div>
   </div>
-</nav>
-
-<header class="post-hero blog-head">
-<div class="wrap">
-    <h1>Field notes on systems and automation</h1>
-    <p>Notes on dependable systems, practical automation, responsible AI use, and the lessons that appear when workflows have to hold up outside a demo.</p>
-</div>
-</header>
-
-<main class="blog-wrap" id="main">
+</nav><header class="lead-in" id="top"><div class="frame stage"><div class="word"><div class="kicker">Writing</div><h1>Field notes<span class="pearl">.</span></h1><p>How I decide what to automate, when to use AI and where to keep a person involved.</p></div><img class="object" src="/art/blog.svg" width="560" height="410" alt="" decoding="async"></div></header><main class="blog-wrap" id="main">
 <div class="wrap">
   <div class="post-list">
     <a class="post-card" href="/blog/token-tax.html">
-      <span class="pdate">2026-06-14</span>
+      <img class="object" src="/art/language.svg" width="560" height="410" alt="" decoding="async"><div class="summary"><div class="kicker">Workflow design</div><span class="date">2026-06-14</span>
       <h2>When AI belongs in a workflow</h2>
-      <p>Which steps can follow a clear rule, and where might AI help? Start with the handoff and plan for review.</p>
+      <p>Which steps can follow a clear rule, and where might AI help? Start with the handoff and plan for review.</p></div>
     </a>
     <a class="post-card" href="/blog/geo-not-schema.html">
-      <span class="pdate">2026-06-14</span>
+      <img class="object" src="/art/search.svg" width="560" height="410" alt="" decoding="async"><div class="summary"><div class="kicker">Search and discovery</div><span class="date">2026-06-14</span>
       <h2>Structured data helps search. It doesn't guarantee AI citations.</h2>
-      <p>Google describes structured data as a way to clarify a page and enable rich results. It is not a documented guarantee of an AI citation.</p>
+      <p>Google describes structured data as a way to clarify a page and enable rich results. It is not a documented guarantee of an AI citation.</p></div>
     </a>
     <a class="post-card" href="/blog/which-automations-mattered.html">
-      <span class="pdate">2026-06-14</span>
+      <img class="object" src="/art/value.svg" width="560" height="410" alt="" decoding="async"><div class="summary"><div class="kicker">Choosing what to build</div><span class="date">2026-06-14</span>
       <h2>Which automations actually matter? Start with the failure mode</h2>
-      <p>The most useful automations often solve ordinary but consequential problems: repeated entry, missed handoffs, unclear ownership, and failures that nobody sees.</p>
+      <p>The most useful automations often solve ordinary but consequential problems: repeated entry, missed handoffs, unclear ownership, and failures that nobody sees.</p></div>
     </a>
   </div>
 
   <a class="blog-back" href="/">Back to home</a>
 </div>
-</main>
-
-<footer class="site-footer">
+</main><footer class="site-footer">
   <div class="wrap foot-in">
-    <p class="foot-who">&#169; 2026 Lorenz Leslie Espinosa<span>IT Systems &amp; Automation Consultant</span></p>
+    <p class="foot-who">© 2026 Lorenz Leslie Espinosa<span>AI Automation Engineer</span></p>
     <div class="foot-contact">
-      <ul class="foot-links">
+      <ul class="foot-links"><li><a href="/projects/">All projects</a></li>
+        <li><a href="/missed-call-rescue/">Missed Call Rescue</a></li><li><a href="/shift-desk/">Shift Desk</a></li>
+        <li><a href="/Lorenz-Espinosa-CV.pdf">CV (PDF)</a></li>
         <li><a href="/blog/">Blog</a></li>
         <li><a href="/law-firm-automation/">Law firm automation</a></li>
         <li><a href="/n8n-consultant/">n8n consulting</a></li>
-        <li><a href="/clio-integrations/">Clio integrations</a></li>
+        <li><a href="/small-business-ai-consultant/">Small business AI</a></li><li><a href="/clio-integrations/">Clio integrations</a></li>
         <li><a href="/automation-assessment/">Automation assessment</a></li>
         <li><a href="https://github.com/lorenzespinosa" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/lorenz-leslie-espinosa/" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -187,8 +165,4 @@
     </div>
     <p class="credit">Created by <a href="https://weavendo.com/">Weavendo</a></p>
   </div>
-</footer>
-
-<script src="../js/theme.js" defer></script>
-</body>
-</html>
+</footer></body></html>

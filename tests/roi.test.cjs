@@ -103,7 +103,7 @@ test('markup and initialization use the original yearly example', () => {
     assert.deepEqual(['cHoursV','cRateV','cBig','cPeriodLbl','cFte','c5'].map(id => el[id].textContent),
       ['40h','$45','$936,000','yearly','10.0x FTE','$4,680,000']);
   }
-  assert.match(html, /not a promise of savings/);
+  assert.match(html, /estimates the cost of manual work, not how much you’ll save/);
   assert.match(html, /Estimate based on the inputs you selected/);
   assert.doesNotMatch(html + css, /cElapsed/);
 });
