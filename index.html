@@ -215,7 +215,39 @@
 html.snap-on { scroll-snap-type:y mandatory; scroll-padding:var(--bar) 0 0; --page:calc(100svh - var(--bar)); }
 html.snap-on:has(main details[open],.mobile-nav[open]) { scroll-snap-type:none; }
 .snap-on main>[data-snap],.snap-on #top.hero,.snap-on main>#work { min-height:var(--page);scroll-margin-block:0;scroll-snap-align:start;scroll-snap-stop:always;align-content:center; }
-.snap-on footer.site-footer {min-height:var(--page);align-content:center;scroll-snap-align:start;scroll-margin:0;scroll-snap-stop:always}
+.snap-on footer.site-footer {scroll-snap-align:end;scroll-margin:0;scroll-snap-stop:always}
+/* Let the closing invitation travel with the final, shorter scroll. */
+.snap-on main>#contact {align-content:stretch;align-items:center}
+.snap-on #contact>.block {position:sticky;top:calc(var(--bar) + 12px)}
+@media (max-height:850px) {
+  .snap-on #contact>.block>svg {width:clamp(84px,12vh,110px);height:auto;margin-bottom:0}
+  .snap-on #contact .display {font-size:clamp(42px,6.4vh,54px);margin-top:10px}
+  .snap-on #contact p {font-size:18px;margin:14px auto}
+  .snap-on #contact .actions {margin-top:16px}
+}
+/* Directory: leave the preceding chapter visible at the last stop. */
+.site-footer:has(.site-index) {padding-block:28px}
+.site-footer .foot-in.site-index {
+  grid-template-columns:1.45fr 1fr 1.14fr 1.18fr .72fr;
+  grid-template-rows:auto 1fr;
+  gap:12px clamp(24px,3vw,52px);
+  overflow-wrap:anywhere;
+}
+.site-index .foot-who {grid-column:1;grid-row:1}
+.site-index .foot-group {grid-row:1 / 3;display:block}
+.site-index .foot-group strong {display:block;font-size:16px;margin-bottom:6px}
+.site-index .foot-group .foot-links {display:block;list-style:none;padding:0;margin:0}
+.site-index .foot-links a {justify-content:start}
+.site-index .credit {grid-column:1;grid-row:2;border:0;padding:0}
+@media (max-width:980px) {
+  .site-footer .foot-in.site-index {grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto;gap:20px}
+  .site-index .foot-group {grid-row:auto}
+  .site-index .foot-who {grid-column:1 / -1}
+  .site-index .credit {grid-column:1 / -1;grid-row:auto}
+}
+@media (max-width:760px) {
+  .site-footer .foot-in.site-index {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+}
 .snap-on #top.hero,.snap-on main>[data-snap]:not(.library) {display:grid;grid-template-columns:minmax(0,1fr)}
 .snap-on .intro,.snap-on .block,.snap-on main>#work {padding-block:clamp(12px,2.2vh,32px)}
 .snap-on .intro .illustration {max-height:calc(var(--page) - 46px)}
@@ -529,20 +561,39 @@ html.snap-on:has(main details[open],.mobile-nav[open]) { scroll-snap-type:none; 
 </section>
 <section id="contact" class="close" data-snap><div class="wrap block"><svg viewBox="0 0 180 130" width="164" height="118" aria-hidden="true"><path d="M15 75 160 10 118 122 81 91 56 109 54 90Z" fill="url(#clay)"/><path d="m15 75 145-65L54 90Z" fill="#ffb0a8"/><path d="M54 90 160 10 81 91 56 109Z" fill="#ac1643"/><path d="M56 109 72 83 160 10 81 91Z" fill="#ff8491"/></svg><h2 class="display" data-build="close"><span data-build-op="type">What do you keep doing by hand?</span></h2><p>Tell me the task and the tools you use. Leave out client names and confidential details.</p><div class="actions"><a class="pill" href="mailto:renzespinosa13@gmail.com?subject=Systems%20and%20automation%20inquiry&body=Hi%20Lorenz%2C%0A%0AThe%20process%20I%27d%20like%20to%20improve%3A%0ASystems%2Ftools%20involved%3A%0ATimeline%3A%0A%0APlease%20keep%20this%20initial%20message%20general%20and%20leave%20out%20client%20names%2C%20matter%20details%2C%20or%20confidential%20information.%0A">Email Lorenz <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a><a class="plain" href="https://www.linkedin.com/in/lorenz-leslie-espinosa/">LinkedIn ↗</a></div></div></section></main>
 <footer class="site-footer">
-  <div class="wrap foot-in">
+  <div class="wrap foot-in site-index">
     <p class="foot-who">© 2026 Lorenz Leslie Espinosa<span>AI Automation Engineer</span></p>
-    <div class="foot-contact">
-      <ul class="foot-links"><li><a href="/projects/">All projects</a></li>
-        <li><a href="/missed-call-rescue/">Missed Call Rescue</a></li><li><a href="/shift-desk/">Shift Desk</a></li>
-        <li><a href="/Lorenz-Espinosa-CV.pdf">CV (PDF)</a></li>
-        <li><a href="/blog/">Blog</a></li>
+    <div class="foot-group">
+      <strong>Projects</strong>
+      <ul class="foot-links">
+        <li><a href="/projects/">All projects</a></li>
+        <li><a href="/missed-call-rescue/">Missed Call Rescue</a></li>
+        <li><a href="/shift-desk/">Shift Desk</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <strong>Services</strong>
+      <ul class="foot-links">
         <li><a href="/law-firm-automation/">Law firm automation</a></li>
         <li><a href="/n8n-consultant/">n8n consulting</a></li>
-        <li><a href="/small-business-ai-consultant/">Small business AI</a></li><li><a href="/clio-integrations/">Clio integrations</a></li>
+        <li><a href="/small-business-ai-consultant/">Small business AI</a></li>
+        <li><a href="/clio-integrations/">Clio integrations</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <strong>Resources</strong>
+      <ul class="foot-links">
         <li><a href="/automation-assessment/">Automation assessment</a></li>
-        <li><a href="https://github.com/lorenzespinosa" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/lorenz-leslie-espinosa/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/Lorenz-Espinosa-CV.pdf">CV (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="foot-group foot-contact">
+      <strong>Connect</strong>
+      <ul class="foot-links">
         <li><a href="mailto:renzespinosa13@gmail.com?subject=Systems%20and%20automation%20inquiry&body=Hi%20Lorenz%2C%0A%0AThe%20process%20I%27d%20like%20to%20improve%3A%0ASystems%2Ftools%20involved%3A%0ATimeline%3A%0A%0APlease%20keep%20this%20initial%20message%20general%20and%20leave%20out%20client%20names%2C%20matter%20details%2C%20or%20confidential%20information.%0A">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/lorenz-leslie-espinosa/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/lorenzespinosa" target="_blank" rel="noopener">GitHub</a></li>
       </ul>
       <p class="cta-micro">Start with a general, non-confidential description</p>
     </div>

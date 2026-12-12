@@ -40,7 +40,10 @@
 html.snap-on { scroll-snap-type:y mandatory; scroll-padding:var(--bar) 0 0; --page:calc(100svh - var(--bar)); }
 html.snap-on:has(main details[open],.mobile-nav[open]) { scroll-snap-type:none; }
 .snap-on main>[data-snap],.snap-on #top.hero,.snap-on main>#work { min-height:var(--page);scroll-margin-block:0;scroll-snap-align:start;scroll-snap-stop:always;align-content:center; }
-.snap-on footer.site-footer {min-height:var(--page);align-content:center;scroll-snap-align:start;scroll-margin:0;scroll-snap-stop:always}
+.snap-on footer.site-footer {scroll-snap-align:end;scroll-margin:0;scroll-snap-stop:always}
+.snap-on main>.tools-stop {align-content:stretch;align-items:center}
+.snap-on .tools-stop>div {position:sticky;top:calc(var(--bar) + 12px)}
+.snap-on .projects .tools-list a {padding-block:clamp(9px,calc(5vh - 26px),23px)}
 .snap-on #top.hero,.snap-on main>[data-snap]:not(.library) {display:grid;grid-template-columns:minmax(0,1fr)}
 .snap-on .intro,.snap-on .block,.snap-on main>#work {padding-block:clamp(12px,2.2vh,32px)}
 .snap-on .intro .illustration {max-height:calc(var(--page) - 46px)}
@@ -76,7 +79,9 @@ html.snap-on:has(main details[open],.mobile-nav[open]) { scroll-snap-type:none; 
  .snap-on .projects .demo h2 {font-size:clamp(30px,2.8vw,40px)}
  .snap-on .projects .demo .plate {max-height:calc(var(--page) - 403px)}
  .snap-on .projects .directory {padding-bottom:15px}
- .snap-on .projects .tools-list a {padding-block:16px}
+ .snap-on .projects .tools-list {padding-block:6px}
+ .snap-on .projects .tools-list h2 {font-size:min(2.6vw,4vh)}
+ .snap-on .projects .tools-list a strong {font-size:min(1.85vw,2.9vh)}
  .snap-on .library .entry {padding-block:12px}
 }
 
@@ -248,21 +253,40 @@ html.wv-loader-pending:not(.wv-construct) [data-build]:not(.lead-head,:has(.btn)
 <rect x="134" y="301" width="56" height="56" rx="17" fill="url(#call)"/>
 <g transform="translate(162,329) scale(.8)"><use href="#receiver" fill="white"/><path d="M3 -4l14 -14M4 -18h13v13" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
 <g font-family="Hanken Grotesk,Arial"><text x="207" y="322" fill="#14181b" font-weight="600" font-size="21">Call back for a repair quote</text><text x="207" y="348" fill="#535c63" font-size="18">Assigned to the front desk</text></g></g>
-</svg></article></div><div class="frame utility"><a class="inklink" href="https://github.com/lorenzespinosa/missed-call-rescue">Missed Call Rescue on GitHub <span aria-hidden="true">→</span></a></div></div><aside data-snap class="study frame" aria-label="Shift Desk case studies"><h2>Inside Shift Desk<span class="pearl">.</span></h2><div class="index-grid"><a href="/shift-desk/routing/"><img class="object" src="/art/routing.svg" width="560" height="410" alt="" decoding="async"><strong>Folder access <span>→</span></strong></a><a href="/shift-desk/onboarding-checklist/"><img class="object" src="/art/onboarding.svg" width="560" height="410" alt="" decoding="async"><strong>Onboarding checklist <span>→</span></strong></a><a href="/shift-desk/failure-recovery/"><img class="object" src="/art/retry.svg" width="560" height="410" alt="" decoding="async"><strong>Failure recovery <span>→</span></strong></a></div></aside><div data-snap><section class="frame tools-list"><h2>Open-source tools<span class="pearl">.</span></h2><a href="https://github.com/lorenzespinosa/n8n-lint"><strong>n8n-lint</strong><span>Check workflow files before importing them.</span><b aria-hidden="true">↗</b></a><a href="https://github.com/lorenzespinosa/n8n-audit"><strong>n8n-audit</strong><span>Review a collection of workflows for common risks.</span><b aria-hidden="true">↗</b></a><a href="https://github.com/lorenzespinosa/n8n-antipatterns"><strong>n8n-antipatterns</strong><span>Recognize fragile designs and see alternatives.</span><b aria-hidden="true">↗</b></a><a href="https://github.com/lorenzespinosa/n8n-error-handling-pattern"><strong>n8n-error-handling-pattern</strong><span>Start with a reusable error-handling workflow.</span><b aria-hidden="true">↗</b></a><a href="https://github.com/lorenzespinosa/airtable-automation-toolkit"><strong>airtable-automation-toolkit</strong><span>Browse scripts for everyday Airtable tasks.</span><b aria-hidden="true">↗</b></a></section><div class="frame utility"><a class="inklink" href="/jelly-workspace/">Jelly Workspace: app information <span aria-hidden="true">→</span></a></div></div></main><footer class="site-footer">
-  <div class="wrap foot-in">
+</svg></article></div><div class="frame utility"><a class="inklink" href="https://github.com/lorenzespinosa/missed-call-rescue">Missed Call Rescue on GitHub <span aria-hidden="true">→</span></a></div></div><aside data-snap class="study frame" aria-label="Shift Desk case studies"><h2>Inside Shift Desk<span class="pearl">.</span></h2><div class="index-grid"><a href="/shift-desk/routing/"><img class="object" src="/art/routing.svg" width="560" height="410" alt="" decoding="async"><strong>Folder access <span>→</span></strong></a><a href="/shift-desk/onboarding-checklist/"><img class="object" src="/art/onboarding.svg" width="560" height="410" alt="" decoding="async"><strong>Onboarding checklist <span>→</span></strong></a><a href="/shift-desk/failure-recovery/"><img class="object" src="/art/retry.svg" width="560" height="410" alt="" decoding="async"><strong>Failure recovery <span>→</span></strong></a></div></aside><div data-snap class="tools-stop"><div><section class="frame tools-list"><h2>Open-source tools<span class="pearl">.</span></h2><a href="https://github.com/lorenzespinosa/n8n-lint"><strong>n8n-lint</strong><span>Check workflow files before importing them.</span><b aria-hidden="true">↗</b></a><a href="https://github.com/lorenzespinosa/n8n-audit"><strong>n8n-audit</strong><span>Review a collection of workflows for common risks.</span><b aria-hidden="true">↗</b></a><a href="https://github.com/lorenzespinosa/n8n-antipatterns"><strong>n8n-antipatterns</strong><span>Recognize fragile designs and see alternatives.</span><b aria-hidden="true">↗</b></a><a href="https://github.com/lorenzespinosa/n8n-error-handling-pattern"><strong>n8n-error-handling-pattern</strong><span>Start with a reusable error-handling workflow.</span><b aria-hidden="true">↗</b></a><a href="https://github.com/lorenzespinosa/airtable-automation-toolkit"><strong>airtable-automation-toolkit</strong><span>Browse scripts for everyday Airtable tasks.</span><b aria-hidden="true">↗</b></a></section><div class="frame utility"><a class="inklink" href="/jelly-workspace/">Jelly Workspace: app information <span aria-hidden="true">→</span></a></div></div></div></main><footer class="site-footer">
+  <div class="wrap foot-in site-index">
     <p class="foot-who">© 2026 Lorenz Leslie Espinosa<span>AI Automation Engineer</span></p>
-    <div class="foot-contact">
-      <ul class="foot-links"><li><a href="/projects/">All projects</a></li>
-        <li><a href="/missed-call-rescue/">Missed Call Rescue</a></li><li><a href="/shift-desk/">Shift Desk</a></li>
-        <li><a href="/Lorenz-Espinosa-CV.pdf">CV (PDF)</a></li>
-        <li><a href="/blog/">Blog</a></li>
+    <div class="foot-group">
+      <strong>Projects</strong>
+      <ul class="foot-links">
+        <li><a href="/projects/">All projects</a></li>
+        <li><a href="/missed-call-rescue/">Missed Call Rescue</a></li>
+        <li><a href="/shift-desk/">Shift Desk</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <strong>Services</strong>
+      <ul class="foot-links">
         <li><a href="/law-firm-automation/">Law firm automation</a></li>
         <li><a href="/n8n-consultant/">n8n consulting</a></li>
-        <li><a href="/small-business-ai-consultant/">Small business AI</a></li><li><a href="/clio-integrations/">Clio integrations</a></li>
+        <li><a href="/small-business-ai-consultant/">Small business AI</a></li>
+        <li><a href="/clio-integrations/">Clio integrations</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <strong>Resources</strong>
+      <ul class="foot-links">
         <li><a href="/automation-assessment/">Automation assessment</a></li>
-        <li><a href="https://github.com/lorenzespinosa" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/lorenz-leslie-espinosa/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/Lorenz-Espinosa-CV.pdf">CV (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="foot-group foot-contact">
+      <strong>Connect</strong>
+      <ul class="foot-links">
         <li><a href="mailto:renzespinosa13@gmail.com?subject=Systems%20and%20automation%20inquiry&body=Hi%20Lorenz%2C%0A%0AThe%20process%20I%27d%20like%20to%20improve%3A%0ASystems%2Ftools%20involved%3A%0ATimeline%3A%0A%0APlease%20keep%20this%20initial%20message%20general%20and%20leave%20out%20client%20names%2C%20matter%20details%2C%20or%20confidential%20information.%0A">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/lorenz-leslie-espinosa/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/lorenzespinosa" target="_blank" rel="noopener">GitHub</a></li>
       </ul>
       <p class="cta-micro">Start with a general, non-confidential description</p>
     </div>
