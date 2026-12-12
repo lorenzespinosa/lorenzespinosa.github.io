@@ -115,7 +115,7 @@ test('first screen is one calm fictional request with one primary action', () =>
   assert.match(html, /Get each request to the right person before it gets lost in your inbox\./)
   assert.match(html, /<article id="ticket-detail"[^>]*data-step="1"/)
   assert.match(html, /<button type="button" id="begin" class="btn btn-primary">See who can help<\/button>/)
-  assert.match(html, /Sample request\. Nothing is sent\./)
+  assert.match(html, /Sample only\. Nothing is sent\./)
   assert.match(html, /<section class="examples" id="queue-ticket"[^>]*hidden/)
   assert.match(html, /<div class="route" id="route" hidden>/)
   assert.ok(html.indexOf('<details class="supporting"') < html.indexOf('<aside id="studies"'))

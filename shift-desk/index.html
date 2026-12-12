@@ -323,6 +323,17 @@ dd { color: var(--color-ink) }
   .message blockquote { font-size: 1.2rem }
   #decision-actions { margin-top: var(--space-md) }
 }
+/* Keep the next choice above the bottom edge on a short phone. */
+#nav.scrolled { background: var(--color-paper) }
+:is(#begin, #approve, #review-actions, #retry, #next) { scroll-margin-bottom: var(--space-md) }
+@media (max-width: 44rem) and (max-height: 41rem) {
+  .route { display: block; padding: var(--space-xs) 0 }
+  .vertical { display: none }
+  .horizontal { display: block; width: 100% }
+  .labels { grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-rows: auto; min-height: 0; text-align: center }
+  .labels li, .labels li:first-child, .labels li:last-child { padding-inline: var(--space-2xs); min-width: 0; overflow-wrap: anywhere }
+  .labels strong { font-size: var(--text-sm) }
+}
   </style>
 </head>
 <body>
@@ -371,7 +382,6 @@ dd { color: var(--color-ink) }
         <p class="lede">Get each request to the right person before it gets lost in your inbox.</p>
       </div>
     </header>
-    <h2 class="sr-only" id="task">A guided sample request.</h2>
     <p class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></p>
     <noscript>Enable JavaScript to route a sample request offline, or read the case studies below.</noscript>
     <div class="desk" id="desk" hidden>
@@ -379,7 +389,7 @@ dd { color: var(--color-ink) }
         <section class="request">
           <div class="step-line">
             <span id="step-count">Step 1 of 3</span>
-            <span class="sample-note">Sample request. Nothing is sent.</span>
+            <span class="sample-note">Sample only. Nothing is sent.</span>
           </div>
           <h2 class="sr-only" id="ticket-subject" tabindex="-1"></h2>
           <p class="sr-only"><strong id="ticket-priority"></strong> <span id="priority-reason"></span></p>
@@ -481,7 +491,7 @@ dd { color: var(--color-ink) }
               <li><span id="gate-label">Your review</span><strong id="gate-state">Waiting</strong></li>
               <li><span id="team-label">Team</span><strong id="ticket-queue">Access team</strong></li>
             </ol>
-            <span class="sr-only" id="outcome"></span><span class="sr-only" id="destination"></span>
+            <span hidden id="outcome"></span><span hidden id="destination"></span>
           </div>
           <section id="checklist-section" aria-labelledby="checklist-heading" hidden>
             <h3 id="checklist-heading">Two setup steps</h3>
@@ -512,10 +522,8 @@ dd { color: var(--color-ink) }
           <div id="completion-actions" hidden>
             <button type="button" id="next" class="btn btn-primary" hidden></button>
             <button type="button" id="reset" class="btn btn-ghost" hidden>Start over</button>
-            <button type="button" id="replay" class="quiet" hidden>Test a duplicate</button>
           </div>
         </section>
-        <p class="meta" id="replay-note" role="status" tabindex="-1"></p>
       </article>
       <section class="examples" id="queue-ticket" tabindex="-1" aria-label="More examples" aria-describedby="switch-note" hidden>
         <div class="choices">
@@ -565,8 +573,10 @@ dd { color: var(--color-ink) }
           </details>
         </div>
         <div class="tools">
+          <button type="button" id="replay" class="quiet" hidden>What if the same request arrives twice?</button>
           <a href="#queue-ticket">Choose a different request</a>
         </div>
+        <p class="meta" id="replay-note" role="status" tabindex="-1"></p>
         <aside id="studies" tabindex="-1" aria-labelledby="studies-title">
           <div>
             <h2 id="studies-title">Case studies</h2>
@@ -885,7 +895,7 @@ dd { color: var(--color-ink) }
       },
       email: {
         ask: 'A new hire is joining', body: 'Please set up a laptop for our new hire.',
-        review: 'The workplace team handles new hire setup. Check the two steps, then decide whether to send this request.',
+        review: 'The workplace team gets the laptop ready. Both steps go with the request.',
         completeTitle: 'The workplace team has the request',
         complete: 'The team can now check the request and its two setup steps.',
         next: 'Try an internet outage'
@@ -899,7 +909,7 @@ dd { color: var(--color-ink) }
       },
       review: {
         ask: 'A teammate asks for help', body: 'Can you help with this?',
-        review: 'This request isn’t clear enough to suggest a team. Choose the team that should review it.',
+        review: 'There isn’t enough detail to pick a team. Choose who should follow up, or leave it unsent.',
         completeTitle: 'The chosen team has the request',
         complete: 'The team can now check the request. Nothing else has changed.',
         next: 'Try the folder request again'
@@ -914,7 +924,13 @@ dd { color: var(--color-ink) }
       const target = get(id)
       target.focus({preventScroll: true})
       if (id === 'replay-note') target.scrollIntoView({block: 'nearest'})
-      else get('ticket-detail').scrollIntoView({block: 'start', behavior: 'instant'})
+      else {
+        get('ticket-detail').scrollIntoView({block: 'start', behavior: 'instant'})
+        const action = ['begin', 'approve', 'review-actions', 'retry', 'next'].map(get).find(el => !el.hidden)
+        if (action && action.getBoundingClientRect?.().bottom > root.innerHeight - 12) {
+          action.scrollIntoView({block: 'end', behavior: 'instant'})
+        }
+      }
     }
 
     // Trace only the segment that changed. Labels and controls update immediately.
@@ -988,12 +1004,11 @@ dd { color: var(--color-ink) }
         title = current === 'review' ? `The ${team} has the request` : copy.completeTitle
         note = attempts > 1 ? 'Confirmed. The team received just one request, even after the second check.' : copy.complete
       }
-      write('task', `Step ${step} of 3. ${title}`)
       write('ticket-status', title)
       write('guidance', note)
       get('guidance').hidden = !started
       if (started) get('ticket-status').setAttribute('aria-describedby', assignments ? 'guidance receipt' : 'guidance')
-      else get('ticket-status').removeAttribute('aria-describedby')
+      else get('ticket-status').setAttribute('aria-describedby', 'ticket-body')
       get('receipt').hidden = !assignments
       get('receipt-label').hidden = !receipt
       write('receipt-id', receipt?.id ?? '')
@@ -1119,7 +1134,13 @@ dd { color: var(--color-ink) }
         target.hidden = false
         target.focus({preventScroll: true})
         if (id === 'replay-note') target.scrollIntoView({block: 'nearest'})
-      else get('ticket-detail').scrollIntoView({block: 'start', behavior: 'instant'})
+      else {
+        get('ticket-detail').scrollIntoView({block: 'start', behavior: 'instant'})
+        const action = ['begin', 'approve', 'review-actions', 'retry', 'next'].map(get).find(el => !el.hidden)
+        if (action && action.getBoundingClientRect?.().bottom > root.innerHeight - 12) {
+          action.scrollIntoView({block: 'end', behavior: 'instant'})
+        }
+      }
       }
       if (root.location.hash === '#studies') get('supporting').open = true
     })
