@@ -574,7 +574,7 @@ dd { color: var(--color-ink) }
         </div>
         <div class="tools">
           <button type="button" id="replay" class="quiet" hidden>What if the same request arrives twice?</button>
-          <a href="#queue-ticket">Choose a different request</a>
+          <a id="browse" href="#queue-ticket">Choose a different request</a>
         </div>
         <p class="meta" id="replay-note" role="status" tabindex="-1"></p>
         <aside id="studies" tabindex="-1" aria-labelledby="studies-title">
@@ -1127,22 +1127,19 @@ dd { color: var(--color-ink) }
     }
     render()
     get('desk').hidden = false
-    if (root.location?.hash === '#studies') get('supporting').open = true
-    root.addEventListener?.('hashchange', () => {
-      if (root.location.hash === '#queue-ticket') {
-        const target = get('queue-ticket')
-        target.hidden = false
-        target.focus({preventScroll: true})
-        if (id === 'replay-note') target.scrollIntoView({block: 'nearest'})
-      else {
-        get('ticket-detail').scrollIntoView({block: 'start', behavior: 'instant'})
-        const action = ['begin', 'approve', 'review-actions', 'retry', 'next'].map(get).find(el => !el.hidden)
-        if (action && action.getBoundingClientRect?.().bottom > root.innerHeight - 12) {
-          action.scrollIntoView({block: 'end', behavior: 'instant'})
-        }
-      }
-      }
-      if (root.location.hash === '#studies') get('supporting').open = true
+    function showSection() {
+      const hash = root.location?.hash
+      if (hash !== '#queue-ticket' && hash !== '#studies') return
+      const target = get(hash.slice(1))
+      if (hash === '#studies') get('supporting').open = true
+      else target.hidden = false
+      target.focus({preventScroll: true})
+      target.scrollIntoView({block: 'start', behavior: 'instant'})
+    }
+    showSection()
+    root.addEventListener?.('hashchange', showSection)
+    get('browse').addEventListener('click', () => {
+      if (root.location?.hash === '#queue-ticket') showSection()
     })
   }
 
