@@ -192,6 +192,21 @@ test('new hire, lost confirmation, unclear request, reject and replay stay guide
   assert.equal(get('begin').hidden, false)
 })
 
+test('optional details show the actual source text behind every plain-language example', () => {
+  const {get, desk, document} = mount()
+  assert.match(html, /How the suggestion works[\s\S]*id="source-subject"[\s\S]*id="source-body"[\s\S]*id="prediction"/)
+  for (const example of document.examples) {
+    example.click()
+    const {ticket} = desk.view()
+    assert.equal(get('source-subject').textContent, ticket.subject)
+    assert.equal(get('source-body').textContent, ticket.body)
+    for (const source of ticket.sources) {
+      const text = `${ticket.subject} ${ticket.body}`.toLowerCase()
+      for (const word of source.matched) assert.ok(text.includes(word))
+    }
+  }
+})
+
 test('core fixtures still support approval, checklists, safe retry and manual selection', () => {
   const {createDesk} = loadDesk()
   const routing = createDesk()

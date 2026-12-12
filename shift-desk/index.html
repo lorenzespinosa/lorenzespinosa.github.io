@@ -550,7 +550,10 @@ dd { color: var(--color-ink) }
         <div class="records">
           <details>
             <summary>How the suggestion works</summary>
+            <p>The walkthrough rephrases the message in plain English. Shift Desk used the original sample below to suggest a team.</p>
             <dl>
+              <dt>Original subject</dt><dd id="source-subject"></dd>
+              <dt>Original message</dt><dd id="source-body"></dd>
               <dt>Predicted category</dt><dd id="prediction"></dd>
               <dt>Log-score margin</dt><dd id="prediction-margin"></dd>
             </dl>
@@ -1034,6 +1037,8 @@ dd { color: var(--color-ink) }
       get('queue-ticket').hidden = !(finished || (!started && root.location?.hash === '#queue-ticket'))
       write('next', copy.next)
 
+      write('source-subject', ticket.subject)
+      write('source-body', ticket.body)
       write('prediction', manual ? 'No suggestion' : ticket.prediction)
       write('prediction-margin', ticket.margin.toFixed(2))
       get('sources').replaceChildren(...sources.map(({id, revision, excerpt, matched}) => {
