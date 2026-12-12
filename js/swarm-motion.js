@@ -41,6 +41,7 @@
     },
     tidy,
     settleTidy,
+    canBuild,
     status,
   };
 
@@ -878,8 +879,24 @@
     }
   }
 
+  // A small heading can be fully visible before its screen is in view. Judge the
+  // whole panel instead. Side-by-side panels and short closing bands share a stop.
+  function canBuild(host) {
+    if (!enabled || !fineInput.matches) return true;
+    if (!scrollSettled) return false;
+    const panel = host.closest("[data-snap], .final, .site-footer") || host;
+    const { top, bottom } = panel.getBoundingClientRect();
+    const start = document.getElementById("nav")?.getBoundingClientRect().bottom || 0;
+    if (bottom <= start || top >= V) return false;
+    // End can leave part of the FAQ above the closing band and footer.
+    if ($ + V >= root.scrollHeight - 1) return true;
+    const middle = (start + V) / 2;
+    return (top <= middle && bottom > middle) || (top >= start - 1 && bottom <= V + 1);
+  }
+
   function queueSection(section) {
     if (!constructionActive || section.started || section.done || pendingSections.includes(section)) return;
+    if (!canBuild(section.host)) return;
     pendingSections.push(section);
     if (!prepareTimer) prepareTimer = setTimeout(prepareNextSection, 0);
   }
@@ -888,7 +905,8 @@
     prepareTimer = 0;
     if (!enabled) return;
     readScroll();
-    te(pendingSections.shift());
+    const section = pendingSections.shift();
+    if (canBuild(section.host)) te(section);
     if (pendingSections.length) prepareTimer = setTimeout(prepareNextSection, 0);
     finishOpeningIfIdle();
   }
@@ -1767,7 +1785,7 @@
 
   function onScroll() {
     readScroll();
-    if (!constructionActive) return;
+    if (!enabled) return;
     if (fineInput.matches) {
       scrollSettled = false;
       clearTimeout(restTimer);
@@ -1775,25 +1793,39 @@
     } else requestBuildFrame();
   }
 
+  // A trackpad flick or repeated PageDown can produce several scrollend events.
+  // Only the last stop should start the next build. History is saved immediately.
+  function waitForLanding() {
+    if (!enabled || !fineInput.matches) return;
+    clearTimeout(restTimer);
+    restTimer = setTimeout(onRest, 140);
+  }
+
   function onRest() {
-    if (!constructionActive || !fineInput.matches) return;
+    if (!enabled) return;
     clearTimeout(restTimer);
     restTimer = 0;
     scrollSettled = true;
     readScroll();
+    const flow = tidyBatch && document.getElementById("flow");
+    if (flow && !canBuild(flow)) settleTidy();
+    window.dispatchEvent(new Event("wv-screen-rest"));
+    if (!constructionActive || !fineInput.matches) return;
     const nav = document.getElementById("nav");
     const navBottom = nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
-    const visibleSections = sections.filter(section => !section.started && !section.done)
+    const pending = sections.filter(section => !section.done)
       .map(section => ({ section, rect: section.host.getBoundingClientRect() }));
-    for (const { section, rect } of visibleSections) {
+    for (const { section, rect } of pending) {
       if (!rect.height) continue;
-      if (rect.bottom <= navBottom + 1) finishSection(section);
-      else {
-        const visible = Math.min(rect.bottom, V) - Math.max(rect.top, navBottom);
-        if (visible > 0 && (visible / rect.height >= 0.1 || visible / Math.max(1, V - navBottom) >= 0.3)) {
-          queueSection(section);
-        }
+      // Release workers only at rest. Skipped screens stay unbuilt for a return trip.
+      if (section.started) {
+        if (rect.bottom <= navBottom || rect.top >= V) finishSection(section);
+        continue;
       }
+      if (rect.top >= V) continue;
+      // Once the panel qualifies, reveal even the last few visible pixels of a block.
+      if (rect.bottom > navBottom) queueSection(section);
+      else if (canBuild(section.host)) finishSection(section);
     }
     requestBuildFrame();
     awaitingOpeningSections = false;
@@ -1812,6 +1844,7 @@
     if (!enabled) return;
     if (crewSize !== crewFor()) syncCrewSize();
     gridRect = null;
+    waitForLanding();
     requestBuildFrame();
     wake();
   }
@@ -1923,7 +1956,7 @@
 
   window.addEventListener("wv-motion-change", () => syncMotion());
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("wv-rest", onRest);
+  window.addEventListener("wv-rest", waitForLanding);
   window.addEventListener("resize", onResize);
   document.addEventListener("focusin", event => {
     if (!constructionActive) return;

@@ -4,7 +4,7 @@
   if(!flow) return;
   const btn = document.getElementById('flowTidy'), status = document.getElementById('flowStatus'), caption = flow.querySelector('.scrolly-cap');
   const reduce = matchMedia('(prefers-reduced-motion:reduce)');
-  let tidy = 'idle', played = false, sayTimer = 0, replayFocused = false;
+  let tidy = 'idle', played = false, sayTimer = 0, replayFocused = false, observer;
 
   function say(text){
     if(!status) return;
@@ -39,6 +39,9 @@
   }
   function start(){
     if(tidy === 'run' || reduce.matches) return;
+    played = true;
+    observer?.disconnect();
+    removeEventListener('wv-screen-rest', playOnLanding);
     tidy = 'run';
     flow.setAttribute('data-tidy','run');
     flow.setAttribute('data-stage','0');
@@ -81,11 +84,16 @@
   flow.setAttribute('data-stage','0');
   flow.setAttribute('data-tidy','idle');
   if(!window.IntersectionObserver) return;
-  const observer = new IntersectionObserver(entries => {
-    if(played || !entries.some(entry => entry.isIntersecting)) return;
-    played = true;
-    observer.disconnect();
+  const scene = flow.querySelector('.flow-viz');
+  function playOnLanding(){
+    if(played || window.wvSwarm?.canBuild?.(flow) === false) return;
+    const rect = scene.getBoundingClientRect();
+    if(rect.bottom <= 0 || rect.top >= innerHeight) return;
     start();
+  }
+  observer = new IntersectionObserver(entries => {
+    if(entries.some(entry => entry.isIntersecting)) playOnLanding();
   }, { threshold: 0.35 });
-  observer.observe(flow.querySelector('.flow-viz'));
+  observer.observe(scene);
+  addEventListener('wv-screen-rest', playOnLanding);
 })();
