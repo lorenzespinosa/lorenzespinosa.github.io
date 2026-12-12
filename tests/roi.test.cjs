@@ -190,6 +190,34 @@ test('synthetic comparison retains cents and agrees with rounded projections', (
   assert.equal(JSON.parse(storage.get('roi-scenarios-v1')).length, 2);
 });
 
+test('narrow comparison rows keep both named actions without a pinned cell over them', () => {
+  const { el } = calculator();
+  const name = 'A'.repeat(80);
+  el.sName.value = name;
+  el.sHours.value = '5';
+  el.sProc.value = '1';
+  el.sRate.value = '45';
+  el.sSave.fire('click');
+  const actions = el.scnBody.children[0].children.at(-1).children;
+  assert.deepEqual(actions.map(b => b.textContent), ['Edit ' + name, 'Remove ' + name]);
+  assert.ok(actions.every(b => b.className.split(' ').includes('scn-act')));
+
+  // CSS guard only. Check actual hit targets at the right scroll limit in a browser.
+  const narrow = [...css.matchAll(/@media\s*\(max-width:\s*(\d+)rem\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g)]
+    .filter(([, width]) => Number(width) >= 24).map(([, , rules]) => rules).join('\n');
+  assert.match(narrow, /\.scn-table tr>:first-child\s*\{[^}]*position:\s*static/);
+  assert.match(narrow, /\.scn-act\s*\{[^}]*display:\s*block/);
+  // Wrapping alone lets an auto-sized table squeeze each action to a few letters.
+  const actionRules = css.split('.scn-act{')[1].split('}')[0];
+  assert.match(actionRules, /(?:^|;)width:max-content(?:;|$)/);
+  assert.match(actionRules, /max-width:min\(12rem,55vw\)/);
+  assert.match(actionRules, /min-height:44px/);
+  for (const selector of ['.scn-status', '.scn-table td[data-col="0"]', '.scn-act']) {
+    const rules = css.split(selector + '{')[1].split('}')[0];
+    assert.match(rules, /overflow-wrap:\s*anywhere/, selector + ' must wrap long names');
+  }
+});
+
 test('dynamic values use whole placement within existing reveal and snap hosts', () => {
   assert.match(html, /^ data-snap/);
   for (const host of ['calc','calc-result','scenarios']) assert.ok(html.includes('data-build="' + host + '"'));
