@@ -203,3 +203,148 @@ test('internal hrefs and fragments on changed pages resolve locally', () => {
     }
   }
 });
+
+// --- Client language pass: identity, descriptions, the public CRM sample and the social card ---
+const SAMPLE_URL = 'https://github.com/lorenzespinosa/openphone-n8n-connector';
+const CARD_ALT = 'Lorenz Espinosa, AI Automation Engineer: I make the systems you already use work together. Workflow automation and API integration, tested and documented.';
+const RETIRED_ROLE = /IT Systems (?:&|&amp;|and) Automation Consultant/i;
+const COPY_PAGES = ['index.html', 'n8n-consultant/index.html', 'small-business-ai-consultant/index.html'];
+// Whole file in scope for the retired role label. clio-integrations keeps its FAQ wording,
+// so it is checked through its alt tags only, together with the two app policy pages.
+const ROLE_LABEL_PAGES = ['index.html', '404.html', 'llms.txt', 'llms-full.txt', 'site.webmanifest', 'projects/index.html',
+  'n8n-consultant/index.html', 'small-business-ai-consultant/index.html', 'automation-assessment/index.html',
+  'law-firm-automation/index.html'];
+const namesBothServices = s => /workflow automation/i.test(s) && /API integrations?/i.test(s);
+const bodyMarkup = html => (/<body\b[^>]*>([\s\S]*)<\/body>/.exec(html) || [])[1] || '';
+const withoutNoise = html => html.replace(/<(script|style|template|svg)\b[\s\S]*?<\/\1>/g, '');
+const visibleText = html => stripTags(withoutNoise(bodyMarkup(html)));
+
+test('client language: edited pages name workflow automation and API integration in every description field', () => {
+  for (const rel of COPY_PAGES) {
+    const html = read(rel);
+    const desc = metaContent(html, 'name', 'description');
+    assert.ok(desc.length >= 70 && desc.length <= 160, `${rel}: description is 70-160 chars (got ${desc.length})`);
+    assert.equal(metaContent(html, 'property', 'og:description'), desc, `${rel}: og:description equals description`);
+    assert.equal(metaContent(html, 'name', 'twitter:description'), desc, `${rel}: twitter:description equals description`);
+    assert.ok(namesBothServices(desc), `${rel}: description names both services`);
+    for (const node of graphNodes(html)) {
+      if (node.description !== undefined) {
+        assert.ok(namesBothServices(node.description), `${rel}: ${node['@type']} description names both services`);
+      }
+    }
+    assert.ok(!/\u2014/.test(html), `${rel}: no em dash`);
+  }
+});
+
+test('client language: visible copy names both services and links the public CRM sample', () => {
+  for (const rel of COPY_PAGES) {
+    const html = read(rel);
+    const text = visibleText(html);
+    assert.match(text, /workflow automation/i, `${rel}: visible text names workflow automation`);
+    assert.match(text, /API integrations?/i, `${rel}: visible text names API integration`);
+    const links = [...withoutNoise(bodyMarkup(html)).matchAll(/<a\b[^>]*\shref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)];
+    const sample = links.filter(m => decode(m[1]) === SAMPLE_URL);
+    assert.ok(sample.length >= 1, `${rel}: links the public sample`);
+    for (const m of sample) assert.match(stripTags(m[2]), /openphone-n8n-connector/, `${rel}: the sample link is named`);
+  }
+});
+
+for (const rel of COPY_PAGES) {
+  test(`client language: ${rel} distinguishes draft review from verified sending`, () => {
+    // Check each linked example, not approval wording in a nearby service description.
+    const body = withoutNoise(bodyMarkup(read(rel)));
+    const examples = [...body.matchAll(/<(p|li)\b[^>]*>([\s\S]*?)<\/\1>/g)]
+      .filter(m => m[2].includes(SAMPLE_URL)).map(m => stripTags(m[2]));
+    assert.equal(examples.length, rel === NEW_FILE ? 2 : 1);
+    for (const text of examples) {
+      assert.match(text, /\binactive\b/i);
+      assert.match(text, /\bdraft\w*\b[^.]*\breview\b/i);
+      assert.match(text, /not ready to send/i);
+      assert.doesNotMatch(text, /before anything is sent|only sends after|waits for approval/i);
+      assert.doesNotMatch(text, /deployed in production|live deployment|client deployment|rolled out/i);
+    }
+    assert.ok(examples.some(text => /approval[^.]*\bneeds?\b/i.test(text)), 'identify unfinished approval work');
+  });
+}
+
+test('client language: identity is AI Automation Engineer in every field this pass may touch', () => {
+  const home = read('index.html');
+  const nodes = graphNodes(home);
+  const person = byType(nodes, 'Person');
+  assert.equal(person.jobTitle, 'AI Automation Engineer');
+  assert.match(person.description, /AI automation engineer/i);
+  assert.match(byType(nodes, 'WebSite').alternateName, /AI Automation Engineer/);
+  assert.match(byType(nodes, 'ProfilePage').name, /AI Automation Engineer/);
+  assert.match(byType(nodes, 'ProfessionalService').description, /workflow automation and API integration/i);
+  const socialTitle = metaContent(home, 'property', 'og:title');
+  assert.equal(metaContent(home, 'name', 'twitter:title'), socialTitle);
+  assert.match(socialTitle, /AI Automation Engineer/);
+  for (const rel of ROLE_LABEL_PAGES) {
+    assert.doesNotMatch(read(rel), RETIRED_ROLE, `${rel}: retired role label removed`);
+  }
+  assert.match(metaContent(read('404.html'), 'name', 'description'), /AI Automation Engineer/);
+  assert.match(read('llms.txt'), /^# Lorenz Espinosa: AI Automation Engineer$/m);
+  assert.match(read('llms-full.txt'), /is an AI automation engineer based in the Philippines\./);
+  assert.match(JSON.parse(read('site.webmanifest')).name, /AI Automation Engineer$/);
+});
+
+test('client language: every page sharing the social card uses one alt text that matches the card', () => {
+  const users = [];
+  const walk = dir => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (['node_modules', '.planning', 'tests', '.git'].includes(entry.name)) continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith('.html') && fs.readFileSync(full, 'utf8').includes('og/home.jpg')) {
+        users.push(path.relative(root, full));
+      }
+    }
+  };
+  walk(root);
+  const expected = [...ROLE_LABEL_PAGES, 'clio-integrations/index.html', 'jelly-workspace/index.html', 'jelly-workspace/privacy.html']
+    .filter(rel => rel !== '404.html' && rel !== 'llms.txt' && rel !== 'llms-full.txt' && rel !== 'site.webmanifest');
+  assert.deepEqual(users.sort(), expected.sort(), 'the pages using og/home.jpg are exactly the reviewed list');
+  for (const rel of users) {
+    const html = read(rel);
+    assert.equal(metaContent(html, 'property', 'og:image:alt'), CARD_ALT, `${rel}: og:image:alt matches the card`);
+    assert.equal(metaContent(html, 'name', 'twitter:image:alt'), CARD_ALT, `${rel}: twitter:image:alt matches the card`);
+    // Each tag keeps the markup style it had before (self-closing or plain), with no stray slash.
+    const tags = html.match(/<meta (?:property="og:image:alt"|name="twitter:image:alt") content="[^"]*"( ?\/?)>/g) || [];
+    assert.equal(tags.length, 2, `${rel}: exactly two well-formed image alt tags`);
+  }
+});
+
+test('client language: internal hrefs and fragments on the n8n consulting page resolve locally', () => {
+  const rel = 'n8n-consultant/index.html';
+  for (const m of read(rel).matchAll(/<a\b[^>]*\shref="([^"]*)"/g)) {
+    const href = decode(m[1]);
+    if (isSkippable(href)) continue;
+    // This exact route is served by a separate Pages project, not this tree.
+    if (href === '/missed-call-rescue/') {
+      assert.ok(read('sitemap.xml').includes('<loc>https://lorenzespinosa.com/missed-call-rescue/</loc>'));
+      continue;
+    }
+    const { target, frag } = resolveHref(rel, href);
+    assert.ok(fs.existsSync(path.join(root, target)), `${rel}: ${href} -> ${target} exists`);
+    if (frag && target.endsWith('.html')) {
+      assert.ok(read(target).includes(`id="${frag}"`), `${rel}: #${frag} exists in ${target}`);
+    }
+  }
+});
+
+test('client language: the social card stays a 1200x630 JPEG', () => {
+  const buf = fs.readFileSync(path.join(root, 'og/home.jpg'));
+  assert.equal(buf.readUInt16BE(0), 0xffd8, 'starts with a JPEG SOI marker');
+  let i = 2;
+  while (i < buf.length - 9) {
+    if (buf[i] !== 0xff) { i += 1; continue; }
+    const marker = buf[i + 1];
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+      assert.equal(buf.readUInt16BE(i + 5), 630, 'card height');
+      assert.equal(buf.readUInt16BE(i + 7), 1200, 'card width');
+      return;
+    }
+    i += 2 + buf.readUInt16BE(i + 2);
+  }
+  assert.fail('no JPEG frame marker found');
+});

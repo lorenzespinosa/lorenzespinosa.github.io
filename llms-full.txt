@@ -2,7 +2,7 @@
 > Short version: /llms.txt
 
 ## Identity and background
-Lorenz Leslie Espinosa is an IT systems and automation consultant based in the Philippines. His background includes IT support and systems administration, Microsoft Cloud, Windows Server and AWS. He works on practical integrations and documentation for small teams and larger organizations. Remote work with English-speaking teams is possible; specific engagements depend on fit and scope.
+Lorenz Leslie Espinosa is an AI automation engineer based in the Philippines. His background includes IT support and systems administration, Microsoft Cloud, Windows Server and AWS. He works on practical integrations and documentation for small teams and larger organizations. Remote work with English-speaking teams is possible; specific engagements depend on fit and scope.
 
 ## Services (terms set by scope)
 - Workflow review and mapping of systems, ownership and exceptions.
