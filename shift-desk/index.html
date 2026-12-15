@@ -6,327 +6,217 @@
   <link rel="canonical" href="https://lorenzespinosa.com/shift-desk/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" id="theme-color" content="#f6f7f8" />
-
-
-
-
-
-
-
-
-
-
-
+<link rel="stylesheet" href="/coral.css">
 <style>
+/* Hallmark · shape: app screen · redesign: full · Dispatch ticket */
+/* Critique: the large introductory illustration pushed review off screen. Put the request and decision on one perforated ticket. */
+/* Hallmark · dropped #router, brass, steel, halo · Unused CSS selector and old SVG paint servers replaced by solid ticket ink. */
 :root {
-  --action: var(--color-accent);
-  --pad: var(--space-lg);
-  --gap: var(--gap-columns);
-  --pass-light: color-mix(in srgb, var(--color-ok) 12%, var(--color-surface));
-  --warm-light: color-mix(in srgb, var(--color-warn) 13%, var(--color-surface));
-  --stop-light: color-mix(in srgb, var(--color-error) 12%, var(--color-surface));
+  --dispatch: #b62449;
+  --postmark: #ffb7c4;
+  --stamp: #75132d;
+  --ticket-shadow: 0 12px 32px -16px #47142930;
 }
-[data-theme="dark"] { --action: var(--color-mark) }
-:where(h2,h3,aside,section)[tabindex="-1"]:focus { outline: none }
-main { line-height: 1.4 }
-:where(main) :is(a,button,select,summary) { min-height: 44px; cursor: pointer; touch-action: manipulation }
-main a { display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: .24em; text-decoration-thickness: 1px }
-main a:hover { color: var(--action) }
-:where(main button:not(.btn)), select { color: var(--color-ink); border: 1px solid var(--color-faint); background: var(--color-surface); border-radius: var(--radius-card); padding: var(--space-xs) var(--space-md); font-weight: 600 }
-:where(main button:not(.btn),main select):hover { background: var(--color-paper); border-color: var(--action) }
+[data-theme="dark"] { --dispatch: #921d3c; --stamp: #570f26 }
+html, body { overflow-x: clip }
+[hidden] { display: none !important }
+.shift .walkthrough-wrap {
+  overflow-anchor: none;
+  --pad: clamp(20px, 3vw, 40px);
+  --gap: clamp(12px, 1.5vw, 20px);
+  --action: var(--link);
+  max-width: 1160px; padding-inline: clamp(16px, 4vw, 48px); margin: auto;
+  line-height: 1.4; font-size: 1rem; overflow-wrap: anywhere;
+}
+.shift .intro { display: flex; gap: 32px; align-items: center; margin: clamp(24px, 4vh, 48px) 0 24px }
+.shift .intro h1 { font-size: clamp(2.5rem, 4.5vw, 3.75rem); min-width: 0; text-wrap: balance; overflow-wrap: break-word }
+.shift .intro .lede { max-width: 38ch; font: 400 1.125rem/1.35 var(--copy); color: var(--ink1); margin: 0 }
+main :is(a, button, summary, select) { min-height: 44px; cursor: pointer; touch-action: manipulation }
+main :is(button, select):disabled { cursor: not-allowed; opacity: .55 }
+main :is(button, select, a, summary):focus-visible { outline: 3px solid var(--link); outline-offset: 3px }
+main :is(button, select, summary, h2) { scroll-margin-block: 12px }
 main svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none }
-.intro, #studies nav, .examples, .tools, .row, .decision, #decision-actions, #review-actions, .priority, .picker, #receipt {
-  display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;
-}
-.intro, .decision, .examples { justify-content: space-between }
-.intro { margin-top: var(--space-lg); gap: var(--space-md) }
-h1 { font-size: var(--text-section) }
-.intro .lede { margin-top: var(--space-xs) }
-.intro a { font-size: var(--text-sm) }
-.meta, small, .records, .tools { color: var(--color-muted); font-size: var(--text-sm) }
-.tools a { text-decoration: none }
-.tools a:hover { text-decoration: underline }
-.examples { margin: var(--space-lg) 0 var(--space-md) }
-.choices { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--space-xs); width: 100% }
-.example { font-size: var(--text-md); display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: var(--space-md); text-align: left; background: transparent; border-color: transparent; padding: var(--space-2xs) var(--space-md); line-height: 1.35 }
-.example small { grid-column: 2; font-weight: 400 }
-.example svg { grid-row: span 2; color: var(--color-muted) }
-.example[aria-current] { background: var(--color-accent-soft); border-color: var(--action) }
-.example[aria-current] svg, .example[aria-current] small { color: var(--action) }
-.picker, .vertical { display: none }
+main a { display: inline-flex; align-items: center; text-underline-offset: .24em }
+main a:hover, summary:hover { color: var(--link) }
+
+/* The two halves share a footprint in every state. */
 #ticket-detail {
-  --signal: var(--color-warn);
-  --light: var(--warm-light);
-  --out: var(--color-faint);
-  background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: var(--radius-card);
+  --signal: var(--color-warn); --out: var(--color-faint);
+  display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  background: var(--sheet); border-radius: 20px; box-shadow: var(--ticket-shadow);
 }
-#ticket-detail[data-status="completed"] { --signal: var(--color-ok); --light: var(--pass-light) }
-#ticket-detail[data-status="rejected"] { --signal: var(--color-error); --light: var(--stop-light) }
-#ticket-detail:is([data-status="completed"],[data-status="failed"]) { --out: var(--color-ok) }
-.request { padding: var(--space-lg) var(--pad) 0 }
-.row { justify-content: flex-start; gap: var(--space-xs) var(--space-md) }
-#ticket-subject { font-size: var(--text-lead); color: var(--action) }
-.priority { margin-left: auto; gap: var(--space-2xs) }
-.priority strong { color: var(--color-ink) }
-.priority:has(.urgent) strong { color: var(--color-warn) }
-blockquote { margin-top: var(--space-xs); font-family: var(--font-display); font-size: var(--text-xl); letter-spacing: var(--tracking-display); font-weight: var(--display-weight); line-height: 1.25; text-wrap: pretty }
-.route { position: relative; margin: var(--space-xs) calc(-1 * var(--pad)) 0; padding: 0 0 var(--space-lg); isolation: isolate }
-.route::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle, var(--color-canvas-dot) 1.3px, transparent 1.3px) center/21px 21px; mask-image: linear-gradient(transparent,var(--color-ink) 32%,var(--color-ink) 56%,transparent 86%) }
-.horizontal { width: 100%; height: auto }
-.labels { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); text-align: center; list-style: none }
-.labels li { display: grid; align-content: center; gap: var(--space-2xs); padding-inline: var(--space-2xs); color: var(--color-muted); font-size: var(--text-sm) }
-.labels strong { font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--display-weight); color: var(--color-ink); letter-spacing: -.015em }
-.labels #gate-state { color: var(--signal) }
-.labels #destination { color: var(--color-muted) }
-:is([data-status="completed"],[data-status="failed"]) #destination { color: var(--color-ok) }
-.diagram { color: var(--action); stroke-width: 2.2 }
-.diagram use[href="#router"] { color: var(--color-node-process) }
-.wires { stroke: var(--color-faint); stroke-width: 1.5 }
-.inbound, #track { stroke: var(--color-node-trigger); stroke-width: 3 }
-.outbound { stroke: var(--out); stroke-width: 3 }
-:is([data-status="pending"],[data-status="rejected"]) .outbound { stroke-dasharray: 5 10; stroke-width: 2 }
-.gate { color: var(--signal) }
-.tray { color: var(--out) }
+#ticket-detail[data-status="completed"] { --signal: var(--color-ok); --out: var(--color-ok) }
+#ticket-detail[data-status="failed"] { --out: var(--color-ok) }
+#ticket-detail[data-status="rejected"] { --signal: var(--color-error) }
+.request, .decision { display: flex; flex-direction: column; min-width: 0; padding: var(--pad) }
+.request {
+  position: relative; justify-content: space-between; gap: 24px;
+  background: var(--dispatch); color: var(--color-accent-ink); border-radius: 20px 0 0 20px;
+  border-inline-end: 2px dashed var(--postmark);
+}
+.request::before, .request::after {
+  content: ''; position: absolute; width: 24px; height: 24px;
+  background: var(--bg); border-radius: 50%; right: -13px;
+}
+.request::before { top: -12px }
+.request::after { bottom: -12px }
+.post { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.post svg { width: 132px; color: var(--postmark) }
+#ticket-subject { color: inherit; font: 600 1.0625rem/1.25 var(--copy); letter-spacing: 0 }
+.request blockquote { font: 700 clamp(2rem, 3.3vw, 3rem)/1.08 var(--display); letter-spacing: -.035em; text-wrap: balance }
+.priority { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .9375rem }
+.priority strong { color: inherit }
+#checklist-heading { font: 600 1rem/1.3 var(--copy); color: inherit; margin-bottom: 4px }
+#checklist { font-size: .9375rem }
+#checklist li { border-top: 1px solid var(--postmark); line-height: 1.35 }
+#checklist li:not(:has(button)) { padding-block: 8px }
+.check-step { display: flex; align-items: center; gap: 8px; width: 100%; background: none; border: none; padding: 4px 0; text-align: left }
+.check-step svg { border: 1px solid currentColor; border-radius: 4px; stroke: none }
+.check-step[aria-pressed="true"] svg { background: var(--color-accent-ink); stroke: var(--dispatch) }
+.request button:focus-visible { outline-color: currentColor }
+.check-step:hover { text-decoration: underline }
+
+.step-line, .tools, .examples, #decision-actions, #completion-actions, #review-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+}
+.step-line { justify-content: space-between; color: var(--ink1); font-size: .875rem }
+#step-count { font-weight: 600; color: var(--ink0); font-variant-numeric: tabular-nums }
+.path { margin: auto 0; padding-block: var(--gap) }
+.diagram.vertical, .labels.preview li span { display: none }
+.diagram { width: 100%; height: auto; color: var(--action); stroke-width: 3 }
+.inbound, .outbound, .return { stroke-width: 4 }
+.gate, #gate-state, .return { color: var(--signal) }
+.tray, .outbound { color: var(--out) }
+[data-step="1"] :is(.gate, .inbound) { color: var(--color-faint) }
+[data-step="1"] .inbound, [data-status="pending"] .outbound, [data-status="rejected"] .outbound, [data-status="failed"] .loop { stroke-dasharray: 6 10 }
 .return, .done, .stop, .lost, .saved, #ticket-detail:not([data-status="pending"]) .pause { display: none }
 [data-return] .return, [data-status="completed"] .saved, [data-status="rejected"] .stop, [data-status="failed"] .lost, :is([data-status="failed"],[data-status="completed"]) .done { display: inline }
-[data-status="failed"] :is(.gate, .labels #gate-state) { color: var(--color-ok) }
-[data-status="failed"] #outcome { color: var(--color-warn) }
-#loop-label { fill: var(--signal); font: 600 var(--text-md) var(--font-body); text-anchor: middle; stroke: none }
-.return { stroke: var(--signal); stroke-width: 3 }
-[data-status="failed"] .loop { stroke-dasharray: 6 8 }
-.packet { opacity: 0; fill: var(--color-surface); stroke: var(--action); stroke-width: 4 }
-.decision { padding: var(--space-lg) var(--pad); background: var(--color-paper); gap: var(--space-md) var(--space-lg); border-block: 1px solid var(--color-rule) }
-.verdict { flex: 1 1 330px }
-#ticket-status { color: var(--signal); font-size: var(--text-title); letter-spacing: var(--tracking-display) }
-#guidance { margin-top: var(--space-2xs); max-width: 65ch; color: var(--color-ink) }
-#receipt { margin-top: var(--space-sm); gap: var(--space-2xs) var(--space-md); color: var(--color-ok); font-size: var(--text-lead); font-weight: 600 }
-[data-status="failed"] #receipt { color: var(--color-ink) }
-#receipt-label { font-size: var(--text-md) }
-#retry-proof { flex-basis: 100%; font-size: var(--text-sm); color: var(--color-muted); font-weight: 400 }
-@media (min-width: 58rem) {
-  [data-return][data-status="completed"] #counts { font-size: var(--text-title); letter-spacing: -.02em }
-}
-code { font-family: var(--font-code); overflow-wrap: anywhere }
-#reject:hover { border-color: var(--color-error); color: var(--color-error) }
-#checklist-section { margin-bottom: var(--space-md) }
-#checklist { display: flex; flex-wrap: wrap; list-style: none; gap: var(--space-xs); margin-top: var(--space-sm) }
-.check-step { display: flex; align-items: center; gap: var(--space-xs); font-weight: 400; text-align: left }
-.check-step svg { border: 1px solid var(--color-faint); border-radius: var(--radius-sm); stroke: none }
-.check-step[aria-pressed="true"] svg { background: var(--color-ok); stroke: var(--color-surface); border-color: var(--color-ok) }
-.records { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--gap); padding: var(--space-xs) var(--pad) }
-.records summary { color: var(--color-ink); display: flex; align-items: center; gap: var(--space-sm); font-weight: 600; list-style: none }
-.records summary::-webkit-details-marker { display: none }
-.records summary:before { content: ''; width: 7px; height: 7px; transform: rotate(-45deg); border: solid var(--action); border-width: 0 2px 2px 0 }
-.records [open] summary:before { transform: rotate(45deg) }
-.records summary:hover { color: var(--action) }
-.records ol { list-style: decimal; padding-left: var(--space-lg) }
-dl, dd { margin: 0 }
-.records p, dl, .records li { margin-bottom: var(--space-sm) }
-dl { display: grid; grid-template-columns: auto minmax(0,1fr); gap: var(--space-2xs) var(--space-sm) }
-dd { color: var(--color-ink) }
-.tools { border-top: 1px solid var(--color-rule); padding: var(--space-2xs) var(--pad); gap: var(--space-xs) var(--space-lg) }
-.tools a { margin-left: auto }
-.quiet { display: flex; align-items: center; gap: var(--space-xs); font-weight: 400; padding: 0; background: transparent; border: none; color: var(--action) }
-.quiet:hover { background: transparent; color: var(--color-ink); text-decoration: underline; text-underline-offset: .24em }
-#replay-note:not(:empty) { padding: 0 var(--pad) var(--space-md); color: var(--color-ink) }
-#studies { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--gap); margin-block: var(--space-xl) }
-#studies h2 { font-size: var(--text-title); margin-bottom: var(--space-xs) }
-#studies p { max-width: 64ch; font-size: var(--text-md) }
-#studies nav { gap: 0 var(--space-lg) }
-
-/* Match the homepage laptop gutter without importing its scroll and editor rules. */
-@media (min-width: 68.8125em) and (max-width: 89.99em) and (min-height: 35em) {
-  :root { --gutter: var(--space-xl) }
-}
-@media (min-width: 44.01rem) and (max-height: 50rem) {
-  .intro { margin-top: var(--space-md) }
-  .intro .lede { margin-top: var(--space-2xs) }
-  .examples { margin-block: var(--space-md) var(--space-sm) }
-  .request { padding-top: var(--space-md) }
-  .decision { padding-block: var(--space-md) }
-}
-@media (max-width: 68rem) {
-  .example { column-gap: var(--space-xs); padding: var(--space-2xs) var(--space-xs) }
-  .example svg { width: 20px }
-  .example small { font-size: var(--text-xs) }
-}
-@media (max-width: 58rem) {
-  .choices { display: none }
-  .picker { min-width: 0; display: flex; gap: var(--space-md); flex: 1; color: var(--color-muted) }
-  #example-select { flex: 1; max-width: 22rem; min-width: 0 }
-  #switch-note { position: static; width: auto; height: auto; clip-path: none }
-  .examples { margin: var(--space-md) 0 }
-  #studies { grid-template-columns: 1fr 1.2fr }
-  #studies nav { display: grid }
-  .decision { gap: var(--space-md) }
-  .verdict { flex-basis: 280px }
-  #decision-actions { gap: var(--space-xs) }
-  .decision .btn { padding-inline: var(--space-md) }
-}
-@media (max-width: 44rem) {
-  :root { --pad: var(--space-md); --gap: var(--space-md) }
-  .intro { margin-top: var(--space-sm); gap: var(--space-xs) }
-  .intro a { display: none }
-  .intro .lede { font-size: var(--text-md); margin-top: var(--space-2xs) }
-  .examples { margin: var(--space-sm) 0 }
-  #switch-note { position: absolute; clip-path: inset(50%); width: 1px; height: 1px }
-  #example-select { max-width: none; padding: var(--space-xs) }
-  .request { padding-top: var(--space-sm) }
-  .row { gap: var(--space-2xs) var(--space-sm) }
-  .priority { order: 1; margin: 0; width: 100%; flex-wrap: wrap; gap: 0 var(--space-2xs) }
-  #ticket-subject { font-size: var(--text-md) }
-  blockquote { font-size: var(--text-lg) }
-  .route { display: grid; grid-template-columns: 76px minmax(0,1fr); align-items: center; padding: 0 var(--pad) 0 0; margin-block: var(--space-2xs) var(--space-xs) }
-  .route::before { mask-image: linear-gradient(to right, var(--color-ink), transparent 58%) }
-  .horizontal { display: none }
-  .vertical { display: block; width: 76px; height: 216px }
-  .labels { grid-template-columns: 1fr; grid-template-rows: repeat(4,1fr); text-align: left; min-height: 216px }
-  .labels li { gap: 0; padding: 0 }
-  .labels strong { font-size: var(--text-body) }
-  :is([data-status="pending"],[data-status="rejected"]) .vertical .outbound { stroke-dasharray: 3 5 }
-  .decision { padding-block: var(--space-sm); gap: var(--space-sm); font-size: var(--text-md) }
-  #ticket-status { font-size: var(--text-lg) }
-  #guidance { margin-top: var(--space-2xs) }
-  #decision-actions, #review-actions, .verdict, #next, #retry { flex: 1 1 100% }
-  .decision .btn { flex: auto; padding-inline: var(--space-sm); white-space: normal; line-height: 1.2 }
-  #review-actions { gap: var(--space-xs) }
-  #receipt { font-size: var(--text-md); gap: var(--space-2xs) }
-  #checklist li, .check-step { width: 100% }
-  .check-step { padding: var(--space-xs); font-size: var(--text-md) }
-  .records { grid-template-columns: 1fr; gap: 0 }
-  .tools { gap: 0 var(--space-sm); justify-content: space-between }
-  .tools svg { display: none }
-  .tools a { margin: 0; width: 100%; justify-content: center; border-top: 1px solid var(--color-rule) }
-  #studies { grid-template-columns: 1fr; margin: var(--space-lg) 0; gap: var(--space-md) }
-  #studies h2 { margin-bottom: var(--space-2xs) }
-  #studies nav { display: flex }
-}
+[data-status="failed"] :is(.gate, #gate-state) { color: var(--color-ok) }
+.packet { opacity: 0; fill: var(--sheet); stroke: var(--action); stroke-width: 6 }
+.labels { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); text-align: center; font-size: .875rem; color: var(--ink1) }
+.labels strong { display: block; font-size: 1rem; line-height: 1.25 }
+[data-step="1"] .labels { color: var(--ink0); font-weight: 600 }
+#ticket-detail:not([data-step="1"]) .preview { display: none }
+.verdict { padding-top: var(--gap); border-top: 1px solid var(--border) }
+#ticket-status { font-variant-numeric: tabular-nums; font-size: clamp(1.375rem, 2.3vw, 2rem); max-width: none; line-height: 1.1; text-wrap: balance }
+#ticket-status:focus-visible { outline: 2px solid var(--link); outline-offset: 3px }
+#guidance, .verdict .explain { margin-top: 8px; font-size: 1.0625rem; color: var(--ink1); line-height: 1.4 }
+#ticket-detail:not([data-step="1"]) .explain { display: none }
+#receipt { font-weight: 600; color: var(--signal); margin-top: 8px }
+#decision-actions, #completion-actions, #retry, #review-actions { margin-top: var(--gap) }
+.shift .decision .btn { padding: 12px 20px; font: 600 1rem/1.2 var(--copy); white-space: normal; border-radius: 12px }
+.decision .btn-primary { min-width: min(200px,100%) }
+#review-actions { gap: 8px }
+#review-actions .btn { flex: 1; padding: 8px; min-height: 48px }
+.quiet { color: var(--link); font-weight: 600; background: none; padding: 0; border: none }
+.quiet:hover { text-decoration: underline; text-underline-offset: .25em }
+#review-actions:not([hidden]) + #decision-actions { margin-top: 0 }
 @media (prefers-reduced-motion: reduce) {
-  button:active { transform: none }
   .packet { display: none }
+  main button:active { transform: none }
 }
 
-/* Guided walkthrough: one message, one decision, one clear hand-off. */
-.walkthrough-wrap { max-width: 1100px }
-.intro { display: block; max-width: 900px; margin: var(--space-xl) auto var(--space-lg) }
-.intro h1 { font-size: var(--text-lead); letter-spacing: -.015em }
-.intro .lede {
-  color: var(--color-ink); max-width: 34ch; margin-top: var(--space-xs); font-family: var(--font-display);
-  font-size: clamp(1.9rem,3.2vw + .65rem,2.85rem); font-weight: var(--display-weight);
-  line-height: 1.12; letter-spacing: var(--tracking-display); text-wrap: balance;
-}
-.desk { max-width: 900px; margin-inline: auto }
-#ticket-detail { overflow: hidden; border-radius: 18px; box-shadow: 0 24px 70px -48px var(--color-ink) }
-.request { padding: var(--space-xl) var(--space-xl) var(--space-lg) }
-.step-line { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap }
-#step-count { color: var(--color-ink); font-size: var(--text-sm); font-weight: 600 }
-.sample-note { color: var(--color-muted); font-size: var(--text-sm) }
-.message { display: flex; align-items: flex-start; gap: var(--space-md); margin-top: var(--space-lg) }
-.message-mark {
-  display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px;
-  border-radius: 50%; background: var(--color-accent-soft); color: var(--action);
-}
-.message-mark svg { width: 22px; height: 22px }
-.message blockquote {
-  margin: 0; padding: var(--space-md) var(--space-lg); border-radius: 4px 18px 18px 18px;
-  background: var(--color-paper); font-size: clamp(1.45rem,2.4vw,2rem); line-height: 1.3;
-}
-.route { margin: var(--space-lg) 0 0; padding: var(--space-md) var(--space-md) var(--space-sm); border-radius: 12px; background: var(--color-paper) }
-.route::before { display: none }
-.horizontal { max-width: 720px; margin-inline: auto }
-.labels { grid-template-columns: 1fr 1fr 1fr; max-width: 720px; margin-inline: auto }
-.labels li { gap: 0 }
-.labels li:first-child { justify-self: start; min-width: 64% }
-.labels li:last-child { justify-self: end; min-width: 64% }
-.labels strong { font-family: var(--font-body); font-size: var(--text-md); letter-spacing: 0 }
-.labels #gate-state { color: var(--signal) }
-.diagram { stroke-width: 2 }
-.inbound { stroke: var(--action); stroke-width: 3 }
-.outbound { stroke: var(--out); stroke-width: 3 }
-.gate { color: var(--signal) }
-.decision { display: block; padding: 0 var(--space-xl) var(--space-xl); border: 0; background: var(--color-surface) }
-.verdict { max-width: 68ch }
-.verdict #ticket-status { max-width: none; text-wrap: balance }
-#ticket-status { color: var(--color-ink); font-size: clamp(1.5rem,2.4vw,2rem); line-height: 1.2 }
-#guidance { margin-top: var(--space-sm); font-size: var(--text-lead); line-height: 1.45 }
-#decision-actions, #completion-actions, #review-actions { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-lg) }
-#decision-actions .btn-primary, #completion-actions .btn-primary, #retry { min-width: min(180px,100%) }
-#reject { margin-left: var(--space-xs) }
-#completion-actions { padding-top: var(--space-md); border-top: 1px solid var(--color-rule) }
-#retry { margin-top: var(--space-lg) }
-#checklist-section { margin: var(--space-lg) 0 0 }
-#checklist-heading { font-size: var(--text-lead) }
-#checklist { display: grid; gap: var(--space-xs) }
-.check-step { width: 100%; padding: var(--space-sm); border-radius: var(--radius-sm) }
-.examples { margin: var(--space-lg) auto; max-width: 900px }
-.example { border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-surface) }
-.supporting { max-width: 900px; margin: var(--space-xl) auto var(--space-2xl); border-top: 1px solid var(--color-rule) }
-.supporting > summary { display: flex; align-items: center; min-height: 56px; color: var(--color-muted); font-size: var(--text-md); font-weight: 600 }
-.supporting > summary::before { content: '+'; color: var(--action); margin-right: var(--space-sm); font-size: var(--text-lg) }
-.supporting[open] > summary::before { content: '−' }
-.supporting > summary:hover { color: var(--action) }
-.supporting-body { padding-top: var(--space-md) }
-.supporting .records { padding-inline: 0 }
-.supporting .tools { padding-inline: 0 }
-#studies { margin-block: var(--space-lg) 0 }
-#replay-note:not(:empty) { padding-inline: 0 }
-#replay-note:not(:empty) { margin: 0 var(--space-xl) var(--space-md) }
-@media (min-width: 68.8125em) and (max-width: 89.99em) and (min-height: 35em) {
-  :root { --gutter: var(--space-xl) }
-}
-@media (max-width: 58rem) {
+/* Examples and source records stay below the current decision. */
+.examples { margin-top: 20px }
+.choices { width: 100%; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)) }
+.example { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; text-align: left; padding: 12px; background: none; border: none; border-bottom: 2px solid var(--border); font-weight: 600 }
+.example svg { grid-row: span 2; align-self: center }
+.example small, .meta, .records { color: var(--ink1); font-size: .9375rem; font-weight: 400 }
+.example:hover, .example[aria-current] { border-color: var(--link); color: var(--link); background: var(--color-accent-soft) }
+.picker { display: none }
+.supporting { margin-top: 16px }
+.supporting summary { display: flex; align-items: center; gap: 12px; list-style: none; font-weight: 600; color: var(--ink0) }
+.supporting summary::-webkit-details-marker { display: none }
+.supporting summary::before { content: '+'; font-size: 1.25rem; color: var(--link) }
+.supporting[open] > summary::before, .records [open] summary::before { content: '−' }
+.supporting summary:hover { color: var(--link) }
+.records, #studies { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; margin-block: 16px }
+.records ol { list-style: decimal; padding-left: 24px }
+.records p, .records li { margin-bottom: 12px }
+dl { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,3fr); gap: 8px }
+dd { margin: 0; color: var(--ink0) }
+.tools { border-block: 1px solid var(--border); padding-block: 8px; justify-content: space-between }
+#studies nav { display: grid }
+#studies h2, .shift .study h2 { font-size: 1.625rem; margin-bottom: 12px }
+.shift .study { border-top: 1px solid var(--border); margin-top: 16px; padding: 28px 0 48px }
+.shift .study .index-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; max-width: none }
+.shift .study .index-grid a { display: flex; align-items: center; gap: 8px; padding: 12px; text-decoration: none }
+.shift .study .index-grid img { width: min(34%, 112px); height: auto }
+.study a:hover strong { color: var(--link); text-decoration: underline }
+@media (max-width: 62rem) {
   .choices { display: none }
-  .picker { display: flex }
-  .request, .decision { padding-inline: var(--space-lg) }
+  .picker { display: flex; align-items: center; gap: 12px; width: 100% }
+  #example-select { padding: 8px; flex: 1; min-width: 0; background: var(--sheet); border: 1px solid var(--color-faint); border-radius: 10px }
+  .shift .intro .lede { font-size: 1rem; max-width: 36ch }
+  .decision .btn-primary { min-width: 0 }
+  .shift .decision .btn { padding-inline: 12px }
+  .labels strong { font-size: .9rem }
+  .post svg { width: 92px }
+  .shift .study .index-grid a { flex-direction: column; text-align: center }
+  .shift .study .index-grid img { width: 120px }
 }
 @media (max-width: 44rem) {
-  .intro { margin: var(--space-md) auto }
-  .intro .lede { font-size: clamp(1.55rem,6vw,2rem); max-width: 28ch }
-  .request { padding: var(--space-md) var(--space-md) var(--space-sm) }
-  .decision { padding: 0 var(--space-md) var(--space-md) }
-  .step-line { gap: var(--space-2xs) var(--space-sm) }
-  .message { gap: var(--space-sm); margin-top: var(--space-md) }
-  .message-mark { flex-basis: 36px; width: 36px; height: 36px }
-  .message blockquote { padding: var(--space-sm) var(--space-md); font-size: var(--text-lg) }
-  #ticket-status { font-size: var(--text-title) }
-  #guidance { font-size: var(--text-md) }
-  .route { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: var(--space-sm); padding: var(--space-xs); margin-top: var(--space-sm) }
-  .horizontal { display: none }
-  .vertical { display: block; width: 58px; height: 174px }
-  .labels { grid-template-columns: 1fr; grid-template-rows: repeat(3,1fr); min-height: 174px; text-align: left }
-  .labels li, .labels li:first-child, .labels li:last-child { justify-self: stretch; padding-left: var(--space-xs) }
-  .labels strong { font-size: var(--text-md) }
-  #decision-actions, #completion-actions, #review-actions { align-items: stretch; flex-direction: column }
-  #decision-actions .btn, #completion-actions .btn, #retry, #review-actions .btn { width: 100% }
-  #reject, #replay { align-self: center; margin: 0 }
-  #completion-actions { padding-top: var(--space-sm) }
-  #decision-actions, #completion-actions, #review-actions { margin-top: var(--space-md) }
-  #replay-note:not(:empty) { margin-inline: var(--space-md) }
-  .supporting { margin-block: var(--space-lg) }
-  .supporting .records { grid-template-columns: 1fr }
-  #studies { grid-template-columns: 1fr }
+  .shift .walkthrough-wrap { --pad: 16px; padding-inline: clamp(12px, 4vw, 20px) }
+  .shift .intro { display: block; margin: 16px 0 }
+  .shift .intro h1 { font-size: 2.125rem }
+  .shift .intro .lede { margin-top: 4px; max-width: 50ch }
+  #ticket-detail { grid-template-columns: minmax(0,1fr); grid-template-rows: auto 1fr }
+  .request { gap: 8px; border-radius: 20px 20px 0 0; border: none; border-bottom: 2px dashed var(--postmark) }
+  .request::before, .request::after { width: 18px; height: 18px; top: auto; bottom: -10px; right: -9px }
+  .request::before { left: -9px }
+  .post svg { width: 84px }
+  #ticket-subject, #guidance, .verdict .explain { font-size: 1rem }
+  .request blockquote { font-size: clamp(1.5rem,6.8vw,2rem) }
+  .priority { font-size: .875rem }
+  .diagram { max-height: 78px }
+  .path { order: 1; display: grid; align-content: center; flex: 1 0 auto; border-top: 1px solid var(--border); margin-top: 16px; padding-bottom: 0 }
+  .verdict { border: 0 }
+  #ticket-detail:has(#checklist-section[hidden]) .path {
+    grid-template-columns: 56px minmax(0,1fr); align-items: center; gap: 12px;
+  }
+  #ticket-detail:has(#checklist-section[hidden]) .diagram.horizontal { display: none }
+  #ticket-detail:has(#checklist-section[hidden]) .diagram.vertical { display: block; max-height: none; width: 52px }
+  #ticket-detail:has(#checklist-section[hidden]) .labels { grid-template-columns: minmax(0,1fr); text-align: left; grid-auto-rows: minmax(52px, auto); align-items: center }
+  .labels.preview li { font-size: .9375rem }
+  .labels li { min-width: 0 }
+  .labels.preview li span { display: block; color: var(--ink1); font-size: .875rem; font-weight: 400 }
+  #decision-actions, #completion-actions { gap: 8px 12px }
+  #begin, #approve, #next { flex: 1 }
+  #reset { border: none; padding-inline: 0; color: var(--link) }
+  #review-actions .btn { padding: 4px; font-size: .9375rem }
+  .records, #studies, .shift .study .index-grid { grid-template-columns: minmax(0,1fr); gap: 8px }
+  .shift .study .index-grid a { flex-direction: row; text-align: left }
+  .shift .study .index-grid img { width: 88px }
 }
-@media (max-width: 22rem) {
-  .intro { margin-block: var(--space-sm) }
-  .intro .lede { font-size: 1.5rem; line-height: 1.1 }
-  .request { padding-top: var(--space-sm) }
-  .message { margin-top: var(--space-sm) }
-  .message blockquote { font-size: 1.2rem }
-  #decision-actions { margin-top: var(--space-md) }
-}
-/* Keep the next choice above the bottom edge on a short phone. */
-#nav.scrolled { background: var(--color-paper) }
-:is(#begin, #approve, #review-actions, #retry, #next) { scroll-margin-bottom: var(--space-md) }
 @media (max-width: 44rem) and (max-height: 41rem) {
-  .route { display: block; padding: var(--space-xs) 0 }
-  .vertical { display: none }
-  .horizontal { display: block; width: 100% }
-  .labels { grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-rows: auto; min-height: 0; text-align: center }
-  .labels li, .labels li:first-child, .labels li:last-child { padding-inline: var(--space-2xs); min-width: 0; overflow-wrap: anywhere }
-  .labels strong { font-size: var(--text-sm) }
+  .shift .walkthrough-wrap { --gap: 8px; --pad: 12px }
+  .shift .intro { margin: 8px 0 }
+  .shift .intro h1 { font-size: 1.75rem }
+  .shift .intro .lede, #guidance, .verdict .explain { font-size: .9375rem; line-height: 1.3 }
+  .request { gap: 4px }
+  .post svg { width: 68px }
+  .path { margin-top: 8px }
+  .request blockquote { font-size: 1.375rem }
+  #ticket-status { font-size: 1.25rem }
+  #checklist-heading { margin-bottom: 0 }
 }
-  </style>
-<link rel="stylesheet" href="/coral.css"><script type="module" src="/js/theme.js"></script><script type="module" src="/js/nav.js"></script></head><body class="coral shift "><a class="skip" href="#main">Skip to content</a><div id="progress" class="progress-x" aria-hidden="true"></div><nav id="nav" class="site-nav portfolio-home" aria-label="Main">
+@media (max-width: 24rem) {
+  .shift .site-footer .foot-in.site-index { grid-template-columns: minmax(0,1fr) }
+  .step-line { gap: 4px }
+  .labels strong { font-size: .875rem }
+}
+@media (max-width: 19rem) {
+  .shift #nav .nav-in { min-height: 64px }
+  #review-actions .btn, #approve, #next { flex-basis: 100% }
+  .post svg { width: 48px }
+  .labels { gap: 8px }
+  #ticket-detail:has(#checklist-section[hidden]) .path .diagram.vertical, #ticket-detail .path .diagram { display: none }
+  #ticket-detail:has(#checklist-section[hidden]) .path, #ticket-detail .path .labels { grid-template-columns: minmax(0,1fr); text-align: left }
+}
+.shift #nav .mobile-nav-panel { width: min(15rem, 72vw) }
+.shift #nav .mobile-nav-panel a { padding-inline: 8px }
+</style>
+<script type="module" src="/js/theme.js"></script><script type="module" src="/js/nav.js"></script></head><body class="coral shift "><a class="skip" href="#main">Skip to content</a><div id="progress" class="progress-x" aria-hidden="true"></div><nav id="nav" class="site-nav portfolio-home" aria-label="Main">
   <div class="nav-in">
     <a href="/" class="brand"><span class="dot" aria-hidden="true"></span>Lorenz Espinosa</a>
     <div class="nav-links">
@@ -352,43 +242,43 @@ dd { color: var(--color-ink) }
     </div>
   </div>
 </nav><main class="wrap walkthrough-wrap" id="main" tabindex="-1">
-    <header class="intro"><img class="object" src="/art/shift.svg" width="560" height="410" alt="" decoding="async">
-      <div>
-        <div class="kicker">Interactive demo</div><h1>Shift Desk<span class="pearl">.</span></h1>
-        <p class="lede">Get each request to the right person before it gets lost in your inbox.</p>
-      </div>
+    <header class="intro">
+      <h1>Shift Desk<span class="pearl">.</span></h1>
+      <p class="lede">Get each request to the right person before it gets lost in your inbox.</p>
     </header>
     <p class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></p>
     <noscript>Enable JavaScript to route a sample request offline, or read the case studies below.</noscript>
     <div class="desk" id="desk" hidden>
       <article id="ticket-detail" data-step="1" data-status="pending" aria-labelledby="ticket-status">
         <section class="request">
+          <div class="post">
+            <h2 id="ticket-subject">Folder access</h2>
+            <svg viewBox="0 0 136 60" aria-hidden="true">
+              <path d="M2 19q14-8 30 0t30 0 30 0M2 28q14-8 30 0t30 0 30 0M2 37q14-8 30 0t30 0 30 0"/>
+              <g transform="translate(104 30) rotate(-12)">
+                <circle r="28" fill="var(--stamp)" stroke-dasharray="2 4.28" stroke-width="3"/>
+                <circle r="23"/>
+                <rect x="-14" y="-10" width="28" height="20" rx="2" fill="var(--color-accent-ink)" stroke="none"/>
+                <path d="m-14-9 14 12L14-9" stroke="var(--stamp)"/>
+              </g>
+            </svg>
+          </div>
+          <blockquote>“<span id="ticket-body">Can I open the shared folder?</span>”</blockquote>
+          <p class="priority"><strong id="ticket-priority"></strong> <span id="priority-reason"></span></p>
+          <section id="checklist-section" aria-labelledby="checklist-heading" hidden>
+            <h3 id="checklist-heading">Two setup steps</h3>
+            <ol id="checklist"></ol>
+          </section>
+        </section>
+        <section class="decision" aria-labelledby="ticket-status">
           <div class="step-line">
             <span id="step-count">Step 1 of 3</span>
             <span class="sample-note">Sample only. Nothing is sent.</span>
           </div>
-          <h2 class="sr-only" id="ticket-subject" tabindex="-1"></h2>
-          <p class="sr-only"><strong id="ticket-priority"></strong> <span id="priority-reason"></span></p>
-          <div class="message">
-            <span class="message-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/></svg></span>
-            <blockquote>“<span id="ticket-body">Can I open the shared folder?</span>”</blockquote>
-          </div>
-          <div class="route" id="route" hidden>
+          <div class="path">
             <svg width="0" height="0" aria-hidden="true" style="position:absolute">
               <defs>
-                <linearGradient id="steel" x2="0" y2="1">
-                  <stop style="stop-color:var(--color-paper-2)"/>
-                  <stop offset="1" style="stop-color:var(--color-surface)"/>
-                </linearGradient>
-                <linearGradient id="brass" x2="0.25" y2="1">
-                  <stop style="stop-color:var(--light)"/>
-                  <stop offset="1" style="stop-color:var(--color-surface)"/>
-                </linearGradient>
-                <radialGradient id="halo">
-                  <stop style="stop-color:var(--signal)" stop-opacity=".25"/>
-                  <stop offset="1" style="stop-color:var(--signal)" stop-opacity="0"/>
-                </radialGradient>
-                <g id="paper" fill="url(#steel)">
+                <g id="paper" fill="var(--sheet)">
                   <path d="M-26-39h35l17 17v55a6 6 0 0 1-6 6h-40a6 6 0 0 1-6-6Z"/>
                   <path d="M9-39v14a3 3 0 0 0 3 3h14M-14-8h25M-14 3h28M-14 14H2"/>
                 </g>
@@ -398,45 +288,43 @@ dd { color: var(--color-ink) }
                   <path d="m15 28 5 5 9-10" stroke="var(--color-surface)" stroke-width="3.5"/>
                 </g>
                 <g id="dial">
-                  <circle r="90" fill="url(#halo)" stroke="none"/>
                   <circle r="54" stroke-width="5" stroke-dasharray="1 7.48" opacity=".7"/>
-                  <circle r="46" fill="url(#brass)" stroke-width="3"/>
+                  <circle r="46" fill="var(--sheet)" stroke-width="3"/>
                   <circle r="39" opacity=".45" stroke-width="1"/>
                 </g>
-                <g id="inbox" fill="url(#steel)">
+                <g id="inbox" fill="var(--sheet)">
                   <path d="M-44 9l16-38h56L44 9v26h-88Z"/>
                   <path d="M-44 9h25l6 11h26l6-11h25M-37 43h74"/>
                 </g>
                 <g id="slip">
-                  <path d="M-22 1v-46h44V1l-7-4-8 4-7-4-8-4Z" fill="var(--pass-light)"/>
+                  <path d="M-22 1v-46h44V1l-7-4-8 4-7-4-8-4Z" fill="var(--sheet)"/>
                   <path d="m-10-24 7 7 14-15" stroke-width="4"/>
                 </g>
                 <path id="arrow" d="m-5-6 6 6-6 6" stroke-width="3"/>
               </defs>
             </svg>
-            <svg class="diagram horizontal" viewBox="0 0 760 120" aria-hidden="true">
-              <path class="inbound" d="M126 60H320"/>
-              <use href="#arrow" x="258" y="60"/>
-              <path class="outbound" d="M440 60H634"/>
-              <use href="#arrow" x="570" y="60" stroke="var(--out)"/>
+            <svg class="diagram horizontal" viewBox="-40 -14 840 148" aria-hidden="true">
+              <path class="inbound" d="M150 60H308"/>
+              <use href="#arrow" x="248" y="60"/>
+              <path class="outbound" d="M452 60H598"/>
+              <use href="#arrow" x="539" y="60" stroke="var(--out)"/>
               <g class="return">
-                <path class="loop" d="M714 60h12q24 0 24-24V30q0-24-24-24H638q-24 0-24 24v12q0 24 24 24h28"/>
+                <path class="loop" d="M715 60h14q24 0 24-24v-8q0-22-22-22h-94q-24 0-24 22"/>
                 <use class="done" href="#arrow" transform="translate(676 6) rotate(180)"/>
                 <g class="lost" transform="translate(676 6)">
                   <circle r="12" fill="var(--color-surface)"/>
                   <path d="m-4-4 8 8m-8 0 8-8"/>
                 </g>
-                <text x="550" y="25" id="loop-label"></text>
               </g>
-              <circle class="packet" r="6"/>
-              <use href="#entry" transform="translate(80 60) scale(.65)"/>
-              <g class="gate" transform="translate(380 60) scale(.65)">
+              <circle class="packet" r="9"/>
+              <use href="#entry" transform="translate(100 60) scale(1.08)"/>
+              <g class="gate" transform="translate(380 60) scale(.95)">
                 <use href="#dial"/>
                 <path class="pause" d="M-9-14v28M9-14v28" stroke-width="9"/>
                 <path class="done" d="m-18 0 12 12 24-25" stroke-width="7"/>
                 <path class="stop" d="m-13-13 26 26m-26 0 26-26" stroke-width="7"/>
               </g>
-              <g class="tray" transform="translate(680 60) scale(.75)">
+              <g class="tray" transform="translate(660 60) scale(1.03)">
                 <use href="#inbox"/>
                 <use class="saved" href="#slip"/>
               </g>
@@ -462,29 +350,32 @@ dd { color: var(--color-ink) }
                 <use class="saved" href="#slip"/>
               </g>
             </svg>
-            <ol class="labels" aria-label="Request path">
-              <li><span>Request</span><strong id="ticket-reference">Received</strong></li>
-              <li><span id="gate-label">Your review</span><strong id="gate-state">Waiting</strong></li>
-              <li><span id="team-label">Team</span><strong id="ticket-queue">Access team</strong></li>
+            <ol class="labels preview" aria-label="Request path">
+              <li>Inbox<span>One request received</span></li>
+              <li>Your review<span>Choose whether to send</span></li>
+              <li>Team<span>Only after you approve</span></li>
             </ol>
+            <div class="route" id="route" hidden>
+              <ol class="labels" aria-label="Request path">
+                <li><span>Request</span><strong id="ticket-reference">Received</strong></li>
+                <li><span id="gate-label">Your review</span><strong id="gate-state">Waiting</strong></li>
+                <li><span id="team-label">Team</span><strong id="ticket-queue">Access team</strong></li>
+              </ol>
+            </div>
+            <span hidden id="loop-label"></span>
             <span hidden id="outcome"></span><span hidden id="destination"></span>
           </div>
-          <section id="checklist-section" aria-labelledby="checklist-heading" hidden>
-            <h3 id="checklist-heading">Two setup steps</h3>
-            <ol id="checklist"></ol>
-          </section>
-        </section>
-        <section class="decision" aria-labelledby="ticket-status">
           <div class="verdict">
             <h2 id="ticket-status" tabindex="-1">A teammate asks for help</h2>
+            <p class="explain">You choose who gets the request. Nothing moves without your approval.</p>
             <p id="guidance" hidden></p>
-            <p id="receipt" class="sr-only" hidden>
+            <p id="receipt" hidden>
               <span id="counts"></span>
-              <span id="receipt-label">Receipt <code id="receipt-id"></code></span>
-              <span id="retry-proof" hidden></span>
+              <span id="receipt-label" class="sr-only">Receipt <code id="receipt-id"></code></span>
+              <span id="retry-proof" class="sr-only" hidden></span>
             </p>
           </div>
-          <div id="review-actions" aria-label="Choose a team" hidden>
+          <div id="review-actions" role="group" aria-label="Choose a team" hidden>
             <button type="button" class="btn btn-ghost" data-queue="Identity">Access team</button>
             <button type="button" class="btn btn-ghost" data-queue="Workplace">Workplace team</button>
             <button type="button" class="btn btn-ghost" data-queue="Service">Service team</button>
@@ -552,7 +443,7 @@ dd { color: var(--color-ink) }
           </details>
         </div>
         <div class="tools">
-          <button type="button" id="replay" class="quiet" hidden>What if the same request arrives twice?</button>
+          <button type="button" id="replay" class="quiet" hidden>Replay this request</button>
           <a id="browse" href="#queue-ticket">Choose a different request</a>
         </div>
         <p class="meta" id="replay-note" role="status" tabindex="-1"></p>
@@ -573,7 +464,7 @@ dd { color: var(--color-ink) }
         </aside>
       </div>
     </details>
-  <aside class="study frame" aria-label="Shift Desk case studies"><h2>Inside Shift Desk<span class="pearl">.</span></h2><div class="index-grid"><a href="/shift-desk/routing/"><img class="object" src="/art/routing.svg" width="560" height="410" alt="" decoding="async"><strong>Folder access <span>→</span></strong></a><a href="/shift-desk/onboarding-checklist/"><img class="object" src="/art/onboarding.svg" width="560" height="410" alt="" decoding="async"><strong>Onboarding checklist <span>→</span></strong></a><a href="/shift-desk/failure-recovery/"><img class="object" src="/art/retry.svg" width="560" height="410" alt="" decoding="async"><strong>Failure recovery <span>→</span></strong></a></div></aside></main><footer class="site-footer">
+  <aside class="study frame" aria-label="Shift Desk case studies"><h2>Inside Shift Desk<span class="pearl">.</span></h2><div class="index-grid"><a href="/shift-desk/routing/"><img class="object" src="/art/routing.svg" width="560" height="410" alt="" decoding="async"><strong>Folder access</strong></a><a href="/shift-desk/onboarding-checklist/"><img class="object" src="/art/onboarding.svg" width="560" height="410" alt="" decoding="async"><strong>Onboarding checklist</strong></a><a href="/shift-desk/failure-recovery/"><img class="object" src="/art/retry.svg" width="560" height="410" alt="" decoding="async"><strong>Failure recovery</strong></a></div></aside></main><footer class="site-footer">
   <div class="wrap foot-in site-index">
     <p class="foot-who">© 2026 Lorenz Leslie Espinosa<span>AI Automation Engineer</span></p>
     <div class="foot-group">
@@ -854,6 +745,7 @@ dd { color: var(--color-ink) }
 
     return {
       view,
+      get example() { return name },
       approve() {
         decide('approve')
         try {
@@ -925,22 +817,39 @@ dd { color: var(--color-ink) }
         next: 'Try the folder request again'
       }
     }
-    let current = 'routing'
     let started = false
+    let measuredWidth = 0
+    let measuredViewportWidth = 0
+    let measuredCompact
+    const compactRoute = root.matchMedia?.('(max-width: 44rem) and (max-height: 41rem)')
     write('threshold', root.Operations.threshold)
 
-    function focus(id) {
+    function focus(id, showRequest = false) {
       write('announcer', `${get('step-count').textContent}. ${get('ticket-status').textContent}`)
       const target = get(id)
       target.focus({preventScroll: true})
       if (id === 'replay-note') target.scrollIntoView({block: 'nearest'})
-      else {
-        get('ticket-detail').scrollIntoView({block: 'start', behavior: 'instant'})
-        const action = ['begin', 'approve', 'review-actions', 'retry', 'next'].map(get).find(el => !el.hidden)
-        if (action && action.getBoundingClientRect?.().bottom > root.innerHeight - 12) {
-          action.scrollIntoView({block: 'end', behavior: 'instant'})
+      else keepDecisionVisible(target, showRequest)
+    }
+
+    function keepDecisionVisible(target, showRequest = false) {
+      const rect = target.getBoundingClientRect()
+      const top = (document.querySelector?.('#nav')?.getBoundingClientRect().bottom ?? 0) + 8
+      const bottom = root.innerHeight - 8
+      let start = rect.top
+      let end = rect.bottom
+      if (target === get('ticket-status')) {
+        const actions = ['decision-actions', 'completion-actions', 'retry'].map(get).find(el => !el.hidden)
+        end = actions?.getBoundingClientRect().bottom ?? end
+        // A deliberate example switch needs the new request, not just its decision.
+        // On very short screens, prioritize the focused heading and next action.
+        if (showRequest) {
+          const ticket = get('ticket-detail').getBoundingClientRect()
+          if (end - ticket.top <= bottom - top) start = ticket.top
         }
       }
+      const delta = Math.min(start - top, Math.max(0, end - bottom))
+      if (delta) root.scrollBy({top: delta, behavior: 'instant'})
     }
 
     // Trace only the segment that changed. Labels and controls update immediately.
@@ -960,8 +869,10 @@ dd { color: var(--color-ink) }
       map.querySelector('.packet').animate(frames, {duration: segment === '.loop' ? 680 : 420})
     }
 
-    function render() {
-      const {ticket, snapshot} = desk.view()
+    function render(scope = document, sourceDesk = desk, isStarted = started) {
+      const get = id => scope.getElementById ? scope.getElementById(id) : scope.querySelector(`[id="${id}"]`)
+      const write = (id, text) => { const element = get(id); if (element) element.textContent = text }
+      const {ticket, snapshot} = sourceDesk.view()
       const {action, sources, receipt, status} = ticket
       const {queue} = action
       const pending = status === 'pending'
@@ -973,12 +884,13 @@ dd { color: var(--color-ink) }
       const attempts = snapshot.attempts.length
       const manual = ticket.decision === 'review'
       const urgent = action.priority === 'urgent'
-      const step = !started ? 1 : pending ? 2 : 3
+      const step = !isStarted ? 1 : pending ? 2 : 3
       const team = teamNames[queue] || 'team'
-      const copy = content[current]
-      picker.value = current
-      for (const button of examples) {
-        if (button.dataset.example === current) button.setAttribute('aria-current', 'true')
+      const name = sourceDesk.example
+      const copy = content[name]
+      get('example-select').value = name
+      for (const button of scope.querySelectorAll('[data-example]')) {
+        if (button.dataset.example === name) button.setAttribute('aria-current', 'true')
         else button.removeAttribute('aria-current')
       }
       write('replay-note', '')
@@ -994,14 +906,14 @@ dd { color: var(--color-ink) }
       write('ticket-reference', 'Received')
       write('ticket-body', copy.body)
       write('team-label', assignments ? 'Sent to' : rejected ? 'Not sent' : manual ? (queue ? 'Your choice' : 'Needs your help') : 'Suggested team')
-      write('ticket-queue', rejected ? 'No team' : queue ? team[0].toUpperCase() + team.slice(1) : 'Choose below')
+      write('ticket-queue', rejected ? 'No team' : queue ? team[0].toUpperCase() + team.slice(1) : 'Your choice')
       write('ticket-priority', urgent ? 'Urgent priority.' : 'Routine priority.')
       write('priority-reason', ticket.impact === 'team' ? 'Affects a team.' : 'Affects one person.')
       get('priority-reason').classList.toggle('urgent', urgent)
 
       let title = copy.ask
       let note = ''
-      if (started && pending) {
+      if (isStarted && pending) {
         title = 'You decide who gets it'
         note = manual && queue ? `You chose the ${team}. Sending this request only asks them to review it.` : copy.review
       } else if (rejected) {
@@ -1011,13 +923,13 @@ dd { color: var(--color-ink) }
         title = `The ${team} has the request`
         note = 'You didn’t get a confirmation. Check again without sending a second request.'
       } else if (complete) {
-        title = current === 'review' ? `The ${team} has the request` : copy.completeTitle
+        title = name === 'review' ? `The ${team} has the request` : copy.completeTitle
         note = attempts > 1 ? 'Confirmed. The team received just one request, even after the second check.' : copy.complete
       }
       write('ticket-status', title)
       write('guidance', note)
-      get('guidance').hidden = !started
-      if (started) get('ticket-status').setAttribute('aria-describedby', assignments ? 'guidance receipt' : 'guidance')
+      get('guidance').hidden = !isStarted
+      if (isStarted) get('ticket-status').setAttribute('aria-describedby', assignments ? 'guidance receipt' : 'guidance')
       else get('ticket-status').setAttribute('aria-describedby', 'ticket-body')
       get('receipt').hidden = !assignments
       get('receipt-label').hidden = !receipt
@@ -1028,20 +940,20 @@ dd { color: var(--color-ink) }
         write('retry-proof', `Action key: ${[...keys].join(', ')}. Records written: ${snapshot.writes.length}.`)
       }
       write('counts', attempts > 1 ? `${attempts} attempts, ${assignments} assignment. No duplicate.` : `${assignments} assignment saved.`)
-      get('route').hidden = !started
-      get('begin').hidden = started
-      get('review-actions').hidden = !started || !pending || !!queue
-      get('decision-actions').hidden = started && !pending
-      get('approve').hidden = !started || !pending || !queue
-      get('reject').hidden = !started || !pending
+      get('route').hidden = !isStarted
+      get('begin').hidden = isStarted
+      get('review-actions').hidden = !isStarted || !pending || !!queue
+      get('decision-actions').hidden = isStarted && !pending
+      get('approve').hidden = !isStarted || !pending || !queue
+      get('reject').hidden = !isStarted || !pending
       write('approve', 'Send for review')
       write('reject', 'Don’t send')
       get('retry').hidden = !failed
-      get('completion-actions').hidden = !started || pending || failed
-      get('next').hidden = !started || pending || failed
-      get('reset').hidden = !started || pending || failed
-      get('replay').hidden = !started || pending || failed
-      get('queue-ticket').hidden = !(finished || (!started && root.location?.hash === '#queue-ticket'))
+      get('completion-actions').hidden = !isStarted || pending || failed
+      get('next').hidden = !isStarted || pending || failed
+      get('reset').hidden = !isStarted || pending || failed
+      get('replay').hidden = !isStarted || pending || failed
+      get('queue-ticket').hidden = !(finished || (!isStarted && root.location?.hash === '#queue-ticket'))
       write('next', copy.next)
 
       write('source-subject', ticket.subject)
@@ -1059,7 +971,7 @@ dd { color: var(--color-ink) }
       get('checklist').replaceChildren(...action.steps.map(({id, excerpt}, index) => {
         const item = document.createElement('li')
         const label = `${index + 1}. ${checklistLabels[id] || excerpt}`
-        if (!started || !pending) {
+        if (!isStarted || !pending) {
           item.textContent = label
           return item
         }
@@ -1077,7 +989,7 @@ dd { color: var(--color-ink) }
         item.append(button)
         return item
       }))
-      get('checklist-section').hidden = !started || !action.steps.length
+      get('checklist-section').hidden = !isStarted || !action.steps.length
       write('revision', `${ticket.id} (revision ${ticket.revision}). ${action.reason}.`)
       get('dispatch').hidden = !assignments
       write('assignment', snapshot.assignments[0]?.queue ?? '')
@@ -1091,20 +1003,89 @@ dd { color: var(--color-ink) }
       }))
     }
 
-    function start(name) {
+    // The wrapper caps at 1160px, but ticket padding and type still depend on vw.
+    function sameLayout(width) {
+      return width === measuredWidth && root.innerWidth === measuredViewportWidth &&
+        compactRoute?.matches === measuredCompact
+    }
+
+    // Measure an off-screen copy with independent state so the live walkthrough and focus stay untouched.
+    function reserveHeight() {
+      const liveDesk = get('desk')
+      const liveScope = liveDesk.closest?.('.walkthrough-wrap') || liveDesk
+      const card = get('ticket-detail')
+      const width = liveScope.getBoundingClientRect().width
+      if (!width || !card.getBoundingClientRect().height) return
+      const reserved = started && sameLayout(width)
+        ? parseFloat(card.style.minHeight) || 0 : 0
+      measuredWidth = width
+      measuredViewportWidth = root.innerWidth
+      measuredCompact = compactRoute?.matches
+      const clone = liveScope.cloneNode(true)
+      clone.removeAttribute('id')
+      clone.setAttribute('aria-hidden', 'true')
+      clone.inert = true
+      clone.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;left:-10000px;top:0;width:${width}px`
+      clone.querySelector('#ticket-detail').style.minHeight = '0px'
+      liveScope.after(clone)
+      try {
+        const scope = clone
+        let height = 0
+        const measure = (sample, isStarted) => {
+          render(scope, sample, isStarted)
+          height = Math.max(height, scope.querySelector('#ticket-detail').getBoundingClientRect().height)
+        }
+        // A single envelope across examples, including unsent and unconfirmed outcomes.
+        for (const name of Object.keys(content)) {
+          const sample = createDesk(name)
+          measure(sample, false)
+          measure(sample, true)
+          sample.reject()
+          measure(sample, true)
+          if (name === 'review') {
+            for (const queue of ['Identity', 'Workplace', 'Service']) {
+              sample.reset()
+              sample.select(queue)
+              measure(sample, true)
+              sample.approve()
+              measure(sample, true)
+            }
+          } else {
+            sample.reset()
+            sample.approve()
+            measure(sample, true)
+            if (name === 'failure') {
+              sample.retry()
+              measure(sample, true)
+            }
+          }
+        }
+        card.style.minHeight = `${Math.max(reserved, Math.ceil(height))}px`
+      } finally {
+        clone.remove()
+      }
+      restoreVisibility()
+    }
+
+    // Height-only changes can hide the decision without changing the ticket's size.
+    function restoreVisibility() {
+      const active = document.activeElement
+      if (active?.closest('#ticket-detail')) keepDecisionVisible(active)
+    }
+
+    function start(name, showRequest = false) {
       if (name) desk.open(name)
       else desk.reset()
-      current = name || current
       started = false
       get('supporting').open = false
       for (const detail of document.querySelectorAll('.records details')) detail.open = false
       render()
-      focus('ticket-status')
+      focus('ticket-status', showRequest)
     }
-    picker.addEventListener('change', () => start(picker.value))
+    picker.addEventListener('change', () => start(picker.value, true))
     for (const button of examples) {
       button.addEventListener('click', () => {
-        start(button.dataset.example)
+        start(button.dataset.example, true)
       })
     }
     get('begin').addEventListener('click', () => {
@@ -1113,7 +1094,7 @@ dd { color: var(--color-ink) }
       trace('.inbound')
       focus('ticket-status')
     })
-    get('next').addEventListener('click', () => start(nextName[current]))
+    get('next').addEventListener('click', () => start(nextName[desk.example]))
     get('reset').addEventListener('click', () => start())
     get('replay').addEventListener('click', () => {
       desk.replay()
@@ -1139,6 +1120,26 @@ dd { color: var(--color-ink) }
     }
     render()
     get('desk').hidden = false
+    reserveHeight()
+    document.fonts?.ready.then(reserveHeight)
+    const observed = get('desk').closest?.('.walkthrough-wrap') || get('desk')
+    let resizeFrame = 0
+    function scheduleReserve() {
+      if (resizeFrame) return
+      resizeFrame = root.requestAnimationFrame(() => {
+        resizeFrame = 0
+        if (sameLayout(observed.getBoundingClientRect().width)) restoreVisibility()
+        else reserveHeight()
+      })
+    }
+    root.addEventListener?.('resize', scheduleReserve)
+    if (root.ResizeObserver) {
+      const observer = new root.ResizeObserver(() => {
+        if (!sameLayout(observed.getBoundingClientRect().width)) scheduleReserve()
+      })
+      observer.observe(observed)
+    }
+    compactRoute?.addEventListener?.('change', scheduleReserve)
     function showSection() {
       const hash = root.location?.hash
       if (hash !== '#queue-ticket' && hash !== '#studies') return

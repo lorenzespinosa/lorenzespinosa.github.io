@@ -5,6 +5,7 @@ const path = require('node:path')
 const vm = require('node:vm')
 
 const html = fs.readFileSync(path.join(__dirname, '..', 'shift-desk', 'index.html'), 'utf8')
+const coral = fs.readFileSync(path.join(__dirname, '..', 'coral.css'), 'utf8')
 const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(match => match[1])
 const source = (needle) => scripts.find(script => script.includes(needle))
 
@@ -21,6 +22,7 @@ class FakeElement {
     this.listeners = {}
     this.options = []
     this.value = ''
+    this.style = {}
     this.className = ''
     this.classList = { toggle: () => {} }
   }
@@ -38,6 +40,7 @@ class FakeElement {
   addEventListener(type, listener) { (this.listeners[type] ||= []).push(listener) }
   click() { for (const listener of this.listeners.click || []) listener() }
   focus() { this.document.activeElement = this }
+  getBoundingClientRect() { return {height: 0, bottom: 0} }
   scrollIntoView() {}
   append(...nodes) { this.children.push(...nodes) }
   replaceChildren(...nodes) { this.children = nodes }
@@ -207,6 +210,21 @@ test('optional details show the actual source text behind every plain-language e
   }
 })
 
+test('walkthrough height is reserved without collapsing the intro or snapping the card', () => {
+  const script = source('function createDesk')
+  assert.match(script, /function reserveHeight\(\)/)
+  assert.match(script, /Math\.max\(reserved, Math\.ceil\(height\)\)/)
+  assert.match(script, /document\.fonts\?\.ready\.then/)
+  assert.match(script, /liveScope\.cloneNode\(true\)/)
+  assert.match(script, /render\(scope, sample, isStarted\)/)
+  assert.match(script, /for \(const queue of \['Identity', 'Workplace', 'Service'\]\)/)
+  assert.match(script, /querySelector\?\.\('#nav'\)/)
+  assert.match(script, /new root\.ResizeObserver/)
+  assert.match(script, /max-width: 44rem\) and \(max-height: 41rem/)
+  assert.doesNotMatch(script, /get\('ticket-detail'\)\.scrollIntoView/)
+  assert.doesNotMatch(coral, /walkthrough-wrap:has\(\[data-step="2"\],\[data-step="3"\]\)/)
+})
+
 test('core fixtures still support approval, checklists, safe retry and manual selection', () => {
   const {createDesk} = loadDesk()
   const routing = createDesk()
@@ -232,3 +250,81 @@ test('core fixtures still support approval, checklists, safe retry and manual se
   review.approve()
   assert.equal(review.view().ticket.status, 'completed')
 })
+
+// Optional real layout suite: serve the project locally and set SHIFT_DESK_URL to
+// the /shift-desk/ page. Requires Playwright only for this browser run.
+if (process.env.SHIFT_DESK_URL) {
+  const {chromium} = require('playwright')
+  const frames = page => page.evaluate(() => new Promise(resolve =>
+    requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))))
+  const height = page => page.locator('#ticket-detail').evaluate(el => el.getBoundingClientRect().height)
+  const visible = (page, selectors) => page.evaluate(selectors => {
+    const top = document.querySelector('#nav').getBoundingClientRect().bottom
+    return selectors.filter(selector => {
+      const box = document.querySelector(selector).getBoundingClientRect()
+      return !box.height || box.top < top || box.bottom > innerHeight
+    })
+  }, selectors)
+
+  for (const colorScheme of ['light', 'dark']) {
+    test(`Shift Desk viewport transitions (${colorScheme})`, async t => {
+      const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH})
+      t.after(() => browser.close())
+      const open = async (subtest, width, height) => {
+        const page = await browser.newPage({viewport: {width, height}, colorScheme, isMobile: width < 500})
+        subtest.after(() => page.close())
+        const response = await page.goto(process.env.SHIFT_DESK_URL)
+        assert.equal(await response.text(), html, 'preview must serve the tested HTML')
+        await page.evaluate(() => document.fonts.ready)
+        await frames(page)
+        return page
+      }
+      for (const width of [1440, 1280]) {
+        await t.test(`height-only resize at ${width}px keeps review visible`, async st => {
+          const page = await open(st, width, 900)
+          for (let i = 0; i < 20 && !(await page.locator('#begin:focus').count()); i++) {
+            await page.keyboard.press('Tab')
+          }
+          assert.equal(await page.locator('#begin:focus').count(), 1)
+          await page.keyboard.press('Enter')
+          assert.equal(await page.evaluate(() => scrollY), 0)
+          await page.setViewportSize({width, height: 480})
+          await frames(page)
+          assert.equal(await page.locator('#ticket-status:focus').count(), 1)
+          assert.deepEqual(await visible(page, ['#ticket-status', '#approve', '#reject']), [])
+        })
+      }
+      await t.test('capped wrapper: 1160 to 1440 matches a fresh checklist', async st => {
+        const page = await open(st, 1160, 900)
+        const fresh = await open(st, 1440, 900)
+        const expected = await height(fresh)
+        await page.click('#begin')
+        await page.setViewportSize({width: 1440, height: 900})
+        await frames(page)
+        const heights = [await height(page)]
+        for (const button of ['#approve', '#next', '#begin', '#approve']) {
+          await page.click(button)
+          heights.push(await height(page))
+          assert.equal(await page.evaluate(() => scrollY), 0)
+        }
+        assert.deepEqual(heights, Array(5).fill(expected))
+      })
+      for (const [width, height] of [[390, 844], [375, 667], [320, 568]]) {
+        await t.test(`explicit example selection shows the request at ${width}px`, async st => {
+          const page = await open(st, width, height)
+          await page.click('#supporting > summary')
+          await page.click('#browse')
+          await page.waitForSelector('#queue-ticket:focus')
+          await page.selectOption('#example-select', 'review')
+          await frames(page)
+          assert.equal(await page.locator('#example-select').inputValue(), 'review')
+          assert.deepEqual(await visible(page, ['#ticket-subject', '#ticket-body', '#ticket-status', '#begin']), [])
+          await page.click('#begin')
+          const sizes = await page.locator('.step-line, #route .labels li, #route strong').evaluateAll(
+            nodes => nodes.map(el => parseFloat(getComputedStyle(el).fontSize)))
+          assert.ok(Math.min(...sizes) >= 14, `workflow sizes: ${sizes}`)
+        })
+      }
+    })
+  }
+}
