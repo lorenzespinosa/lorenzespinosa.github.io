@@ -236,7 +236,10 @@
   function createVisitor() {
     const { node, graphic } = createPointer("wv-visitor", "You");
     graphic.appendChild(Et("path", { d: arrow, class: "wv-g-fill" }));
-    layer.appendChild(node);
+    // The crew layer is clipped below the sticky nav; keep the visitor visible above it.
+    node.style.position = "fixed";
+    node.style.zIndex = "1001";
+    document.body.appendChild(node);
     return node;
   }
 
