@@ -1,0 +1,2422 @@
+{
+ "exitCode": 0,
+ "argv": [
+  "--red",
+  "--out=.planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/red",
+  "--expect-fail=F004.390-200.containment,F004.320-200.containment,F004.768-200.containment,F004.768-200.non-overlap,F004.1440-200.non-overlap,F004.320-200.contact-visible,F002.reduced-home.first-frame-finished,F002.reduced-index.first-frame-finished,F002.reduced-home.matches-normal-end,F002.reduced-index.matches-normal-end,F002-LIVE.home.click-finished,F001.held-1366-cpu5.premount-displaced,F001.held-1366-cpu5.cls,F001.held-1366-reduced.premount-displaced,F001.held-1366-reduced.cls,F001.held-390.premount-displaced,F001.held-390.cls,F001.held-768.premount-displaced,F001.held-768.cls,F001.held-1366-root200.premount-displaced,F001.held-1366-root200.cls,A001.held-768.question-painted,A001.held-768.next-stable,A001.held-768.cls,A001.held-390.question-painted,A001.held-390.next-stable,A001.held-390.cls,A001.held-1366.question-painted,A001.held-1366.next-stable,A001.held-1366.cls,A001.held-768-root200.question-painted,A001.held-768-root200.next-stable,A001.held-768-root200.cls,F003.held-face0.main-stable,F003.held-face0.lineboxes-stable,F003.held-face0.face0-shift,F003.held-face0.fallback-used"
+ ],
+ "head": "dd8e0e059d474fa6b1c397cd7a898be5bedec8ca",
+ "chrome": "159.0.8154.59",
+ "f003Branch": null,
+ "red": true,
+ "startedAt": "2026-12-16T07:31:54.365Z",
+ "finishedAt": "2026-12-16T07:33:31.556Z",
+ "counts": {
+  "FAIL": 37,
+  "PASS": 61,
+  "RECORDED": 29
+ },
+ "expectFail": [
+  "F004.390-200.containment",
+  "F004.320-200.containment",
+  "F004.768-200.containment",
+  "F004.768-200.non-overlap",
+  "F004.1440-200.non-overlap",
+  "F004.320-200.contact-visible",
+  "F002.reduced-home.first-frame-finished",
+  "F002.reduced-index.first-frame-finished",
+  "F002.reduced-home.matches-normal-end",
+  "F002.reduced-index.matches-normal-end",
+  "F002-LIVE.home.click-finished",
+  "F001.held-1366-cpu5.premount-displaced",
+  "F001.held-1366-cpu5.cls",
+  "F001.held-1366-reduced.premount-displaced",
+  "F001.held-1366-reduced.cls",
+  "F001.held-390.premount-displaced",
+  "F001.held-390.cls",
+  "F001.held-768.premount-displaced",
+  "F001.held-768.cls",
+  "F001.held-1366-root200.premount-displaced",
+  "F001.held-1366-root200.cls",
+  "A001.held-768.question-painted",
+  "A001.held-768.next-stable",
+  "A001.held-768.cls",
+  "A001.held-390.question-painted",
+  "A001.held-390.next-stable",
+  "A001.held-390.cls",
+  "A001.held-1366.question-painted",
+  "A001.held-1366.next-stable",
+  "A001.held-1366.cls",
+  "A001.held-768-root200.question-painted",
+  "A001.held-768-root200.next-stable",
+  "A001.held-768-root200.cls",
+  "F003.held-face0.main-stable",
+  "F003.held-face0.lineboxes-stable",
+  "F003.held-face0.face0-shift",
+  "F003.held-face0.fallback-used"
+ ],
+ "provisional": [],
+ "assertions": {
+  "F004.320-200.containment": {
+   "outcome": "FAIL",
+   "measured": {
+    "failing": [
+     "Automation assessment",
+     "CV (PDF)",
+     "Law firm automation",
+     "LinkedIn",
+     "Missed Call Rescue",
+     "Small business AI"
+    ],
+    "contentLeft": 18,
+    "contentRight": 302,
+    "innerWidth": 320
+   },
+   "threshold": "0.5px",
+   "reason": "outside .foot-in content box: Automation assessment, CV (PDF), Law firm automation, LinkedIn, Missed Call Rescue, Small business AI",
+   "provisionalEligible": false,
+   "failing": [
+    "Automation assessment",
+    "CV (PDF)",
+    "Law firm automation",
+    "LinkedIn",
+    "Missed Call Rescue",
+    "Small business AI"
+   ]
+  },
+  "F004.320-200.non-overlap": {
+   "outcome": "PASS",
+   "measured": {
+    "pairs": []
+   },
+   "threshold": "0.5px",
+   "reason": "",
+   "provisionalEligible": false,
+   "pairs": []
+  },
+  "F004.320-200.contact-visible": {
+   "outcome": "FAIL",
+   "measured": {
+    "scrollY": 3676,
+    "footer": {
+     "left": 0,
+     "top": -21.140625,
+     "right": 320,
+     "bottom": 567.796875,
+     "width": 320,
+     "height": 588.9375
+    },
+    "contacts": [
+     {
+      "label": "LinkedIn",
+      "frags": [
+       {
+        "left": 226.59375,
+        "top": 359.875,
+        "right": 328.3125,
+        "bottom": 395.875,
+        "width": 101.71875,
+        "height": 36
+       }
+      ]
+     },
+     {
+      "label": "Email",
+      "frags": [
+       {
+        "left": 18,
+        "top": 403.875,
+        "right": 85.359375,
+        "bottom": 439.875,
+        "width": 67.359375,
+        "height": 36
+       }
+      ]
+     }
+    ]
+   },
+   "threshold": "inside 0..innerWidth x 0..innerHeight +-0.5px",
+   "reason": "LinkedIn 226.59375-328.3125 vs 320x568",
+   "provisionalEligible": false
+  },
+  "F004.320-200.no-hscroll": {
+   "outcome": "PASS",
+   "measured": {
+    "scrollWidth": 320,
+    "innerWidth": 320
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F004.390-200.containment": {
+   "outcome": "FAIL",
+   "measured": {
+    "failing": [
+     "Automation assessment",
+     "Law firm automation",
+     "Missed Call Rescue",
+     "Small business AI"
+    ],
+    "contentLeft": 20.865,
+    "contentRight": 369.135,
+    "innerWidth": 390
+   },
+   "threshold": "0.5px",
+   "reason": "outside .foot-in content box: Automation assessment, Law firm automation, Missed Call Rescue, Small business AI",
+   "provisionalEligible": false,
+   "failing": [
+    "Automation assessment",
+    "Law firm automation",
+    "Missed Call Rescue",
+    "Small business AI"
+   ]
+  },
+  "F004.390-200.non-overlap": {
+   "outcome": "PASS",
+   "measured": {
+    "pairs": []
+   },
+   "threshold": "0.5px",
+   "reason": "",
+   "provisionalEligible": false,
+   "pairs": []
+  },
+  "F004.390-200.contact-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "scrollY": 3029,
+    "footer": {
+     "left": 0,
+     "top": 295.875,
+     "right": 390,
+     "bottom": 844.21875,
+     "width": 390,
+     "height": 548.34375
+    },
+    "contacts": [
+     {
+      "label": "LinkedIn",
+      "frags": [
+       {
+        "left": 229.453125,
+        "top": 636.296875,
+        "right": 331.171875,
+        "bottom": 672.296875,
+        "width": 101.71875,
+        "height": 36
+       }
+      ]
+     },
+     {
+      "label": "Email",
+      "frags": [
+       {
+        "left": 20.859375,
+        "top": 680.296875,
+        "right": 88.21875,
+        "bottom": 716.296875,
+        "width": 67.359375,
+        "height": 36
+       }
+      ]
+     }
+    ]
+   },
+   "threshold": "inside 0..innerWidth x 0..innerHeight +-0.5px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F004.390-200.no-hscroll": {
+   "outcome": "PASS",
+   "measured": {
+    "scrollWidth": 390,
+    "innerWidth": 390
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F004.768-200.containment": {
+   "outcome": "FAIL",
+   "measured": {
+    "failing": [
+     "Law firm automation"
+    ],
+    "contentLeft": 38.4,
+    "contentRight": 729.6,
+    "innerWidth": 768
+   },
+   "threshold": "0.5px",
+   "reason": "outside .foot-in content box: Law firm automation",
+   "provisionalEligible": false,
+   "failing": [
+    "Law firm automation"
+   ]
+  },
+  "F004.768-200.non-overlap": {
+   "outcome": "FAIL",
+   "measured": {
+    "pairs": [
+     {
+      "a": "Missed Call Rescue",
+      "b": "Shift Desk",
+      "overlapX": 2.015625
+     },
+     {
+      "a": "Automation assessment",
+      "b": "GitHub",
+      "overlapX": 58.046875
+     }
+    ]
+   },
+   "threshold": "0.5px",
+   "reason": "Missed Call Rescue~Shift Desk 2.015625px; Automation assessment~GitHub 58.046875px",
+   "provisionalEligible": false,
+   "pairs": [
+    {
+     "a": "Missed Call Rescue",
+     "b": "Shift Desk",
+     "overlapX": 2.015625
+    },
+    {
+     "a": "Automation assessment",
+     "b": "GitHub",
+     "overlapX": 58.046875
+    }
+   ]
+  },
+  "F004.768-200.contact-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "scrollY": 2093,
+    "footer": {
+     "left": 0,
+     "top": 550.6875,
+     "right": 768,
+     "bottom": 1024.46875,
+     "width": 768,
+     "height": 473.78125
+    },
+    "contacts": [
+     {
+      "label": "LinkedIn",
+      "frags": [
+       {
+        "left": 509.203125,
+        "top": 810.546875,
+        "right": 610.921875,
+        "bottom": 846.546875,
+        "width": 101.71875,
+        "height": 36
+       }
+      ]
+     },
+     {
+      "label": "Email",
+      "frags": [
+       {
+        "left": 38.390625,
+        "top": 854.546875,
+        "right": 105.75,
+        "bottom": 890.546875,
+        "width": 67.359375,
+        "height": 36
+       }
+      ]
+     }
+    ]
+   },
+   "threshold": "inside 0..innerWidth x 0..innerHeight +-0.5px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F004.768-200.no-hscroll": {
+   "outcome": "PASS",
+   "measured": {
+    "scrollWidth": 768,
+    "innerWidth": 768
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F004.1440-200.containment": {
+   "outcome": "PASS",
+   "measured": {
+    "failing": [],
+    "contentLeft": 112,
+    "contentRight": 1328,
+    "innerWidth": 1440
+   },
+   "threshold": "0.5px",
+   "reason": "",
+   "provisionalEligible": false,
+   "failing": []
+  },
+  "F004.1440-200.non-overlap": {
+   "outcome": "FAIL",
+   "measured": {
+    "pairs": [
+     {
+      "a": "Automation assessment",
+      "b": "GitHub",
+      "overlapX": 23.125
+     }
+    ]
+   },
+   "threshold": "0.5px",
+   "reason": "Automation assessment~GitHub 23.125px",
+   "provisionalEligible": false,
+   "pairs": [
+    {
+     "a": "Automation assessment",
+     "b": "GitHub",
+     "overlapX": 23.125
+    }
+   ]
+  },
+  "F004.1440-200.contact-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "scrollY": 1543,
+    "footer": {
+     "left": 0,
+     "top": 511.765625,
+     "right": 1440,
+     "bottom": 899.765625,
+     "width": 1440,
+     "height": 388
+    },
+    "contacts": [
+     {
+      "label": "LinkedIn",
+      "frags": [
+       {
+        "left": 1072.65625,
+        "top": 685.84375,
+        "right": 1174.375,
+        "bottom": 721.84375,
+        "width": 101.71875,
+        "height": 36
+       }
+      ]
+     },
+     {
+      "label": "Email",
+      "frags": [
+       {
+        "left": 532,
+        "top": 729.84375,
+        "right": 599.359375,
+        "bottom": 765.84375,
+        "width": 67.359375,
+        "height": 36
+       }
+      ]
+     }
+    ]
+   },
+   "threshold": "inside 0..innerWidth x 0..innerHeight +-0.5px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F004.1440-200.no-hscroll": {
+   "outcome": "PASS",
+   "measured": {
+    "scrollWidth": 1440,
+    "innerWidth": 1440
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F004-CTRL.390-100.exact": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "baseline recorded",
+   "provisionalEligible": false
+  },
+  "F004-CTRL.768-100.exact": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "baseline recorded",
+   "provisionalEligible": false
+  },
+  "F004-CTRL.1440-100.exact": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "baseline recorded",
+   "provisionalEligible": false
+  },
+  "F002-CTRL.normal-home.replay": {
+   "outcome": "PASS",
+   "measured": {
+    "badgesAfterClick": 0,
+    "end": {
+     "done": 5,
+     "badges": 4,
+     "pulses": 4
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F002-CTRL.normal-index.replay": {
+   "outcome": "PASS",
+   "measured": {
+    "badgesAfterClick": 0,
+    "end": {
+     "done": 5,
+     "badges": 4,
+     "pulses": 4
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F002.reduced-home.first-frame-finished": {
+   "outcome": "FAIL",
+   "measured": {
+    "ok": false,
+    "nodesOk": false,
+    "badges": 0,
+    "fallbackIdle": true,
+    "pulses": 0
+   },
+   "threshold": "5 main nodes run+done, 4 badges, fallback idle, 0 pulses",
+   "reason": "first frame: 0 badges, nodes finished false, fallback idle true, pulses 0",
+   "provisionalEligible": false
+  },
+  "F002.reduced-home.stable": {
+   "outcome": "PASS",
+   "measured": {
+    "laterEqual": true,
+    "secondEqual": true,
+    "pulses": 0
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F002.reduced-home.matches-normal-end": {
+   "outcome": "FAIL",
+   "measured": {
+    "first": "{\"nodes\":{\"trigger\":\"gnode trigger\",\"validate\":\"gnode\",\"process\":\"gnode\",\"deliver\":\"gnode\",\"audit\":\"gnode\",\"fallback\":\"gnode\"},\"wires\":[\"wire\",\"wire\",\"wire\",\"wire\",\"err wire\"],\"badges\":[\"itembadge\",\"itembadge\",\"itembadge\",\"itembadge\",\"errlabel\"]}",
+    "normalEnd": "{\"nodes\":{\"trigger\":\"done gnode run trigger\",\"validate\":\"done gnode run\",\"process\":\"done gnode run\",\"deliver\":\"done gnode run\",\"audit\":\"done gnode run\",\"fallback\":\"gnode\"},\"wires\":[\"run wire\",\"run wire\",\"run wire\",\"run wire\",\"err wire\"],\"badges\":[\"itembadge show\",\"itembadge show\",\"itembadge show\",\"itembadge show\",\"errlabel\"]}"
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F002.reduced-index.first-frame-finished": {
+   "outcome": "FAIL",
+   "measured": {
+    "ok": false,
+    "nodesOk": false,
+    "badges": 0,
+    "fallbackIdle": true,
+    "pulses": 0
+   },
+   "threshold": "5 main nodes run+done, 4 badges, fallback idle, 0 pulses",
+   "reason": "first frame: 0 badges, nodes finished false, fallback idle true, pulses 0",
+   "provisionalEligible": false
+  },
+  "F002.reduced-index.stable": {
+   "outcome": "PASS",
+   "measured": {
+    "laterEqual": true,
+    "secondEqual": true,
+    "pulses": 0
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F002.reduced-index.matches-normal-end": {
+   "outcome": "FAIL",
+   "measured": {
+    "first": "{\"nodes\":{\"trigger\":\"gnode trigger\",\"validate\":\"gnode\",\"process\":\"gnode\",\"deliver\":\"gnode\",\"audit\":\"gnode\",\"fallback\":\"gnode\"},\"wires\":[\"wire\",\"wire\",\"wire\",\"wire\",\"err wire\"],\"badges\":[\"itembadge\",\"itembadge\",\"itembadge\",\"itembadge\",\"errlabel\"]}",
+    "normalEnd": "{\"nodes\":{\"trigger\":\"done gnode run trigger\",\"validate\":\"done gnode run\",\"process\":\"done gnode run\",\"deliver\":\"done gnode run\",\"audit\":\"done gnode run\",\"fallback\":\"gnode\"},\"wires\":[\"run wire\",\"run wire\",\"run wire\",\"run wire\",\"err wire\"],\"badges\":[\"itembadge show\",\"itembadge show\",\"itembadge show\",\"itembadge show\",\"errlabel\"]}"
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F002-LIVE.home.queued-timer-suppressed": {
+   "outcome": "PASS",
+   "measured": {
+    "timer": {
+     "delay": 600,
+     "at": 1906.7000000476837,
+     "name": "run"
+    },
+    "switchAt": 1912.3,
+    "touched": [],
+    "badges": 0,
+    "pulses": 0
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F002-LIVE.home.click-finished": {
+   "outcome": "FAIL",
+   "measured": {
+    "ok": false,
+    "nodesOk": false,
+    "badges": 0,
+    "fallbackIdle": true,
+    "pulses": 0
+   },
+   "threshold": null,
+   "reason": "first frame: 0 badges",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-cpu5.premount-displaced": {
+   "outcome": "FAIL",
+   "measured": {
+    "displaced": [
+     {
+      "key": "#supporting",
+      "at": 188.21875,
+      "settled": 701.21875
+     },
+     {
+      "key": "#studies",
+      "at": 386.21875,
+      "settled": 899.21875
+     },
+     {
+      "key": ".study.frame",
+      "at": 248.21875,
+      "settled": 761.21875
+     },
+     {
+      "key": ".site-footer",
+      "at": 504.4375,
+      "settled": 1017.4375
+     },
+     {
+      "key": ".index-grid a[0]",
+      "at": 352.125,
+      "settled": 865.125
+     },
+     {
+      "key": ".index-grid a[1]",
+      "at": 352.125,
+      "settled": 865.125
+     },
+     {
+      "key": ".index-grid a[2]",
+      "at": 352.125,
+      "settled": 865.125
+     }
+    ],
+    "classes": {
+     "#supporting": "painted-in-viewport",
+     "#studies": "painted-in-viewport",
+     ".study.frame": "painted-in-viewport",
+     ".site-footer": "painted-in-viewport",
+     ".index-grid a[0]": "painted-in-viewport",
+     ".index-grid a[1]": "painted-in-viewport",
+     ".index-grid a[2]": "painted-in-viewport"
+    },
+    "supporting": {
+     "cls": "painted-in-viewport",
+     "top": 188.21875
+    }
+   },
+   "threshold": "1px",
+   "reason": "#supporting painted at 188.21875 vs settled 701.21875; #studies painted at 386.21875 vs settled 899.21875; .study.frame painted at 248.21875 vs settled 761.21875; .site-footer painted at 504.4375 vs settled 1017.4375; .index-grid a[0] painted at 352.125 vs settled 865.125; .index-grid a[1] painted at 352.125 vs settled 865.125; .index-grid a[2] painted at 352.125 vs settled 865.125",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-cpu5.settled-usable": {
+   "outcome": "PASS",
+   "measured": {
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "desk": true,
+    "beginClickable": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-reduced.premount-displaced": {
+   "outcome": "FAIL",
+   "measured": {
+    "displaced": [
+     {
+      "key": "#supporting",
+      "at": 188.21875,
+      "settled": 701.21875
+     },
+     {
+      "key": "#studies",
+      "at": 386.21875,
+      "settled": 899.21875
+     },
+     {
+      "key": ".study.frame",
+      "at": 248.21875,
+      "settled": 761.21875
+     },
+     {
+      "key": ".site-footer",
+      "at": 504.4375,
+      "settled": 1017.4375
+     },
+     {
+      "key": ".index-grid a[0]",
+      "at": 352.125,
+      "settled": 865.125
+     },
+     {
+      "key": ".index-grid a[1]",
+      "at": 352.125,
+      "settled": 865.125
+     },
+     {
+      "key": ".index-grid a[2]",
+      "at": 352.125,
+      "settled": 865.125
+     }
+    ],
+    "classes": {
+     "#supporting": "painted-in-viewport",
+     "#studies": "painted-in-viewport",
+     ".study.frame": "painted-in-viewport",
+     ".site-footer": "painted-in-viewport",
+     ".index-grid a[0]": "painted-in-viewport",
+     ".index-grid a[1]": "painted-in-viewport",
+     ".index-grid a[2]": "painted-in-viewport"
+    },
+    "supporting": {
+     "cls": "painted-in-viewport",
+     "top": 188.21875
+    }
+   },
+   "threshold": "1px",
+   "reason": "#supporting painted at 188.21875 vs settled 701.21875; #studies painted at 386.21875 vs settled 899.21875; .study.frame painted at 248.21875 vs settled 761.21875; .site-footer painted at 504.4375 vs settled 1017.4375; .index-grid a[0] painted at 352.125 vs settled 865.125; .index-grid a[1] painted at 352.125 vs settled 865.125; .index-grid a[2] painted at 352.125 vs settled 865.125",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-reduced.settled-usable": {
+   "outcome": "PASS",
+   "measured": {
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "desk": true,
+    "beginClickable": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-390.premount-displaced": {
+   "outcome": "FAIL",
+   "measured": {
+    "displaced": [
+     {
+      "key": "#supporting",
+      "at": 178.03125,
+      "settled": 845.03125
+     },
+     {
+      "key": "#studies",
+      "at": 428.03125,
+      "settled": 1095.03125
+     },
+     {
+      "key": ".study.frame",
+      "at": 238.03125,
+      "settled": 905.03125
+     },
+     {
+      "key": ".site-footer",
+      "at": 671.203125,
+      "settled": 1338.203125
+     },
+     {
+      "key": ".index-grid a[0]",
+      "at": 341.9375,
+      "settled": 1008.9375
+     },
+     {
+      "key": ".index-grid a[1]",
+      "at": 438.359375,
+      "settled": 1105.359375
+     },
+     {
+      "key": ".index-grid a[2]",
+      "at": 534.78125,
+      "settled": 1201.78125
+     }
+    ],
+    "classes": {
+     "#supporting": "painted-in-viewport",
+     "#studies": "painted-in-viewport",
+     ".study.frame": "painted-in-viewport",
+     ".site-footer": "painted-in-viewport",
+     ".index-grid a[0]": "painted-in-viewport",
+     ".index-grid a[1]": "painted-in-viewport",
+     ".index-grid a[2]": "painted-in-viewport"
+    },
+    "supporting": {
+     "cls": "painted-in-viewport",
+     "top": 178.03125
+    }
+   },
+   "threshold": "1px",
+   "reason": "#supporting painted at 178.03125 vs settled 845.03125; #studies painted at 428.03125 vs settled 1095.03125; .study.frame painted at 238.03125 vs settled 905.03125; .site-footer painted at 671.203125 vs settled 1338.203125; .index-grid a[0] painted at 341.9375 vs settled 1008.9375; .index-grid a[1] painted at 438.359375 vs settled 1105.359375; .index-grid a[2] painted at 534.78125 vs settled 1201.78125",
+   "provisionalEligible": false
+  },
+  "F001.held-390.settled-usable": {
+   "outcome": "PASS",
+   "measured": {
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "desk": true,
+    "beginClickable": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-768.premount-displaced": {
+   "outcome": "FAIL",
+   "measured": {
+    "displaced": [
+     {
+      "key": "#supporting",
+      "at": 177.140625,
+      "settled": 601.140625
+     },
+     {
+      "key": "#studies",
+      "at": 375.140625,
+      "settled": 799.140625
+     },
+     {
+      "key": ".study.frame",
+      "at": 237.140625,
+      "settled": 661.140625
+     },
+     {
+      "key": ".site-footer",
+      "at": 534.078125,
+      "settled": 958.078125
+     },
+     {
+      "key": ".index-grid a[0]",
+      "at": 341.046875,
+      "settled": 765.046875
+     },
+     {
+      "key": ".index-grid a[1]",
+      "at": 341.046875,
+      "settled": 765.046875
+     },
+     {
+      "key": ".index-grid a[2]",
+      "at": 341.046875,
+      "settled": 765.046875
+     }
+    ],
+    "classes": {
+     "#supporting": "painted-in-viewport",
+     "#studies": "painted-in-viewport",
+     ".study.frame": "painted-in-viewport",
+     ".site-footer": "painted-in-viewport",
+     ".index-grid a[0]": "painted-in-viewport",
+     ".index-grid a[1]": "painted-in-viewport",
+     ".index-grid a[2]": "painted-in-viewport"
+    },
+    "supporting": {
+     "cls": "painted-in-viewport",
+     "top": 177.140625
+    }
+   },
+   "threshold": "1px",
+   "reason": "#supporting painted at 177.140625 vs settled 601.140625; #studies painted at 375.140625 vs settled 799.140625; .study.frame painted at 237.140625 vs settled 661.140625; .site-footer painted at 534.078125 vs settled 958.078125; .index-grid a[0] painted at 341.046875 vs settled 765.046875; .index-grid a[1] painted at 341.046875 vs settled 765.046875; .index-grid a[2] painted at 341.046875 vs settled 765.046875",
+   "provisionalEligible": false
+  },
+  "F001.held-768.settled-usable": {
+   "outcome": "PASS",
+   "measured": {
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "desk": true,
+    "beginClickable": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-root200.premount-displaced": {
+   "outcome": "FAIL",
+   "measured": {
+    "displaced": [
+     {
+      "key": "#supporting",
+      "at": 362.71875,
+      "settled": 1274.71875
+     },
+     {
+      "key": "#studies",
+      "at": 585.515625,
+      "settled": 1497.515625
+     },
+     {
+      "key": ".study.frame",
+      "at": 434.71875,
+      "settled": 1346.71875
+     },
+     {
+      "key": ".site-footer",
+      "at": 753.859375,
+      "settled": 1665.859375
+     },
+     {
+      "key": ".index-grid a[0]",
+      "at": 601.546875,
+      "settled": 1513.546875
+     },
+     {
+      "key": ".index-grid a[1]",
+      "at": 601.546875,
+      "settled": 1513.546875
+     },
+     {
+      "key": ".index-grid a[2]",
+      "at": 601.546875,
+      "settled": 1513.546875
+     }
+    ],
+    "classes": {
+     "#supporting": "painted-in-viewport",
+     "#studies": "painted-in-viewport",
+     ".study.frame": "painted-in-viewport",
+     ".site-footer": "painted-in-viewport",
+     ".index-grid a[0]": "painted-in-viewport",
+     ".index-grid a[1]": "painted-in-viewport",
+     ".index-grid a[2]": "painted-in-viewport"
+    },
+    "supporting": {
+     "cls": "painted-in-viewport",
+     "top": 362.71875
+    }
+   },
+   "threshold": "1px",
+   "reason": "#supporting painted at 362.71875 vs settled 1274.71875; #studies painted at 585.515625 vs settled 1497.515625; .study.frame painted at 434.71875 vs settled 1346.71875; .site-footer painted at 753.859375 vs settled 1665.859375; .index-grid a[0] painted at 601.546875 vs settled 1513.546875; .index-grid a[1] painted at 601.546875 vs settled 1513.546875; .index-grid a[2] painted at 601.546875 vs settled 1513.546875",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-root200.settled-usable": {
+   "outcome": "PASS",
+   "measured": {
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "desk": true,
+    "beginClickable": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-cpu5.cls": {
+   "outcome": "FAIL",
+   "measured": {
+    "cls": 0.246365,
+    "fullCls": 0.246365,
+    "entries": [
+     {
+      "t": 169.4,
+      "v": 0.003112,
+      "src": [
+       "DIV.nav-links",
+       "#text",
+       "P.lede",
+       "STRONG",
+       "IMG.object"
+      ]
+     },
+     {
+      "t": 1449.2,
+      "v": 0.243253,
+      "src": [
+       "FOOTER.site-footer",
+       "ASIDE.study.frame",
+       "DETAILS#supporting.supporting"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-reduced.cls": {
+   "outcome": "FAIL",
+   "measured": {
+    "cls": 0.246365,
+    "fullCls": 0.246407,
+    "entries": [
+     {
+      "t": 92,
+      "v": 0.003112,
+      "src": [
+       "DIV.nav-links",
+       "#text",
+       "P.lede",
+       "STRONG",
+       "IMG.object"
+      ]
+     },
+     {
+      "t": 1243,
+      "v": 0.243253,
+      "src": [
+       "FOOTER.site-footer",
+       "ASIDE.study.frame",
+       "DETAILS#supporting.supporting"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-390.cls": {
+   "outcome": "FAIL",
+   "measured": {
+    "cls": 0.573224,
+    "fullCls": 0.573224,
+    "entries": [
+     {
+      "t": 83.6,
+      "v": 0.001241,
+      "src": [
+       "IMG.object",
+       "IMG.object",
+       "IMG.object",
+       "STRONG",
+       "STRONG"
+      ]
+     },
+     {
+      "t": 1244.3,
+      "v": 0.571984,
+      "src": [
+       "ASIDE.study.frame",
+       "FOOTER.site-footer",
+       "DETAILS#supporting.supporting"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-768.cls": {
+   "outcome": "FAIL",
+   "measured": {
+    "cls": 0.32378,
+    "fullCls": 0.324047,
+    "entries": [
+     {
+      "t": 1236.2,
+      "v": 0.32378,
+      "src": [
+       "ASIDE.study.frame",
+       "FOOTER.site-footer",
+       "DETAILS#supporting.supporting"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-root200.cls": {
+   "outcome": "FAIL",
+   "measured": {
+    "cls": 0.266095,
+    "fullCls": 0.27225,
+    "entries": [
+     {
+      "t": 1235.6,
+      "v": 0.266095,
+      "src": [
+       "ASIDE.study.frame",
+       "DETAILS#supporting.supporting",
+       "FOOTER.site-footer"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.natural-1366-cpu5-r1.premount-displaced": {
+   "outcome": "RECORDED",
+   "measured": {
+    "displaced": [],
+    "classes": {
+     "#supporting": "painted-in-viewport",
+     "#studies": "offscreen",
+     ".study.frame": "painted-in-viewport",
+     ".site-footer": "offscreen",
+     ".index-grid a[0]": "offscreen",
+     ".index-grid a[1]": "offscreen",
+     ".index-grid a[2]": "offscreen"
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001.natural-1366-cpu5-r1.cls": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cls": 0.001141
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001.natural-1366-cpu5-r2.premount-displaced": {
+   "outcome": "RECORDED",
+   "measured": {
+    "displaced": [],
+    "classes": {
+     "#supporting": "painted-in-viewport",
+     "#studies": "offscreen",
+     ".study.frame": "painted-in-viewport",
+     ".site-footer": "offscreen",
+     ".index-grid a[0]": "offscreen",
+     ".index-grid a[1]": "offscreen",
+     ".index-grid a[2]": "offscreen"
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001.natural-1366-cpu5-r2.cls": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cls": 0.001141
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001.natural-1366-cpu5-r3.premount-displaced": {
+   "outcome": "RECORDED",
+   "measured": {
+    "displaced": [],
+    "classes": {
+     "#supporting": "painted-in-viewport",
+     "#studies": "offscreen",
+     ".study.frame": "painted-in-viewport",
+     ".site-footer": "offscreen",
+     ".index-grid a[0]": "offscreen",
+     ".index-grid a[1]": "offscreen",
+     ".index-grid a[2]": "offscreen"
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001.natural-1366-cpu5-r3.cls": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cls": 0.001141
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001-HASH.held-1366-studies.focus-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "active": true,
+    "activeDesc": "ASIDE#studies",
+    "chainVisible": true,
+    "chain": [
+     {
+      "n": "ASIDE#studies",
+      "v": "visible"
+     },
+     {
+      "n": "DIV.supporting-body",
+      "v": "visible"
+     },
+     {
+      "n": "DETAILS#supporting.supporting",
+      "v": "visible"
+     },
+     {
+      "n": "MAIN#main.wrap.walkthrough-wrap",
+      "v": "visible"
+     },
+     {
+      "n": "BODY.coral.shift",
+      "v": "visible"
+     },
+     {
+      "n": "HTML.theme-transition",
+      "v": "visible"
+     }
+    ],
+    "supportingOpen": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-HASH.held-1366-queue.focus-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "active": true,
+    "activeDesc": "SECTION#queue-ticket.examples",
+    "chainVisible": true,
+    "chain": [
+     {
+      "n": "SECTION#queue-ticket.examples",
+      "v": "visible"
+     },
+     {
+      "n": "DIV#desk.desk",
+      "v": "visible"
+     },
+     {
+      "n": "MAIN#main.wrap.walkthrough-wrap",
+      "v": "visible"
+     },
+     {
+      "n": "BODY.coral.shift",
+      "v": "visible"
+     },
+     {
+      "n": "HTML.theme-transition",
+      "v": "visible"
+     }
+    ],
+    "supportingOpen": false
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.engine-missing.recovered": {
+   "outcome": "RECORDED",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001-FAIL.engine-missing.cls": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cls": 0
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001-FAIL.engine-throws.recovered": {
+   "outcome": "RECORDED",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001-FAIL.engine-throws.cls": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cls": 0.003112
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001-FAIL.reserve-throws.recovered": {
+   "outcome": "RECORDED",
+   "measured": {
+    "deskHidden": false,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": true
+    }
+   },
+   "threshold": null,
+   "reason": "#desk visible",
+   "provisionalEligible": false,
+   "wouldBe": "FAIL"
+  },
+  "F001-FAIL.reserve-throws.cls": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cls": 0
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001-FAIL.reserve-throws-queue.recovered": {
+   "outcome": "RECORDED",
+   "measured": {
+    "deskHidden": false,
+    "queueHidden": false,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": true
+    }
+   },
+   "threshold": null,
+   "reason": "#desk visible; #queue-ticket visible",
+   "provisionalEligible": false,
+   "wouldBe": "FAIL"
+  },
+  "F001-FAIL.reserve-throws-queue.cls": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cls": 0
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001-LATE.held-4500.late-visible": {
+   "outcome": "RECORDED",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "FAIL"
+  },
+  "F001-LATE.held-4500.no-insert": {
+   "outcome": "RECORDED",
+   "measured": {
+    "deskHidden": false,
+    "entriesAfterRelease": 1
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "FAIL"
+  },
+  "F001-LATE.held-4500.cls": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cls": 0.243253
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "FAIL"
+  },
+  "F001-RESIZE.1366.cold-excludes-resize": {
+   "outcome": "PASS",
+   "measured": {
+    "coldCls": 0.275526,
+    "postLoadResize": 0.155917
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-RESIZE.1366.desk-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "deskShown": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-RESIZE.1366.begin-clickable": {
+   "outcome": "PASS",
+   "measured": {
+    "beginOk": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-RESIZE.1366.postLoadResize": {
+   "outcome": "RECORDED",
+   "measured": {
+    "postLoadResize": 0.155917,
+    "minHeightBefore": "497px",
+    "minHeightAfter": "497px"
+   },
+   "threshold": null,
+   "reason": "diagnostic only",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.begin-route": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.approve-completion": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.next-subject": {
+   "outcome": "PASS",
+   "measured": {
+    "before": "Folder access",
+    "after": "New starter"
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.reset-step1": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.supporting-opens": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "deskDisplay": "none",
+    "noscript": {
+     "text": "Enable JavaScript to route a sample request offline, or read the case studies below.",
+     "shown": true
+    },
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "pending": false
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.begin-route": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.approve-completion": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.next-subject": {
+   "outcome": "PASS",
+   "measured": {
+    "before": "Folder access",
+    "after": "New starter"
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.reset-step1": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.supporting-opens": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "deskDisplay": "none",
+    "noscript": {
+     "text": "Enable JavaScript to route a sample request offline, or read the case studies below.",
+     "shown": true
+    },
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "pending": false
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-768.question-painted": {
+   "outcome": "FAIL",
+   "measured": {
+    "cls": "absent",
+    "rect": null,
+    "options": 0,
+    "optionsInViewport": 0,
+    "body": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 440.734375,
+     "width": 691.21875,
+     "height": 0,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    }
+   },
+   "threshold": null,
+   "reason": "absent",
+   "provisionalEligible": false
+  },
+  "A001.held-768.next-stable": {
+   "outcome": "FAIL",
+   "measured": {
+    "checkpointTop": 481.734375,
+    "settledTop": 959.640625,
+    "worstDelta": 477.90625,
+    "samples": 36
+   },
+   "threshold": "1px",
+   "reason": "Next 481.734375 -> 959.640625",
+   "provisionalEligible": false
+  },
+  "A001.held-768.cls": {
+   "outcome": "FAIL",
+   "measured": {
+    "cls": 0.209978,
+    "fullCls": 0.209978,
+    "entries": [
+     {
+      "t": 1259.6,
+      "v": 0.209978,
+      "src": [
+       "DIV.wrap.assessment-support",
+       "DIV.as-nav",
+       "DIV.callout.assessment-privacy",
+       "ASIDE.post-author"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-390.question-painted": {
+   "outcome": "FAIL",
+   "measured": {
+    "cls": "absent",
+    "rect": null,
+    "options": 0,
+    "optionsInViewport": 0,
+    "body": {
+     "left": 20.859375,
+     "top": 467.765625,
+     "right": 369.140625,
+     "bottom": 467.765625,
+     "width": 348.28125,
+     "height": 0,
+     "docTop": 467.765625,
+     "docLeft": 20.859375
+    }
+   },
+   "threshold": null,
+   "reason": "absent",
+   "provisionalEligible": false
+  },
+  "A001.held-390.next-stable": {
+   "outcome": "FAIL",
+   "measured": {
+    "checkpointTop": 500.765625,
+    "settledTop": 978.671875,
+    "worstDelta": 477.90625,
+    "samples": 56
+   },
+   "threshold": "1px",
+   "reason": "Next 500.765625 -> 978.671875",
+   "provisionalEligible": false
+  },
+  "A001.held-390.cls": {
+   "outcome": "FAIL",
+   "measured": {
+    "cls": 0.17286,
+    "fullCls": 0.17286,
+    "entries": [
+     {
+      "t": 69.8,
+      "v": 0.000645,
+      "src": [
+       "#text"
+      ]
+     },
+     {
+      "t": 1277.2,
+      "v": 0.172215,
+      "src": [
+       "DIV.callout.assessment-privacy",
+       "DIV.as-nav",
+       "ASIDE.post-author",
+       "DIV.wrap.assessment-support"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-1366.question-painted": {
+   "outcome": "FAIL",
+   "measured": {
+    "cls": "absent",
+    "rect": null,
+    "options": 0,
+    "optionsInViewport": 0,
+    "body": {
+     "left": 645.421875,
+     "top": 201.09375,
+     "right": 1294.703125,
+     "bottom": 201.09375,
+     "width": 649.28125,
+     "height": 0,
+     "docTop": 201.09375,
+     "docLeft": 645.421875
+    }
+   },
+   "threshold": null,
+   "reason": "absent",
+   "provisionalEligible": false
+  },
+  "A001.held-1366.next-stable": {
+   "outcome": "FAIL",
+   "measured": {
+    "checkpointTop": 242.09375,
+    "settledTop": 725.78125,
+    "worstDelta": 483.6875,
+    "samples": 36
+   },
+   "threshold": "1px",
+   "reason": "Next 242.09375 -> 725.78125",
+   "provisionalEligible": false
+  },
+  "A001.held-1366.cls": {
+   "outcome": "FAIL",
+   "measured": {
+    "cls": 0.045414,
+    "fullCls": 0.045414,
+    "entries": [
+     {
+      "t": 1234.4,
+      "v": 0.045414,
+      "src": [
+       "DIV.as-nav",
+       "DIV.callout.assessment-privacy"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-768-root200.question-painted": {
+   "outcome": "FAIL",
+   "measured": {
+    "cls": "absent",
+    "rect": null,
+    "options": 0,
+    "optionsInViewport": 0,
+    "body": {
+     "left": 38.390625,
+     "top": 541.234375,
+     "right": 729.609375,
+     "bottom": 541.234375,
+     "width": 691.21875,
+     "height": 0,
+     "docTop": 541.234375,
+     "docLeft": 38.390625
+    }
+   },
+   "threshold": null,
+   "reason": "absent",
+   "provisionalEligible": false
+  },
+  "A001.held-768-root200.next-stable": {
+   "outcome": "FAIL",
+   "measured": {
+    "checkpointTop": 582.234375,
+    "settledTop": 1450.078125,
+    "worstDelta": 867.84375,
+    "samples": 45
+   },
+   "threshold": "1px",
+   "reason": "Next 582.234375 -> 1450.078125",
+   "provisionalEligible": false
+  },
+  "A001.held-768-root200.cls": {
+   "outcome": "FAIL",
+   "measured": {
+    "cls": 0.312464,
+    "fullCls": 0.314407,
+    "entries": [
+     {
+      "t": 1221.3,
+      "v": 0.312464,
+      "src": [
+       "DIV.callout.assessment-privacy",
+       "DIV.as-nav",
+       "ASIDE.post-author"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.natural-768-r1.question-painted": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cls": "painted-in-viewport",
+    "rect": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    },
+    "options": 7,
+    "optionsInViewport": 7,
+    "body": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "A001.natural-768-r1.next-stable": {
+   "outcome": "RECORDED",
+   "measured": {
+    "checkpointTop": 959.640625,
+    "settledTop": 959.640625,
+    "worstDelta": 0,
+    "samples": 24
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "A001.natural-768-r1.cls": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cls": 0,
+    "fullCls": 0,
+    "entries": []
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "A001.natural-768-r2.question-painted": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cls": "painted-in-viewport",
+    "rect": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    },
+    "options": 7,
+    "optionsInViewport": 7,
+    "body": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "A001.natural-768-r2.next-stable": {
+   "outcome": "RECORDED",
+   "measured": {
+    "checkpointTop": 959.640625,
+    "settledTop": 959.640625,
+    "worstDelta": 0,
+    "samples": 17
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "A001.natural-768-r2.cls": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cls": 0,
+    "fullCls": 0.000059,
+    "entries": []
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "A001.natural-768-r3.question-painted": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cls": "painted-in-viewport",
+    "rect": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    },
+    "options": 7,
+    "optionsInViewport": 7,
+    "body": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "A001.natural-768-r3.next-stable": {
+   "outcome": "RECORDED",
+   "measured": {
+    "checkpointTop": 959.640625,
+    "settledTop": 959.640625,
+    "worstDelta": 0,
+    "samples": 17
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "A001.natural-768-r3.cls": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cls": 0.000059,
+    "fullCls": 0.210037,
+    "entries": [
+     {
+      "t": 69.1,
+      "v": 0.000059,
+      "src": [
+       "DIV.nav-links"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "A001-PREINIT.held-768.inert": {
+   "outcome": "RECORDED",
+   "measured": null,
+   "threshold": null,
+   "reason": "not-applicable: no option exists before init",
+   "provisionalEligible": false
+  },
+  "A001-PREINIT.held-768.post-init-choice": {
+   "outcome": "PASS",
+   "measured": {
+    "checked": true,
+    "nextDisabled": false
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.normal.choice-enables-next": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.normal.next-q2": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 2 of 11",
+    "back": false,
+    "legendFocused": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.normal.back-q1": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 1 of 11",
+    "checked": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.normal.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "message": true,
+    "mailShown": true,
+    "qDisplayed": 0,
+    "fixed": {
+     "count": {
+      "text": "Question 1 of 11",
+      "left": 62.390625,
+      "top": 387.734375,
+      "width": 643.21875,
+      "height": 21
+     },
+     "bar": {
+      "left": 62.390625,
+      "top": 420.734375,
+      "width": 643.21875,
+      "height": 4
+     },
+     "next": {
+      "disabled": true,
+      "text": "Next",
+      "left": 593.609375,
+      "top": 562.734375,
+      "width": 112,
+      "height": 48
+     },
+     "back": {
+      "hidden": true,
+      "display": "none"
+     }
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.reduced.choice-enables-next": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.reduced.next-q2": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 2 of 11",
+    "back": false,
+    "legendFocused": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.reduced.back-q1": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 1 of 11",
+    "checked": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.reduced.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "message": true,
+    "mailShown": true,
+    "qDisplayed": 0,
+    "fixed": {
+     "count": {
+      "text": "Question 1 of 11",
+      "left": 62.390625,
+      "top": 387.734375,
+      "width": 643.21875,
+      "height": 21
+     },
+     "bar": {
+      "left": 62.390625,
+      "top": 420.734375,
+      "width": 643.21875,
+      "height": 4
+     },
+     "next": {
+      "disabled": true,
+      "text": "Next",
+      "left": 593.609375,
+      "top": 562.734375,
+      "width": 112,
+      "height": 48
+     },
+     "back": {
+      "hidden": true,
+      "display": "none"
+     }
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.normal.choice-enables-next": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.normal.next-q2": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 2 of 11",
+    "back": false,
+    "legendFocused": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.normal.back-q1": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 1 of 11",
+    "checked": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.normal.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "message": true,
+    "mailShown": true,
+    "qDisplayed": 0,
+    "fixed": {
+     "count": {
+      "text": "Question 1 of 11",
+      "left": 36.859375,
+      "top": 414.765625,
+      "width": 316.28125,
+      "height": 21
+     },
+     "bar": {
+      "left": 36.859375,
+      "top": 447.765625,
+      "width": 316.28125,
+      "height": 4
+     },
+     "next": {
+      "disabled": true,
+      "text": "Next",
+      "left": 241.140625,
+      "top": 635.765625,
+      "width": 112,
+      "height": 48
+     },
+     "back": {
+      "hidden": true,
+      "display": "none"
+     }
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.reduced.choice-enables-next": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.reduced.next-q2": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 2 of 11",
+    "back": false,
+    "legendFocused": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.reduced.back-q1": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 1 of 11",
+    "checked": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.reduced.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "message": true,
+    "mailShown": true,
+    "qDisplayed": 0,
+    "fixed": {
+     "count": {
+      "text": "Question 1 of 11",
+      "left": 36.859375,
+      "top": 414.765625,
+      "width": 316.28125,
+      "height": 21
+     },
+     "bar": {
+      "left": 36.859375,
+      "top": 447.765625,
+      "width": 316.28125,
+      "height": 4
+     },
+     "next": {
+      "disabled": true,
+      "text": "Next",
+      "left": 241.140625,
+      "top": 635.765625,
+      "width": 112,
+      "height": 48
+     },
+     "back": {
+      "hidden": true,
+      "display": "none"
+     }
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003.held-face0.main-stable": {
+   "outcome": "FAIL",
+   "measured": {
+    "checkpoint": 678.5625,
+    "settled": 613.921875,
+    "move": 64.640625
+   },
+   "threshold": "1px",
+   "reason": "#main moved 64.640625px",
+   "provisionalEligible": false
+  },
+  "F003.held-face0.lineboxes-stable": {
+   "outcome": "FAIL",
+   "measured": {
+    "checkpoint": [
+     {
+      "top": 185.296875,
+      "height": 79,
+      "left": 71.296875,
+      "right": 657.0625
+     },
+     {
+      "top": 255.296875,
+      "height": 79,
+      "left": 71.296875,
+      "right": 553.59375
+     },
+     {
+      "top": 325.296875,
+      "height": 79,
+      "left": 71.296875,
+      "right": 467.546875
+     },
+     {
+      "top": 395.296875,
+      "height": 79,
+      "left": 71.296875,
+      "right": 462.65625
+     }
+    ],
+    "settled": [
+     {
+      "top": 186.96875,
+      "height": 82,
+      "left": 71.296875,
+      "right": 633.4375
+     },
+     {
+      "top": 256.96875,
+      "height": 82,
+      "left": 71.296875,
+      "right": 689.296875
+     },
+     {
+      "top": 326.96875,
+      "height": 82,
+      "left": 71.296875,
+      "right": 689.71875
+     }
+    ]
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003.held-face0.face0-shift": {
+   "outcome": "FAIL",
+   "measured": {
+    "face0Sum": 0.094096,
+    "face0End": 1241.6,
+    "entries": [
+     {
+      "t": 1244.7,
+      "v": 0.094096,
+      "src": [
+       "IMG.object",
+       "MAIN#main.post-main",
+       "#text",
+       "P",
+       "DIV.post-meta"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003.held-face0.fallback-used": {
+   "outcome": "FAIL",
+   "measured": {
+    "familyName": "Helvetica",
+    "isCustomFont": false
+   },
+   "threshold": null,
+   "reason": "checkpoint font Helvetica",
+   "provisionalEligible": false
+  },
+  "F003.held-face0.primary-settled": {
+   "outcome": "PASS",
+   "measured": {
+    "familyName": "Bricolage Grotesque 96pt ExtraBold",
+    "isCustomFont": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003.held-face0.full-cls": {
+   "outcome": "RECORDED",
+   "measured": {
+    "fullCls": 0.094096,
+    "postFcpCls": 0.094096,
+    "preCheckpoint": 0,
+    "face0": 0.094096,
+    "otherPost": 0
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-CTRL.1366.settled": {
+   "outcome": "PASS",
+   "measured": {
+    "font": "Bricolage Grotesque 96pt ExtraBold",
+    "lines": 3,
+    "mainTop": 613.921875,
+    "sha": "7c0c80a0182cf14519ede0dc6a37245a6e7a7d85f39b180d6adc60da176971e8"
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-CTRL.390.settled": {
+   "outcome": "PASS",
+   "measured": {
+    "font": "Bricolage Grotesque 96pt ExtraBold",
+    "lines": 4,
+    "mainTop": 679.4375,
+    "sha": "7c0c80a0182cf14519ede0dc6a37245a6e7a7d85f39b180d6adc60da176971e8"
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-CTRL.other-pages.no-regress": {
+   "outcome": "PASS",
+   "measured": {
+    "/projects/": {
+     "postCheckpointCls": 0.008056,
+     "lines": 1,
+     "held": {
+      "hit": true,
+      "heldMs": 1200
+     }
+    },
+    "/shift-desk/": {
+     "postCheckpointCls": 0.000715,
+     "lines": 1,
+     "held": {
+      "hit": true,
+      "heldMs": 1201
+     }
+    },
+    "/automation-assessment/": {
+     "postCheckpointCls": 0,
+     "lines": 3,
+     "held": {
+      "hit": true,
+      "heldMs": 1201
+     }
+    },
+    "/law-firm-automation/": {
+     "postCheckpointCls": 0.000426,
+     "lines": 2,
+     "held": {
+      "hit": true,
+      "heldMs": 1201
+     }
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  }
+ }
+}

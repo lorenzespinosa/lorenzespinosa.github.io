@@ -1,0 +1,404 @@
+{
+ "check": "F001-FAIL",
+ "samples": {
+  "engine-missing": {
+   "at500": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "timing": {
+    "dcl": 28.100000143051147,
+    "at": 540.4000000953674,
+    "patch": null
+   },
+   "errors": [],
+   "shifts": {
+    "ls": [
+     {
+      "startTime": 32.30000019073486,
+      "value": 0.0007148352888755482,
+      "hadRecentInput": false,
+      "sources": [
+       {
+        "node": "DIV.nav-links",
+        "chain": [
+         "DIV.nav-links",
+         "DIV.nav-in",
+         "NAV#nav.site-nav.portfolio-home",
+         "BODY.coral.shift",
+         "HTML"
+        ],
+        "prev": {
+         "x": 669.046875,
+         "y": 12,
+         "width": 625.65625,
+         "height": 44
+        },
+        "curr": {
+         "x": 684.140625,
+         "y": 12,
+         "width": 610.5625,
+         "height": 44
+        }
+       },
+       {
+        "node": "#text",
+        "chain": [
+         "#text",
+         "SPAN.pearl",
+         "H1",
+         "HEADER.intro",
+         "MAIN#main.wrap.walkthrough-wrap",
+         "BODY.coral.shift",
+         "HTML"
+        ],
+        "prev": {
+         "x": 151,
+         "y": 98.71875,
+         "width": 285,
+         "height": 72
+        },
+        "curr": {
+         "x": 151,
+         "y": 96.71875,
+         "width": 273.515625,
+         "height": 72
+        }
+       },
+       {
+        "node": "P.lede",
+        "chain": [
+         "P.lede",
+         "HEADER.intro",
+         "MAIN#main.wrap.walkthrough-wrap",
+         "BODY.coral.shift",
+         "HTML"
+        ],
+        "prev": {
+         "x": 468,
+         "y": 109.171875,
+         "width": 380.40625,
+         "height": 48.59375
+        },
+        "curr": {
+         "x": 454.875,
+         "y": 109.171875,
+         "width": 383.03125,
+         "height": 48.59375
+        }
+       }
+      ]
+     }
+    ],
+    "fontsReadyAt": 34.40000009536743,
+    "lsError": null,
+    "fcp": 32,
+    "now": 1234.6000001430511
+   }
+  },
+  "engine-throws": {
+   "at500": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "timing": {
+    "dcl": 28,
+    "at": 553.7999999523163,
+    "patch": null
+   },
+   "errors": [
+    "audit-injected"
+   ],
+   "shifts": {
+    "ls": [],
+    "fontsReadyAt": 34.19999980926514,
+    "lsError": null,
+    "fcp": 72,
+    "now": 1252.0999999046326
+   }
+  },
+  "reserve-throws": {
+   "at500": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "timing": {
+    "dcl": 32.90000009536743,
+    "at": 537.7000000476837,
+    "patch": {
+     "fired": true,
+     "deskHidden": false
+    }
+   },
+   "errors": [
+    "audit-injected-reserve"
+   ],
+   "shifts": {
+    "ls": [
+     {
+      "startTime": 31.5,
+      "value": 0.0007148352888755482,
+      "hadRecentInput": false,
+      "sources": [
+       {
+        "node": "DIV.nav-links",
+        "chain": [
+         "DIV.nav-links",
+         "DIV.nav-in",
+         "NAV#nav.site-nav.portfolio-home",
+         "BODY.coral.shift",
+         "HTML"
+        ],
+        "prev": {
+         "x": 669.046875,
+         "y": 12,
+         "width": 625.65625,
+         "height": 44
+        },
+        "curr": {
+         "x": 684.140625,
+         "y": 12,
+         "width": 610.5625,
+         "height": 44
+        }
+       },
+       {
+        "node": "#text",
+        "chain": [
+         "#text",
+         "SPAN.pearl",
+         "H1",
+         "HEADER.intro",
+         "MAIN#main.wrap.walkthrough-wrap",
+         "BODY.coral.shift",
+         "HTML"
+        ],
+        "prev": {
+         "x": 151,
+         "y": 98.71875,
+         "width": 285,
+         "height": 72
+        },
+        "curr": {
+         "x": 151,
+         "y": 96.71875,
+         "width": 273.515625,
+         "height": 72
+        }
+       },
+       {
+        "node": "P.lede",
+        "chain": [
+         "P.lede",
+         "HEADER.intro",
+         "MAIN#main.wrap.walkthrough-wrap",
+         "BODY.coral.shift",
+         "HTML"
+        ],
+        "prev": {
+         "x": 468,
+         "y": 109.171875,
+         "width": 380.40625,
+         "height": 48.59375
+        },
+        "curr": {
+         "x": 454.875,
+         "y": 109.171875,
+         "width": 383.03125,
+         "height": 48.59375
+        }
+       }
+      ]
+     }
+    ],
+    "fontsReadyAt": 34.60000014305115,
+    "lsError": null,
+    "fcp": 32,
+    "now": 1234.5
+   }
+  },
+  "reserve-throws-queue": {
+   "at500": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "timing": {
+    "dcl": 31.300000190734863,
+    "at": 557.3000001907349,
+    "patch": {
+     "fired": true,
+     "deskHidden": false
+    }
+   },
+   "errors": [
+    "audit-injected-reserve"
+   ],
+   "shifts": {
+    "ls": [],
+    "fontsReadyAt": 36.90000009536743,
+    "lsError": null,
+    "fcp": 84,
+    "now": 1243.5
+   }
+  }
+ },
+ "assertions": {
+  "F001-FAIL.engine-missing.recovered": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.engine-missing.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0.000715
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.engine-throws.recovered": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.engine-throws.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.reserve-throws.recovered": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.reserve-throws.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.reserve-throws-queue.recovered": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.reserve-throws-queue.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  }
+ },
+ "baseline": {}
+}

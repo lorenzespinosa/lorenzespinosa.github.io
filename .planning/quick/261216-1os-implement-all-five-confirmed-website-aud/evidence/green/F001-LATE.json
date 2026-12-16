@@ -1,0 +1,165 @@
+{
+ "check": "F001-LATE",
+ "samples": {
+  "run": {
+   "at4300": {
+    "t": 4304.800000190735,
+    "released": false
+   },
+   "s": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": "late",
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "after": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": "late",
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "releaseAt": 4306.700000047684,
+   "shifts": {
+    "ls": [
+     {
+      "startTime": 86.60000014305115,
+      "value": 0.0007148352888755482,
+      "hadRecentInput": false,
+      "sources": [
+       {
+        "node": "DIV.nav-links",
+        "chain": [
+         "DIV.nav-links",
+         "DIV.nav-in",
+         "NAV#nav.site-nav.portfolio-home",
+         "BODY.coral.shift",
+         "HTML.desk-pending"
+        ],
+        "prev": {
+         "x": 669.046875,
+         "y": 12,
+         "width": 625.65625,
+         "height": 44
+        },
+        "curr": {
+         "x": 684.140625,
+         "y": 12,
+         "width": 610.5625,
+         "height": 44
+        }
+       },
+       {
+        "node": "#text",
+        "chain": [
+         "#text",
+         "SPAN.pearl",
+         "H1",
+         "HEADER.intro",
+         "MAIN#main.wrap.walkthrough-wrap",
+         "BODY.coral.shift",
+         "HTML.desk-pending"
+        ],
+        "prev": {
+         "x": 151,
+         "y": 98.71875,
+         "width": 285,
+         "height": 72
+        },
+        "curr": {
+         "x": 151,
+         "y": 96.71875,
+         "width": 273.515625,
+         "height": 72
+        }
+       },
+       {
+        "node": "P.lede",
+        "chain": [
+         "P.lede",
+         "HEADER.intro",
+         "MAIN#main.wrap.walkthrough-wrap",
+         "BODY.coral.shift",
+         "HTML.desk-pending"
+        ],
+        "prev": {
+         "x": 468,
+         "y": 109.171875,
+         "width": 380.40625,
+         "height": 48.59375
+        },
+        "curr": {
+         "x": 454.875,
+         "y": 109.171875,
+         "width": 383.03125,
+         "height": 48.59375
+        }
+       }
+      ]
+     }
+    ],
+    "fontsReadyAt": 29.800000190734863,
+    "lsError": null,
+    "fcp": 28,
+    "now": 5319.300000190735
+   }
+  }
+ },
+ "assertions": {
+  "F001-LATE.held-4500.late-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": "late",
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-LATE.held-4500.no-insert": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "entriesAfterRelease": 0
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-LATE.held-4500.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0.000715
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  }
+ },
+ "baseline": {}
+}

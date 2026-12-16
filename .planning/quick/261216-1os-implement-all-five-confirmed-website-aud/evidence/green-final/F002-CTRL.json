@@ -1,0 +1,199 @@
+{
+ "check": "F002-CTRL",
+ "samples": {
+  "home": {
+   "auto": {
+    "nodes": {
+     "trigger": "done gnode run trigger",
+     "validate": "done gnode run",
+     "process": "done gnode run",
+     "deliver": "done gnode run",
+     "audit": "done gnode run",
+     "fallback": "gnode"
+    },
+    "wires": [
+     "run wire",
+     "run wire",
+     "run wire",
+     "run wire",
+     "err wire"
+    ],
+    "badges": [
+     "itembadge show",
+     "itembadge show",
+     "itembadge show",
+     "itembadge show",
+     "errlabel"
+    ],
+    "pulses": 4,
+    "live": 0
+   },
+   "sync": {
+    "nodes": {
+     "trigger": "gnode run trigger",
+     "validate": "gnode",
+     "process": "gnode",
+     "deliver": "gnode",
+     "audit": "gnode",
+     "fallback": "gnode"
+    },
+    "wires": [
+     "run wire",
+     "wire",
+     "wire",
+     "wire",
+     "err wire"
+    ],
+    "badges": [
+     "itembadge",
+     "itembadge",
+     "itembadge",
+     "itembadge",
+     "errlabel"
+    ],
+    "pulses": 5,
+    "live": 1
+   },
+   "end": {
+    "nodes": {
+     "trigger": "done gnode run trigger",
+     "validate": "done gnode run",
+     "process": "done gnode run",
+     "deliver": "done gnode run",
+     "audit": "done gnode run",
+     "fallback": "gnode"
+    },
+    "wires": [
+     "run wire",
+     "run wire",
+     "run wire",
+     "run wire",
+     "err wire"
+    ],
+    "badges": [
+     "itembadge show",
+     "itembadge show",
+     "itembadge show",
+     "itembadge show",
+     "errlabel"
+    ],
+    "pulses": 8,
+    "live": 0
+   }
+  },
+  "index": {
+   "auto": {
+    "nodes": {
+     "trigger": "done gnode run trigger",
+     "validate": "done gnode run",
+     "process": "done gnode run",
+     "deliver": "done gnode run",
+     "audit": "done gnode run",
+     "fallback": "gnode"
+    },
+    "wires": [
+     "run wire",
+     "run wire",
+     "run wire",
+     "run wire",
+     "err wire"
+    ],
+    "badges": [
+     "itembadge show",
+     "itembadge show",
+     "itembadge show",
+     "itembadge show",
+     "errlabel"
+    ],
+    "pulses": 4,
+    "live": 0
+   },
+   "sync": {
+    "nodes": {
+     "trigger": "gnode run trigger",
+     "validate": "gnode",
+     "process": "gnode",
+     "deliver": "gnode",
+     "audit": "gnode",
+     "fallback": "gnode"
+    },
+    "wires": [
+     "run wire",
+     "wire",
+     "wire",
+     "wire",
+     "err wire"
+    ],
+    "badges": [
+     "itembadge",
+     "itembadge",
+     "itembadge",
+     "itembadge",
+     "errlabel"
+    ],
+    "pulses": 5,
+    "live": 1
+   },
+   "end": {
+    "nodes": {
+     "trigger": "done gnode run trigger",
+     "validate": "done gnode run",
+     "process": "done gnode run",
+     "deliver": "done gnode run",
+     "audit": "done gnode run",
+     "fallback": "gnode"
+    },
+    "wires": [
+     "run wire",
+     "run wire",
+     "run wire",
+     "run wire",
+     "err wire"
+    ],
+    "badges": [
+     "itembadge show",
+     "itembadge show",
+     "itembadge show",
+     "itembadge show",
+     "errlabel"
+    ],
+    "pulses": 8,
+    "live": 0
+   }
+  }
+ },
+ "assertions": {
+  "F002-CTRL.normal-home.replay": {
+   "outcome": "PASS",
+   "measured": {
+    "badgesAfterClick": 0,
+    "end": {
+     "done": 5,
+     "badges": 4,
+     "pulses": 4
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F002-CTRL.normal-index.replay": {
+   "outcome": "PASS",
+   "measured": {
+    "badgesAfterClick": 0,
+    "end": {
+     "done": 5,
+     "badges": 4,
+     "pulses": 4
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  }
+ },
+ "baseline": {
+  "home": "{\"nodes\":{\"trigger\":\"done gnode run trigger\",\"validate\":\"done gnode run\",\"process\":\"done gnode run\",\"deliver\":\"done gnode run\",\"audit\":\"done gnode run\",\"fallback\":\"gnode\"},\"wires\":[\"run wire\",\"run wire\",\"run wire\",\"run wire\",\"err wire\"],\"badges\":[\"itembadge show\",\"itembadge show\",\"itembadge show\",\"itembadge show\",\"errlabel\"]}",
+  "index": "{\"nodes\":{\"trigger\":\"done gnode run trigger\",\"validate\":\"done gnode run\",\"process\":\"done gnode run\",\"deliver\":\"done gnode run\",\"audit\":\"done gnode run\",\"fallback\":\"gnode\"},\"wires\":[\"run wire\",\"run wire\",\"run wire\",\"run wire\",\"err wire\"],\"badges\":[\"itembadge show\",\"itembadge show\",\"itembadge show\",\"itembadge show\",\"errlabel\"]}"
+ }
+}

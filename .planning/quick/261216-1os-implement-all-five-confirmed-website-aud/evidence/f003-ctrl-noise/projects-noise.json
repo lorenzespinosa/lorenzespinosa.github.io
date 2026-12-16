@@ -1,0 +1,79 @@
+{
+ "note": "F003-CTRL.other-pages.no-regress /projects/ post-checkpoint cls with face0 held 1200ms; every post-checkpoint entry on /projects/ is sourced from SPAN.wv-agent-tag (a running animation), none from headings",
+ "red": 0.00805627039301782,
+ "base_coral_065c896": [
+  0.009259,
+  0.008516,
+  0.011454,
+  0.008603
+ ],
+ "fallback_coral": [
+  {
+   "run": ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/green-f003",
+   "cls": 0.008042
+  },
+  {
+   "run": ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/green-final-attempt1",
+   "cls": 0.014015
+  },
+  {
+   "run": "scratch/afx-ctrl-1",
+   "cls": 0.009698
+  },
+  {
+   "run": "scratch/afx-ctrl-2",
+   "cls": 0.01129
+  },
+  {
+   "run": "scratch/afx-ctrl-3",
+   "cls": 0.007027
+  }
+ ],
+ "fallback_probe_with_sources": [
+  {
+   "cls": 0.01099,
+   "sources": [
+    "SPAN.wv-agent-tag"
+   ],
+   "entries": 10
+  },
+  {
+   "cls": 0.010107,
+   "sources": [
+    "SPAN.wv-agent-tag"
+   ],
+   "entries": 13
+  },
+  {
+   "cls": 0.008048,
+   "sources": [
+    "SPAN.wv-agent-tag"
+   ],
+   "entries": 10
+  },
+  {
+   "cls": 0.012679,
+   "sources": [
+    "SPAN.wv-agent-tag"
+   ],
+   "entries": 11
+  }
+ ],
+ "base_probe_with_sources": [
+  {
+   "cls": 0.01595,
+   "sources": [
+    "SPAN.wv-agent-tag"
+   ],
+   "entries": 10
+  },
+  {
+   "cls": 0.006758,
+   "sources": [
+    "SPAN.wv-agent-tag"
+   ],
+   "entries": 11
+  }
+ ],
+ "conclusion": "Base (065c896 coral.css) spans 0.006758-0.01595 and fallback spans 0.007027-0.014015 with identical sole source SPAN.wv-agent-tag; the attempt-1 guard FAIL is animation-timing noise, not a font regression. Probe = tests/browser/audit-fixes.cjs copy that also records per-entry sources (scratch only, not committed)."
+}

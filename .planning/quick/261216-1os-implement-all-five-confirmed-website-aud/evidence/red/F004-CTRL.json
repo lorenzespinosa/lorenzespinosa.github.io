@@ -1,0 +1,1590 @@
+{
+ "check": "F004-CTRL",
+ "samples": {
+  "390-100": {
+   "iw": 390,
+   "ih": 844,
+   "scrollX": 0,
+   "scrollY": 1973,
+   "scrollWidth": 390,
+   "rootFontSize": "16px",
+   "footer": {
+    "left": 0,
+    "top": 316.09375,
+    "right": 390,
+    "bottom": 844.140625,
+    "width": 390,
+    "height": 528.046875
+   },
+   "content": {
+    "left": 20.865,
+    "right": 369.135,
+    "top": 355.09375,
+    "bottom": 806.140625
+   },
+   "links": [
+    {
+     "label": "All projects",
+     "border": {
+      "left": 20.859375,
+      "top": 413.140625,
+      "right": 89.109375,
+      "bottom": 457.140625,
+      "width": 68.25,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 20.859375,
+       "top": 425.1875,
+       "right": 89.109375,
+       "bottom": 443.1875,
+       "width": 68.25,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Missed Call Rescue",
+     "border": {
+      "left": 173.3125,
+      "top": 413.140625,
+      "right": 290.078125,
+      "bottom": 457.140625,
+      "width": 116.765625,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 173.3125,
+       "top": 425.1875,
+       "right": 290.078125,
+       "bottom": 443.1875,
+       "width": 116.765625,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Shift Desk",
+     "border": {
+      "left": 20.859375,
+      "top": 457.140625,
+      "right": 81.734375,
+      "bottom": 501.140625,
+      "width": 60.875,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 20.859375,
+       "top": 469.1875,
+       "right": 81.734375,
+       "bottom": 487.1875,
+       "width": 60.875,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "CV (PDF)",
+     "border": {
+      "left": 173.3125,
+      "top": 457.140625,
+      "right": 225.53125,
+      "bottom": 501.140625,
+      "width": 52.21875,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 173.3125,
+       "top": 469.1875,
+       "right": 225.53125,
+       "bottom": 487.1875,
+       "width": 52.21875,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Blog",
+     "border": {
+      "left": 20.859375,
+      "top": 501.140625,
+      "right": 64.859375,
+      "bottom": 545.140625,
+      "width": 44,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 29.578125,
+       "top": 513.1875,
+       "right": 56.125,
+       "bottom": 531.1875,
+       "width": 26.546875,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Law firm automation",
+     "border": {
+      "left": 173.3125,
+      "top": 501.140625,
+      "right": 297.28125,
+      "bottom": 545.140625,
+      "width": 123.96875,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 173.3125,
+       "top": 513.1875,
+       "right": 297.28125,
+       "bottom": 531.1875,
+       "width": 123.96875,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "n8n consulting",
+     "border": {
+      "left": 20.859375,
+      "top": 545.140625,
+      "right": 108.296875,
+      "bottom": 589.140625,
+      "width": 87.4375,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 20.859375,
+       "top": 557.1875,
+       "right": 108.296875,
+       "bottom": 575.1875,
+       "width": 87.4375,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Small business AI",
+     "border": {
+      "left": 173.3125,
+      "top": 545.140625,
+      "right": 277.75,
+      "bottom": 589.140625,
+      "width": 104.4375,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 173.3125,
+       "top": 557.1875,
+       "right": 277.75,
+       "bottom": 575.1875,
+       "width": 104.4375,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Clio integrations",
+     "border": {
+      "left": 20.859375,
+      "top": 589.140625,
+      "right": 119.328125,
+      "bottom": 633.140625,
+      "width": 98.46875,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 20.859375,
+       "top": 601.1875,
+       "right": 119.328125,
+       "bottom": 619.1875,
+       "width": 98.46875,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Automation assessment",
+     "border": {
+      "left": 173.3125,
+      "top": 589.140625,
+      "right": 317.765625,
+      "bottom": 633.140625,
+      "width": 144.453125,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 173.3125,
+       "top": 601.1875,
+       "right": 317.765625,
+       "bottom": 619.1875,
+       "width": 144.453125,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "GitHub",
+     "border": {
+      "left": 20.859375,
+      "top": 633.140625,
+      "right": 64.859375,
+      "bottom": 677.140625,
+      "width": 44,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 21.6875,
+       "top": 645.1875,
+       "right": 64.015625,
+       "bottom": 663.1875,
+       "width": 42.328125,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "LinkedIn",
+     "border": {
+      "left": 173.3125,
+      "top": 633.140625,
+      "right": 223.3125,
+      "bottom": 677.140625,
+      "width": 50,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 173.3125,
+       "top": 645.1875,
+       "right": 223.3125,
+       "bottom": 663.1875,
+       "width": 50,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Email",
+     "border": {
+      "left": 20.859375,
+      "top": 677.140625,
+      "right": 64.859375,
+      "bottom": 721.140625,
+      "width": 44,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 26.28125,
+       "top": 689.1875,
+       "right": 59.421875,
+       "bottom": 707.1875,
+       "width": 33.140625,
+       "height": 18
+      }
+     ]
+    }
+   ]
+  },
+  "768-100": {
+   "iw": 768,
+   "ih": 1024,
+   "scrollX": 0,
+   "scrollY": 1369,
+   "scrollWidth": 768,
+   "rootFontSize": "16px",
+   "footer": {
+    "left": 0,
+    "top": 570.25,
+    "right": 768,
+    "bottom": 1023.734375,
+    "width": 768,
+    "height": 453.484375
+   },
+   "content": {
+    "left": 38.4,
+    "right": 729.6,
+    "top": 609.25,
+    "bottom": 985.734375
+   },
+   "links": [
+    {
+     "label": "All projects",
+     "border": {
+      "left": 266.25,
+      "top": 674.734375,
+      "right": 334.5,
+      "bottom": 718.734375,
+      "width": 68.25,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 266.25,
+       "top": 686.78125,
+       "right": 334.5,
+       "bottom": 704.78125,
+       "width": 68.25,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Missed Call Rescue",
+     "border": {
+      "left": 425.703125,
+      "top": 674.734375,
+      "right": 542.46875,
+      "bottom": 718.734375,
+      "width": 116.765625,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 425.703125,
+       "top": 686.78125,
+       "right": 542.46875,
+       "bottom": 704.78125,
+       "width": 116.765625,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Shift Desk",
+     "border": {
+      "left": 585.15625,
+      "top": 674.734375,
+      "right": 646.03125,
+      "bottom": 718.734375,
+      "width": 60.875,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 585.15625,
+       "top": 686.78125,
+       "right": 646.03125,
+       "bottom": 704.78125,
+       "width": 60.875,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "CV (PDF)",
+     "border": {
+      "left": 266.25,
+      "top": 718.734375,
+      "right": 318.46875,
+      "bottom": 762.734375,
+      "width": 52.21875,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 266.25,
+       "top": 730.78125,
+       "right": 318.46875,
+       "bottom": 748.78125,
+       "width": 52.21875,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Blog",
+     "border": {
+      "left": 425.703125,
+      "top": 718.734375,
+      "right": 469.703125,
+      "bottom": 762.734375,
+      "width": 44,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 434.421875,
+       "top": 730.78125,
+       "right": 460.96875,
+       "bottom": 748.78125,
+       "width": 26.546875,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Law firm automation",
+     "border": {
+      "left": 585.15625,
+      "top": 718.734375,
+      "right": 709.125,
+      "bottom": 762.734375,
+      "width": 123.96875,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 585.15625,
+       "top": 730.78125,
+       "right": 709.125,
+       "bottom": 748.78125,
+       "width": 123.96875,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "n8n consulting",
+     "border": {
+      "left": 266.25,
+      "top": 762.734375,
+      "right": 353.6875,
+      "bottom": 806.734375,
+      "width": 87.4375,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 266.25,
+       "top": 774.78125,
+       "right": 353.6875,
+       "bottom": 792.78125,
+       "width": 87.4375,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Small business AI",
+     "border": {
+      "left": 425.703125,
+      "top": 762.734375,
+      "right": 530.140625,
+      "bottom": 806.734375,
+      "width": 104.4375,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 425.703125,
+       "top": 774.78125,
+       "right": 530.140625,
+       "bottom": 792.78125,
+       "width": 104.4375,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Clio integrations",
+     "border": {
+      "left": 585.15625,
+      "top": 762.734375,
+      "right": 683.625,
+      "bottom": 806.734375,
+      "width": 98.46875,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 585.15625,
+       "top": 774.78125,
+       "right": 683.625,
+       "bottom": 792.78125,
+       "width": 98.46875,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Automation assessment",
+     "border": {
+      "left": 266.25,
+      "top": 806.734375,
+      "right": 410.703125,
+      "bottom": 850.734375,
+      "width": 144.453125,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 266.25,
+       "top": 818.78125,
+       "right": 410.703125,
+       "bottom": 836.78125,
+       "width": 144.453125,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "GitHub",
+     "border": {
+      "left": 425.703125,
+      "top": 806.734375,
+      "right": 469.703125,
+      "bottom": 850.734375,
+      "width": 44,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 426.53125,
+       "top": 818.78125,
+       "right": 468.859375,
+       "bottom": 836.78125,
+       "width": 42.328125,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "LinkedIn",
+     "border": {
+      "left": 585.15625,
+      "top": 806.734375,
+      "right": 635.15625,
+      "bottom": 850.734375,
+      "width": 50,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 585.15625,
+       "top": 818.78125,
+       "right": 635.15625,
+       "bottom": 836.78125,
+       "width": 50,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Email",
+     "border": {
+      "left": 266.25,
+      "top": 850.734375,
+      "right": 310.25,
+      "bottom": 894.734375,
+      "width": 44,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 271.671875,
+       "top": 862.78125,
+       "right": 304.8125,
+       "bottom": 880.78125,
+       "width": 33.140625,
+       "height": 18
+      }
+     ]
+    }
+   ]
+  },
+  "1440-100": {
+   "iw": 1440,
+   "ih": 900,
+   "scrollX": 0,
+   "scrollY": 888,
+   "scrollWidth": 1440,
+   "rootFontSize": "16px",
+   "footer": {
+    "left": 0,
+    "top": 511.609375,
+    "right": 1440,
+    "bottom": 899.609375,
+    "width": 1440,
+    "height": 388
+   },
+   "content": {
+    "left": 112,
+    "right": 1328,
+    "top": 550.609375,
+    "bottom": 861.609375
+   },
+   "links": [
+    {
+     "label": "All projects",
+     "border": {
+      "left": 864.640625,
+      "top": 550.609375,
+      "right": 932.890625,
+      "bottom": 594.609375,
+      "width": 68.25,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 864.640625,
+       "top": 562.65625,
+       "right": 932.890625,
+       "bottom": 580.65625,
+       "width": 68.25,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Missed Call Rescue",
+     "border": {
+      "left": 1024.09375,
+      "top": 550.609375,
+      "right": 1140.859375,
+      "bottom": 594.609375,
+      "width": 116.765625,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 1024.09375,
+       "top": 562.65625,
+       "right": 1140.859375,
+       "bottom": 580.65625,
+       "width": 116.765625,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Shift Desk",
+     "border": {
+      "left": 1183.546875,
+      "top": 550.609375,
+      "right": 1244.421875,
+      "bottom": 594.609375,
+      "width": 60.875,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 1183.546875,
+       "top": 562.65625,
+       "right": 1244.421875,
+       "bottom": 580.65625,
+       "width": 60.875,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "CV (PDF)",
+     "border": {
+      "left": 864.640625,
+      "top": 594.609375,
+      "right": 916.859375,
+      "bottom": 638.609375,
+      "width": 52.21875,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 864.640625,
+       "top": 606.65625,
+       "right": 916.859375,
+       "bottom": 624.65625,
+       "width": 52.21875,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Blog",
+     "border": {
+      "left": 1024.09375,
+      "top": 594.609375,
+      "right": 1068.09375,
+      "bottom": 638.609375,
+      "width": 44,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 1032.8125,
+       "top": 606.65625,
+       "right": 1059.359375,
+       "bottom": 624.65625,
+       "width": 26.546875,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Law firm automation",
+     "border": {
+      "left": 1183.546875,
+      "top": 594.609375,
+      "right": 1307.515625,
+      "bottom": 638.609375,
+      "width": 123.96875,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 1183.546875,
+       "top": 606.65625,
+       "right": 1307.515625,
+       "bottom": 624.65625,
+       "width": 123.96875,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "n8n consulting",
+     "border": {
+      "left": 864.640625,
+      "top": 638.609375,
+      "right": 952.078125,
+      "bottom": 682.609375,
+      "width": 87.4375,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 864.640625,
+       "top": 650.65625,
+       "right": 952.078125,
+       "bottom": 668.65625,
+       "width": 87.4375,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Small business AI",
+     "border": {
+      "left": 1024.09375,
+      "top": 638.609375,
+      "right": 1128.53125,
+      "bottom": 682.609375,
+      "width": 104.4375,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 1024.09375,
+       "top": 650.65625,
+       "right": 1128.53125,
+       "bottom": 668.65625,
+       "width": 104.4375,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Clio integrations",
+     "border": {
+      "left": 1183.546875,
+      "top": 638.609375,
+      "right": 1282.015625,
+      "bottom": 682.609375,
+      "width": 98.46875,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 1183.546875,
+       "top": 650.65625,
+       "right": 1282.015625,
+       "bottom": 668.65625,
+       "width": 98.46875,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Automation assessment",
+     "border": {
+      "left": 864.640625,
+      "top": 682.609375,
+      "right": 1009.09375,
+      "bottom": 726.609375,
+      "width": 144.453125,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 864.640625,
+       "top": 694.65625,
+       "right": 1009.09375,
+       "bottom": 712.65625,
+       "width": 144.453125,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "GitHub",
+     "border": {
+      "left": 1024.09375,
+      "top": 682.609375,
+      "right": 1068.09375,
+      "bottom": 726.609375,
+      "width": 44,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 1024.921875,
+       "top": 694.65625,
+       "right": 1067.25,
+       "bottom": 712.65625,
+       "width": 42.328125,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "LinkedIn",
+     "border": {
+      "left": 1183.546875,
+      "top": 682.609375,
+      "right": 1233.546875,
+      "bottom": 726.609375,
+      "width": 50,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 1183.546875,
+       "top": 694.65625,
+       "right": 1233.546875,
+       "bottom": 712.65625,
+       "width": 50,
+       "height": 18
+      }
+     ]
+    },
+    {
+     "label": "Email",
+     "border": {
+      "left": 864.640625,
+      "top": 726.609375,
+      "right": 908.640625,
+      "bottom": 770.609375,
+      "width": 44,
+      "height": 44
+     },
+     "frags": [
+      {
+       "left": 870.0625,
+       "top": 738.65625,
+       "right": 903.203125,
+       "bottom": 756.65625,
+       "width": 33.140625,
+       "height": 18
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assertions": {
+  "F004-CTRL.390-100.exact": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "baseline recorded",
+   "provisionalEligible": false
+  },
+  "F004-CTRL.768-100.exact": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "baseline recorded",
+   "provisionalEligible": false
+  },
+  "F004-CTRL.1440-100.exact": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "baseline recorded",
+   "provisionalEligible": false
+  }
+ },
+ "baseline": {
+  "390-100": [
+   {
+    "label": "All projects",
+    "border": {
+     "left": 20.859375,
+     "top": 2386.140625,
+     "right": 89.109375,
+     "bottom": 2430.140625
+    },
+    "frags": [
+     {
+      "left": 20.859375,
+      "top": 2398.1875,
+      "right": 89.109375,
+      "bottom": 2416.1875
+     }
+    ]
+   },
+   {
+    "label": "Missed Call Rescue",
+    "border": {
+     "left": 173.3125,
+     "top": 2386.140625,
+     "right": 290.078125,
+     "bottom": 2430.140625
+    },
+    "frags": [
+     {
+      "left": 173.3125,
+      "top": 2398.1875,
+      "right": 290.078125,
+      "bottom": 2416.1875
+     }
+    ]
+   },
+   {
+    "label": "Shift Desk",
+    "border": {
+     "left": 20.859375,
+     "top": 2430.140625,
+     "right": 81.734375,
+     "bottom": 2474.140625
+    },
+    "frags": [
+     {
+      "left": 20.859375,
+      "top": 2442.1875,
+      "right": 81.734375,
+      "bottom": 2460.1875
+     }
+    ]
+   },
+   {
+    "label": "CV (PDF)",
+    "border": {
+     "left": 173.3125,
+     "top": 2430.140625,
+     "right": 225.53125,
+     "bottom": 2474.140625
+    },
+    "frags": [
+     {
+      "left": 173.3125,
+      "top": 2442.1875,
+      "right": 225.53125,
+      "bottom": 2460.1875
+     }
+    ]
+   },
+   {
+    "label": "Blog",
+    "border": {
+     "left": 20.859375,
+     "top": 2474.140625,
+     "right": 64.859375,
+     "bottom": 2518.140625
+    },
+    "frags": [
+     {
+      "left": 29.578125,
+      "top": 2486.1875,
+      "right": 56.125,
+      "bottom": 2504.1875
+     }
+    ]
+   },
+   {
+    "label": "Law firm automation",
+    "border": {
+     "left": 173.3125,
+     "top": 2474.140625,
+     "right": 297.28125,
+     "bottom": 2518.140625
+    },
+    "frags": [
+     {
+      "left": 173.3125,
+      "top": 2486.1875,
+      "right": 297.28125,
+      "bottom": 2504.1875
+     }
+    ]
+   },
+   {
+    "label": "n8n consulting",
+    "border": {
+     "left": 20.859375,
+     "top": 2518.140625,
+     "right": 108.296875,
+     "bottom": 2562.140625
+    },
+    "frags": [
+     {
+      "left": 20.859375,
+      "top": 2530.1875,
+      "right": 108.296875,
+      "bottom": 2548.1875
+     }
+    ]
+   },
+   {
+    "label": "Small business AI",
+    "border": {
+     "left": 173.3125,
+     "top": 2518.140625,
+     "right": 277.75,
+     "bottom": 2562.140625
+    },
+    "frags": [
+     {
+      "left": 173.3125,
+      "top": 2530.1875,
+      "right": 277.75,
+      "bottom": 2548.1875
+     }
+    ]
+   },
+   {
+    "label": "Clio integrations",
+    "border": {
+     "left": 20.859375,
+     "top": 2562.140625,
+     "right": 119.328125,
+     "bottom": 2606.140625
+    },
+    "frags": [
+     {
+      "left": 20.859375,
+      "top": 2574.1875,
+      "right": 119.328125,
+      "bottom": 2592.1875
+     }
+    ]
+   },
+   {
+    "label": "Automation assessment",
+    "border": {
+     "left": 173.3125,
+     "top": 2562.140625,
+     "right": 317.765625,
+     "bottom": 2606.140625
+    },
+    "frags": [
+     {
+      "left": 173.3125,
+      "top": 2574.1875,
+      "right": 317.765625,
+      "bottom": 2592.1875
+     }
+    ]
+   },
+   {
+    "label": "GitHub",
+    "border": {
+     "left": 20.859375,
+     "top": 2606.140625,
+     "right": 64.859375,
+     "bottom": 2650.140625
+    },
+    "frags": [
+     {
+      "left": 21.6875,
+      "top": 2618.1875,
+      "right": 64.015625,
+      "bottom": 2636.1875
+     }
+    ]
+   },
+   {
+    "label": "LinkedIn",
+    "border": {
+     "left": 173.3125,
+     "top": 2606.140625,
+     "right": 223.3125,
+     "bottom": 2650.140625
+    },
+    "frags": [
+     {
+      "left": 173.3125,
+      "top": 2618.1875,
+      "right": 223.3125,
+      "bottom": 2636.1875
+     }
+    ]
+   },
+   {
+    "label": "Email",
+    "border": {
+     "left": 20.859375,
+     "top": 2650.140625,
+     "right": 64.859375,
+     "bottom": 2694.140625
+    },
+    "frags": [
+     {
+      "left": 26.28125,
+      "top": 2662.1875,
+      "right": 59.421875,
+      "bottom": 2680.1875
+     }
+    ]
+   }
+  ],
+  "768-100": [
+   {
+    "label": "All projects",
+    "border": {
+     "left": 266.25,
+     "top": 2043.734375,
+     "right": 334.5,
+     "bottom": 2087.734375
+    },
+    "frags": [
+     {
+      "left": 266.25,
+      "top": 2055.78125,
+      "right": 334.5,
+      "bottom": 2073.78125
+     }
+    ]
+   },
+   {
+    "label": "Missed Call Rescue",
+    "border": {
+     "left": 425.703125,
+     "top": 2043.734375,
+     "right": 542.46875,
+     "bottom": 2087.734375
+    },
+    "frags": [
+     {
+      "left": 425.703125,
+      "top": 2055.78125,
+      "right": 542.46875,
+      "bottom": 2073.78125
+     }
+    ]
+   },
+   {
+    "label": "Shift Desk",
+    "border": {
+     "left": 585.15625,
+     "top": 2043.734375,
+     "right": 646.03125,
+     "bottom": 2087.734375
+    },
+    "frags": [
+     {
+      "left": 585.15625,
+      "top": 2055.78125,
+      "right": 646.03125,
+      "bottom": 2073.78125
+     }
+    ]
+   },
+   {
+    "label": "CV (PDF)",
+    "border": {
+     "left": 266.25,
+     "top": 2087.734375,
+     "right": 318.46875,
+     "bottom": 2131.734375
+    },
+    "frags": [
+     {
+      "left": 266.25,
+      "top": 2099.78125,
+      "right": 318.46875,
+      "bottom": 2117.78125
+     }
+    ]
+   },
+   {
+    "label": "Blog",
+    "border": {
+     "left": 425.703125,
+     "top": 2087.734375,
+     "right": 469.703125,
+     "bottom": 2131.734375
+    },
+    "frags": [
+     {
+      "left": 434.421875,
+      "top": 2099.78125,
+      "right": 460.96875,
+      "bottom": 2117.78125
+     }
+    ]
+   },
+   {
+    "label": "Law firm automation",
+    "border": {
+     "left": 585.15625,
+     "top": 2087.734375,
+     "right": 709.125,
+     "bottom": 2131.734375
+    },
+    "frags": [
+     {
+      "left": 585.15625,
+      "top": 2099.78125,
+      "right": 709.125,
+      "bottom": 2117.78125
+     }
+    ]
+   },
+   {
+    "label": "n8n consulting",
+    "border": {
+     "left": 266.25,
+     "top": 2131.734375,
+     "right": 353.6875,
+     "bottom": 2175.734375
+    },
+    "frags": [
+     {
+      "left": 266.25,
+      "top": 2143.78125,
+      "right": 353.6875,
+      "bottom": 2161.78125
+     }
+    ]
+   },
+   {
+    "label": "Small business AI",
+    "border": {
+     "left": 425.703125,
+     "top": 2131.734375,
+     "right": 530.140625,
+     "bottom": 2175.734375
+    },
+    "frags": [
+     {
+      "left": 425.703125,
+      "top": 2143.78125,
+      "right": 530.140625,
+      "bottom": 2161.78125
+     }
+    ]
+   },
+   {
+    "label": "Clio integrations",
+    "border": {
+     "left": 585.15625,
+     "top": 2131.734375,
+     "right": 683.625,
+     "bottom": 2175.734375
+    },
+    "frags": [
+     {
+      "left": 585.15625,
+      "top": 2143.78125,
+      "right": 683.625,
+      "bottom": 2161.78125
+     }
+    ]
+   },
+   {
+    "label": "Automation assessment",
+    "border": {
+     "left": 266.25,
+     "top": 2175.734375,
+     "right": 410.703125,
+     "bottom": 2219.734375
+    },
+    "frags": [
+     {
+      "left": 266.25,
+      "top": 2187.78125,
+      "right": 410.703125,
+      "bottom": 2205.78125
+     }
+    ]
+   },
+   {
+    "label": "GitHub",
+    "border": {
+     "left": 425.703125,
+     "top": 2175.734375,
+     "right": 469.703125,
+     "bottom": 2219.734375
+    },
+    "frags": [
+     {
+      "left": 426.53125,
+      "top": 2187.78125,
+      "right": 468.859375,
+      "bottom": 2205.78125
+     }
+    ]
+   },
+   {
+    "label": "LinkedIn",
+    "border": {
+     "left": 585.15625,
+     "top": 2175.734375,
+     "right": 635.15625,
+     "bottom": 2219.734375
+    },
+    "frags": [
+     {
+      "left": 585.15625,
+      "top": 2187.78125,
+      "right": 635.15625,
+      "bottom": 2205.78125
+     }
+    ]
+   },
+   {
+    "label": "Email",
+    "border": {
+     "left": 266.25,
+     "top": 2219.734375,
+     "right": 310.25,
+     "bottom": 2263.734375
+    },
+    "frags": [
+     {
+      "left": 271.671875,
+      "top": 2231.78125,
+      "right": 304.8125,
+      "bottom": 2249.78125
+     }
+    ]
+   }
+  ],
+  "1440-100": [
+   {
+    "label": "All projects",
+    "border": {
+     "left": 864.640625,
+     "top": 1438.609375,
+     "right": 932.890625,
+     "bottom": 1482.609375
+    },
+    "frags": [
+     {
+      "left": 864.640625,
+      "top": 1450.65625,
+      "right": 932.890625,
+      "bottom": 1468.65625
+     }
+    ]
+   },
+   {
+    "label": "Missed Call Rescue",
+    "border": {
+     "left": 1024.09375,
+     "top": 1438.609375,
+     "right": 1140.859375,
+     "bottom": 1482.609375
+    },
+    "frags": [
+     {
+      "left": 1024.09375,
+      "top": 1450.65625,
+      "right": 1140.859375,
+      "bottom": 1468.65625
+     }
+    ]
+   },
+   {
+    "label": "Shift Desk",
+    "border": {
+     "left": 1183.546875,
+     "top": 1438.609375,
+     "right": 1244.421875,
+     "bottom": 1482.609375
+    },
+    "frags": [
+     {
+      "left": 1183.546875,
+      "top": 1450.65625,
+      "right": 1244.421875,
+      "bottom": 1468.65625
+     }
+    ]
+   },
+   {
+    "label": "CV (PDF)",
+    "border": {
+     "left": 864.640625,
+     "top": 1482.609375,
+     "right": 916.859375,
+     "bottom": 1526.609375
+    },
+    "frags": [
+     {
+      "left": 864.640625,
+      "top": 1494.65625,
+      "right": 916.859375,
+      "bottom": 1512.65625
+     }
+    ]
+   },
+   {
+    "label": "Blog",
+    "border": {
+     "left": 1024.09375,
+     "top": 1482.609375,
+     "right": 1068.09375,
+     "bottom": 1526.609375
+    },
+    "frags": [
+     {
+      "left": 1032.8125,
+      "top": 1494.65625,
+      "right": 1059.359375,
+      "bottom": 1512.65625
+     }
+    ]
+   },
+   {
+    "label": "Law firm automation",
+    "border": {
+     "left": 1183.546875,
+     "top": 1482.609375,
+     "right": 1307.515625,
+     "bottom": 1526.609375
+    },
+    "frags": [
+     {
+      "left": 1183.546875,
+      "top": 1494.65625,
+      "right": 1307.515625,
+      "bottom": 1512.65625
+     }
+    ]
+   },
+   {
+    "label": "n8n consulting",
+    "border": {
+     "left": 864.640625,
+     "top": 1526.609375,
+     "right": 952.078125,
+     "bottom": 1570.609375
+    },
+    "frags": [
+     {
+      "left": 864.640625,
+      "top": 1538.65625,
+      "right": 952.078125,
+      "bottom": 1556.65625
+     }
+    ]
+   },
+   {
+    "label": "Small business AI",
+    "border": {
+     "left": 1024.09375,
+     "top": 1526.609375,
+     "right": 1128.53125,
+     "bottom": 1570.609375
+    },
+    "frags": [
+     {
+      "left": 1024.09375,
+      "top": 1538.65625,
+      "right": 1128.53125,
+      "bottom": 1556.65625
+     }
+    ]
+   },
+   {
+    "label": "Clio integrations",
+    "border": {
+     "left": 1183.546875,
+     "top": 1526.609375,
+     "right": 1282.015625,
+     "bottom": 1570.609375
+    },
+    "frags": [
+     {
+      "left": 1183.546875,
+      "top": 1538.65625,
+      "right": 1282.015625,
+      "bottom": 1556.65625
+     }
+    ]
+   },
+   {
+    "label": "Automation assessment",
+    "border": {
+     "left": 864.640625,
+     "top": 1570.609375,
+     "right": 1009.09375,
+     "bottom": 1614.609375
+    },
+    "frags": [
+     {
+      "left": 864.640625,
+      "top": 1582.65625,
+      "right": 1009.09375,
+      "bottom": 1600.65625
+     }
+    ]
+   },
+   {
+    "label": "GitHub",
+    "border": {
+     "left": 1024.09375,
+     "top": 1570.609375,
+     "right": 1068.09375,
+     "bottom": 1614.609375
+    },
+    "frags": [
+     {
+      "left": 1024.921875,
+      "top": 1582.65625,
+      "right": 1067.25,
+      "bottom": 1600.65625
+     }
+    ]
+   },
+   {
+    "label": "LinkedIn",
+    "border": {
+     "left": 1183.546875,
+     "top": 1570.609375,
+     "right": 1233.546875,
+     "bottom": 1614.609375
+    },
+    "frags": [
+     {
+      "left": 1183.546875,
+      "top": 1582.65625,
+      "right": 1233.546875,
+      "bottom": 1600.65625
+     }
+    ]
+   },
+   {
+    "label": "Email",
+    "border": {
+     "left": 864.640625,
+     "top": 1614.609375,
+     "right": 908.640625,
+     "bottom": 1658.609375
+    },
+    "frags": [
+     {
+      "left": 870.0625,
+      "top": 1626.65625,
+      "right": 903.203125,
+      "bottom": 1644.65625
+     }
+    ]
+   }
+  ]
+ }
+}

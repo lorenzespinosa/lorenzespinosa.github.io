@@ -1,0 +1,1427 @@
+{
+ "exitCode": 0,
+ "argv": [
+  "--only=A001,A001-PREINIT,A001-CTRL,F001,F001-HASH,F001-FAIL,F001-LATE,F001-RESIZE,F001-CTRL",
+  "--baseline=.planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/red",
+  "--out=.planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/green"
+ ],
+ "head": "f18bec03eb0a021942db8a943aa10614df13e98d",
+ "chrome": "159.0.8154.59",
+ "f003Branch": null,
+ "red": false,
+ "startedAt": "2026-12-16T07:37:20.436Z",
+ "finishedAt": "2026-12-16T07:38:16.725Z",
+ "counts": {
+  "PASS": 82,
+  "RECORDED": 7
+ },
+ "expectFail": [],
+ "provisional": [],
+ "assertions": {
+  "F001.held-1366-cpu5.premount-displaced": {
+   "outcome": "PASS",
+   "measured": {
+    "displaced": [],
+    "classes": {
+     "#supporting": "hidden-pending",
+     "#studies": "hidden-pending",
+     ".study.frame": "hidden-pending",
+     ".site-footer": "hidden-pending",
+     ".index-grid a[0]": "hidden-pending",
+     ".index-grid a[1]": "hidden-pending",
+     ".index-grid a[2]": "hidden-pending"
+    },
+    "supporting": {
+     "cls": "hidden-pending",
+     "top": 188.21875
+    }
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-cpu5.settled-usable": {
+   "outcome": "PASS",
+   "measured": {
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "desk": true,
+    "beginClickable": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-reduced.premount-displaced": {
+   "outcome": "PASS",
+   "measured": {
+    "displaced": [],
+    "classes": {
+     "#supporting": "hidden-pending",
+     "#studies": "hidden-pending",
+     ".study.frame": "hidden-pending",
+     ".site-footer": "hidden-pending",
+     ".index-grid a[0]": "hidden-pending",
+     ".index-grid a[1]": "hidden-pending",
+     ".index-grid a[2]": "hidden-pending"
+    },
+    "supporting": {
+     "cls": "hidden-pending",
+     "top": 188.21875
+    }
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-reduced.settled-usable": {
+   "outcome": "PASS",
+   "measured": {
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "desk": true,
+    "beginClickable": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-390.premount-displaced": {
+   "outcome": "PASS",
+   "measured": {
+    "displaced": [],
+    "classes": {
+     "#supporting": "hidden-pending",
+     "#studies": "hidden-pending",
+     ".study.frame": "hidden-pending",
+     ".site-footer": "hidden-pending",
+     ".index-grid a[0]": "hidden-pending",
+     ".index-grid a[1]": "hidden-pending",
+     ".index-grid a[2]": "hidden-pending"
+    },
+    "supporting": {
+     "cls": "hidden-pending",
+     "top": 178.03125
+    }
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-390.settled-usable": {
+   "outcome": "PASS",
+   "measured": {
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "desk": true,
+    "beginClickable": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-768.premount-displaced": {
+   "outcome": "PASS",
+   "measured": {
+    "displaced": [],
+    "classes": {
+     "#supporting": "hidden-pending",
+     "#studies": "hidden-pending",
+     ".study.frame": "hidden-pending",
+     ".site-footer": "hidden-pending",
+     ".index-grid a[0]": "hidden-pending",
+     ".index-grid a[1]": "hidden-pending",
+     ".index-grid a[2]": "hidden-pending"
+    },
+    "supporting": {
+     "cls": "hidden-pending",
+     "top": 177.140625
+    }
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-768.settled-usable": {
+   "outcome": "PASS",
+   "measured": {
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "desk": true,
+    "beginClickable": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-root200.premount-displaced": {
+   "outcome": "PASS",
+   "measured": {
+    "displaced": [],
+    "classes": {
+     "#supporting": "hidden-pending",
+     "#studies": "hidden-pending",
+     ".study.frame": "hidden-pending",
+     ".site-footer": "hidden-pending",
+     ".index-grid a[0]": "hidden-pending",
+     ".index-grid a[1]": "hidden-pending",
+     ".index-grid a[2]": "hidden-pending"
+    },
+    "supporting": {
+     "cls": "hidden-pending",
+     "top": 362.71875
+    }
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-root200.settled-usable": {
+   "outcome": "PASS",
+   "measured": {
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "desk": true,
+    "beginClickable": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-cpu5.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0,
+    "fullCls": 0.000715,
+    "entries": []
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": true
+  },
+  "F001.held-1366-reduced.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0.000715,
+    "fullCls": 0.000715,
+    "entries": [
+     {
+      "t": 76.8,
+      "v": 0.000715,
+      "src": [
+       "DIV.nav-links",
+       "#text",
+       "P.lede"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": true
+  },
+  "F001.held-390.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0,
+    "fullCls": 0,
+    "entries": []
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": true
+  },
+  "F001.held-768.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0.000137,
+    "fullCls": 0.000137,
+    "entries": [
+     {
+      "t": 57.1,
+      "v": 0.000137,
+      "src": [
+       "#text",
+       "P.lede",
+       "DIV.nav-links"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": true
+  },
+  "F001.held-1366-root200.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0.001373,
+    "fullCls": 0.001373,
+    "entries": [
+     {
+      "t": 29.6,
+      "v": 0.001373,
+      "src": [
+       "#text",
+       "P.lede",
+       "DIV.nav-links",
+       "#text"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": true
+  },
+  "F001.natural-1366-cpu5-r1.premount-displaced": {
+   "outcome": "RECORDED",
+   "measured": {
+    "displaced": [],
+    "classes": {
+     "#supporting": "painted-in-viewport",
+     "#studies": "offscreen",
+     ".study.frame": "painted-in-viewport",
+     ".site-footer": "offscreen",
+     ".index-grid a[0]": "offscreen",
+     ".index-grid a[1]": "offscreen",
+     ".index-grid a[2]": "offscreen"
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001.natural-1366-cpu5-r1.cls": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cls": 0.001141
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001.natural-1366-cpu5-r2.premount-displaced": {
+   "outcome": "RECORDED",
+   "measured": {
+    "displaced": [],
+    "classes": {
+     "#supporting": "painted-in-viewport",
+     "#studies": "offscreen",
+     ".study.frame": "painted-in-viewport",
+     ".site-footer": "offscreen",
+     ".index-grid a[0]": "offscreen",
+     ".index-grid a[1]": "offscreen",
+     ".index-grid a[2]": "offscreen"
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001.natural-1366-cpu5-r2.cls": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cls": 0.000715
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001.natural-1366-cpu5-r3.premount-displaced": {
+   "outcome": "RECORDED",
+   "measured": {
+    "displaced": [],
+    "classes": {
+     "#supporting": "painted-in-viewport",
+     "#studies": "offscreen",
+     ".study.frame": "painted-in-viewport",
+     ".site-footer": "offscreen",
+     ".index-grid a[0]": "offscreen",
+     ".index-grid a[1]": "offscreen",
+     ".index-grid a[2]": "offscreen"
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001.natural-1366-cpu5-r3.cls": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cls": 0.001141
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001-HASH.held-1366-studies.focus-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "active": true,
+    "activeDesc": "ASIDE#studies",
+    "chainVisible": true,
+    "chain": [
+     {
+      "n": "ASIDE#studies",
+      "v": "visible"
+     },
+     {
+      "n": "DIV.supporting-body",
+      "v": "visible"
+     },
+     {
+      "n": "DETAILS#supporting.supporting",
+      "v": "visible"
+     },
+     {
+      "n": "MAIN#main.wrap.walkthrough-wrap",
+      "v": "visible"
+     },
+     {
+      "n": "BODY.coral.shift",
+      "v": "visible"
+     },
+     {
+      "n": "HTML.theme-transition",
+      "v": "visible"
+     }
+    ],
+    "supportingOpen": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-HASH.held-1366-queue.focus-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "active": true,
+    "activeDesc": "SECTION#queue-ticket.examples",
+    "chainVisible": true,
+    "chain": [
+     {
+      "n": "SECTION#queue-ticket.examples",
+      "v": "visible"
+     },
+     {
+      "n": "DIV#desk.desk",
+      "v": "visible"
+     },
+     {
+      "n": "MAIN#main.wrap.walkthrough-wrap",
+      "v": "visible"
+     },
+     {
+      "n": "BODY.coral.shift",
+      "v": "visible"
+     },
+     {
+      "n": "HTML.theme-transition",
+      "v": "visible"
+     }
+    ],
+    "supportingOpen": false
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.engine-missing.recovered": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.engine-missing.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0.000715
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.engine-throws.recovered": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.engine-throws.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.reserve-throws.recovered": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.reserve-throws.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.reserve-throws-queue.recovered": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.reserve-throws-queue.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-LATE.held-4500.late-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": "late",
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-LATE.held-4500.no-insert": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "entriesAfterRelease": 0
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-LATE.held-4500.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0.000715
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-RESIZE.1366.cold-excludes-resize": {
+   "outcome": "PASS",
+   "measured": {
+    "coldCls": 0.000715,
+    "postLoadResize": 0.155917
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-RESIZE.1366.desk-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "deskShown": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-RESIZE.1366.begin-clickable": {
+   "outcome": "PASS",
+   "measured": {
+    "beginOk": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-RESIZE.1366.postLoadResize": {
+   "outcome": "RECORDED",
+   "measured": {
+    "postLoadResize": 0.155917,
+    "minHeightBefore": "497px",
+    "minHeightAfter": "497px"
+   },
+   "threshold": null,
+   "reason": "diagnostic only",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.begin-route": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.approve-completion": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.next-subject": {
+   "outcome": "PASS",
+   "measured": {
+    "before": "Folder access",
+    "after": "New starter"
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.reset-step1": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.supporting-opens": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "deskDisplay": "none",
+    "noscript": {
+     "text": "Enable JavaScript to route a sample request offline, or read the case studies below.",
+     "shown": true
+    },
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "pending": false
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.begin-route": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.approve-completion": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.next-subject": {
+   "outcome": "PASS",
+   "measured": {
+    "before": "Folder access",
+    "after": "New starter"
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.reset-step1": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.supporting-opens": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "deskDisplay": "none",
+    "noscript": {
+     "text": "Enable JavaScript to route a sample request offline, or read the case studies below.",
+     "shown": true
+    },
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "pending": false
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-768.question-painted": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": "painted-in-viewport",
+    "rect": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    },
+    "options": 7,
+    "optionsInViewport": 7,
+    "body": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-768.next-stable": {
+   "outcome": "PASS",
+   "measured": {
+    "checkpointTop": 959.640625,
+    "settledTop": 959.640625,
+    "worstDelta": 0,
+    "samples": 41
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-768.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0,
+    "fullCls": 0.000059,
+    "entries": []
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-390.question-painted": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": "painted-in-viewport",
+    "rect": {
+     "left": 20.859375,
+     "top": 467.765625,
+     "right": 369.140625,
+     "bottom": 945.671875,
+     "width": 348.28125,
+     "height": 477.90625,
+     "docTop": 467.765625,
+     "docLeft": 20.859375
+    },
+    "options": 7,
+    "optionsInViewport": 6,
+    "body": {
+     "left": 20.859375,
+     "top": 467.765625,
+     "right": 369.140625,
+     "bottom": 945.671875,
+     "width": 348.28125,
+     "height": 477.90625,
+     "docTop": 467.765625,
+     "docLeft": 20.859375
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-390.next-stable": {
+   "outcome": "PASS",
+   "measured": {
+    "checkpointTop": 978.671875,
+    "settledTop": 978.671875,
+    "worstDelta": 0,
+    "samples": 41
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-390.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0,
+    "fullCls": 0,
+    "entries": []
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-1366.question-painted": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": "painted-in-viewport",
+    "rect": {
+     "left": 645.421875,
+     "top": 201.09375,
+     "right": 1294.703125,
+     "bottom": 684.78125,
+     "width": 649.28125,
+     "height": 483.6875,
+     "docTop": 201.09375,
+     "docLeft": 645.421875
+    },
+    "options": 7,
+    "optionsInViewport": 7,
+    "body": {
+     "left": 645.421875,
+     "top": 201.09375,
+     "right": 1294.703125,
+     "bottom": 684.78125,
+     "width": 649.28125,
+     "height": 483.6875,
+     "docTop": 201.09375,
+     "docLeft": 645.421875
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-1366.next-stable": {
+   "outcome": "PASS",
+   "measured": {
+    "checkpointTop": 725.78125,
+    "settledTop": 725.78125,
+    "worstDelta": 0,
+    "samples": 40
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-1366.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0,
+    "fullCls": 0,
+    "entries": []
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-768-root200.question-painted": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": "painted-in-viewport",
+    "rect": {
+     "left": 38.390625,
+     "top": 541.234375,
+     "right": 729.609375,
+     "bottom": 1409.078125,
+     "width": 691.21875,
+     "height": 867.84375,
+     "docTop": 541.234375,
+     "docLeft": 38.390625
+    },
+    "options": 7,
+    "optionsInViewport": 4,
+    "body": {
+     "left": 38.390625,
+     "top": 541.234375,
+     "right": 729.609375,
+     "bottom": 1409.078125,
+     "width": 691.21875,
+     "height": 867.84375,
+     "docTop": 541.234375,
+     "docLeft": 38.390625
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-768-root200.next-stable": {
+   "outcome": "PASS",
+   "measured": {
+    "checkpointTop": 1450.078125,
+    "settledTop": 1450.078125,
+    "worstDelta": 0,
+    "samples": 36
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-768-root200.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0.000059,
+    "fullCls": 0.000059,
+    "entries": [
+     {
+      "t": 55.2,
+      "v": 0.000059,
+      "src": [
+       "DIV.nav-links"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.natural-768-r1.question-painted": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": "painted-in-viewport",
+    "rect": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    },
+    "options": 7,
+    "optionsInViewport": 7,
+    "body": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.natural-768-r1.next-stable": {
+   "outcome": "PASS",
+   "measured": {
+    "checkpointTop": 959.640625,
+    "settledTop": 959.640625,
+    "worstDelta": 0,
+    "samples": 17
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.natural-768-r1.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0,
+    "fullCls": 0.000059,
+    "entries": []
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.natural-768-r2.question-painted": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": "painted-in-viewport",
+    "rect": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    },
+    "options": 7,
+    "optionsInViewport": 7,
+    "body": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.natural-768-r2.next-stable": {
+   "outcome": "PASS",
+   "measured": {
+    "checkpointTop": 959.640625,
+    "settledTop": 959.640625,
+    "worstDelta": 0,
+    "samples": 23
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.natural-768-r2.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0.000059,
+    "fullCls": 0.000059,
+    "entries": [
+     {
+      "t": 83,
+      "v": 0.000059,
+      "src": [
+       "DIV.nav-links"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.natural-768-r3.question-painted": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": "painted-in-viewport",
+    "rect": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    },
+    "options": 7,
+    "optionsInViewport": 7,
+    "body": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.natural-768-r3.next-stable": {
+   "outcome": "PASS",
+   "measured": {
+    "checkpointTop": 959.640625,
+    "settledTop": 959.640625,
+    "worstDelta": 0,
+    "samples": 19
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.natural-768-r3.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0,
+    "fullCls": 0,
+    "entries": []
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-PREINIT.held-768.inert": {
+   "outcome": "PASS",
+   "measured": {
+    "checked": 0,
+    "activeInBody": false,
+    "focusMoved": false,
+    "activeAfter": "BODY.coral.assessment.assessment-page",
+    "nextDisabled": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-PREINIT.held-768.post-init-choice": {
+   "outcome": "PASS",
+   "measured": {
+    "checked": true,
+    "nextDisabled": false
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.normal.choice-enables-next": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.normal.next-q2": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 2 of 11",
+    "back": false,
+    "legendFocused": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.normal.back-q1": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 1 of 11",
+    "checked": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.normal.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "message": true,
+    "mailShown": true,
+    "qDisplayed": 0,
+    "fixed": {
+     "count": {
+      "text": "Question 1 of 11",
+      "left": 62.390625,
+      "top": 387.734375,
+      "width": 643.21875,
+      "height": 21
+     },
+     "bar": {
+      "left": 62.390625,
+      "top": 420.734375,
+      "width": 643.21875,
+      "height": 4
+     },
+     "next": {
+      "disabled": true,
+      "text": "Next",
+      "left": 593.609375,
+      "top": 562.734375,
+      "width": 112,
+      "height": 48
+     },
+     "back": {
+      "hidden": true,
+      "display": "none"
+     }
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.reduced.choice-enables-next": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.reduced.next-q2": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 2 of 11",
+    "back": false,
+    "legendFocused": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.reduced.back-q1": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 1 of 11",
+    "checked": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.reduced.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "message": true,
+    "mailShown": true,
+    "qDisplayed": 0,
+    "fixed": {
+     "count": {
+      "text": "Question 1 of 11",
+      "left": 62.390625,
+      "top": 387.734375,
+      "width": 643.21875,
+      "height": 21
+     },
+     "bar": {
+      "left": 62.390625,
+      "top": 420.734375,
+      "width": 643.21875,
+      "height": 4
+     },
+     "next": {
+      "disabled": true,
+      "text": "Next",
+      "left": 593.609375,
+      "top": 562.734375,
+      "width": 112,
+      "height": 48
+     },
+     "back": {
+      "hidden": true,
+      "display": "none"
+     }
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.normal.choice-enables-next": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.normal.next-q2": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 2 of 11",
+    "back": false,
+    "legendFocused": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.normal.back-q1": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 1 of 11",
+    "checked": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.normal.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "message": true,
+    "mailShown": true,
+    "qDisplayed": 0,
+    "fixed": {
+     "count": {
+      "text": "Question 1 of 11",
+      "left": 36.859375,
+      "top": 414.765625,
+      "width": 316.28125,
+      "height": 21
+     },
+     "bar": {
+      "left": 36.859375,
+      "top": 447.765625,
+      "width": 316.28125,
+      "height": 4
+     },
+     "next": {
+      "disabled": true,
+      "text": "Next",
+      "left": 241.140625,
+      "top": 635.765625,
+      "width": 112,
+      "height": 48
+     },
+     "back": {
+      "hidden": true,
+      "display": "none"
+     }
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.reduced.choice-enables-next": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.reduced.next-q2": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 2 of 11",
+    "back": false,
+    "legendFocused": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.reduced.back-q1": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 1 of 11",
+    "checked": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.reduced.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "message": true,
+    "mailShown": true,
+    "qDisplayed": 0,
+    "fixed": {
+     "count": {
+      "text": "Question 1 of 11",
+      "left": 36.859375,
+      "top": 414.765625,
+      "width": 316.28125,
+      "height": 21
+     },
+     "bar": {
+      "left": 36.859375,
+      "top": 447.765625,
+      "width": 316.28125,
+      "height": 4
+     },
+     "next": {
+      "disabled": true,
+      "text": "Next",
+      "left": 241.140625,
+      "top": 635.765625,
+      "width": 112,
+      "height": 48
+     },
+     "back": {
+      "hidden": true,
+      "display": "none"
+     }
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  }
+ }
+}

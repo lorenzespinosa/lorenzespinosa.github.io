@@ -1,0 +1,15 @@
+audit-fixes: HEAD b4c815127f0d2dabb877c80025c11416cb749e99 Chrome 159.0.8154.59 out .planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/green/task3-F002
+== F002-CTRL
+PASS        F002-CTRL.normal-home.replay
+PASS        F002-CTRL.normal-index.replay
+== F002
+PASS        F002.reduced-home.first-frame-finished
+PASS        F002.reduced-home.stable
+PASS        F002.reduced-home.matches-normal-end
+PASS        F002.reduced-index.first-frame-finished
+PASS        F002.reduced-index.stable
+PASS        F002.reduced-index.matches-normal-end
+== F002-LIVE
+PASS        F002-LIVE.home.queued-timer-suppressed
+PASS        F002-LIVE.home.click-finished
+audit-fixes: {"PASS":10} exit 0

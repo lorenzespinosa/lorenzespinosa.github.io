@@ -1,0 +1,79 @@
+{
+ "check": "F001-HASH",
+ "samples": {},
+ "assertions": {
+  "F001-HASH.held-1366-studies.focus-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "active": true,
+    "activeDesc": "ASIDE#studies",
+    "chainVisible": true,
+    "chain": [
+     {
+      "n": "ASIDE#studies",
+      "v": "visible"
+     },
+     {
+      "n": "DIV.supporting-body",
+      "v": "visible"
+     },
+     {
+      "n": "DETAILS#supporting.supporting",
+      "v": "visible"
+     },
+     {
+      "n": "MAIN#main.wrap.walkthrough-wrap",
+      "v": "visible"
+     },
+     {
+      "n": "BODY.coral.shift",
+      "v": "visible"
+     },
+     {
+      "n": "HTML.theme-transition",
+      "v": "visible"
+     }
+    ],
+    "supportingOpen": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-HASH.held-1366-queue.focus-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "active": true,
+    "activeDesc": "SECTION#queue-ticket.examples",
+    "chainVisible": true,
+    "chain": [
+     {
+      "n": "SECTION#queue-ticket.examples",
+      "v": "visible"
+     },
+     {
+      "n": "DIV#desk.desk",
+      "v": "visible"
+     },
+     {
+      "n": "MAIN#main.wrap.walkthrough-wrap",
+      "v": "visible"
+     },
+     {
+      "n": "BODY.coral.shift",
+      "v": "visible"
+     },
+     {
+      "n": "HTML.theme-transition",
+      "v": "visible"
+     }
+    ],
+    "supportingOpen": false
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  }
+ },
+ "baseline": {}
+}

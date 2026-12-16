@@ -1,0 +1,35 @@
+audit-fixes: HEAD eb45b438fdef57fb1176a95c71be4a9d8f708e29 Chrome 159.0.8154.59 out .planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/green-f003 f003-branch fallback
+== F001
+PASS        F001.held-1366-cpu5.premount-displaced
+PASS        F001.held-1366-cpu5.settled-usable
+PASS        F001.held-1366-reduced.premount-displaced
+PASS        F001.held-1366-reduced.settled-usable
+PASS        F001.held-390.premount-displaced
+PASS        F001.held-390.settled-usable
+PASS        F001.held-768.premount-displaced
+PASS        F001.held-768.settled-usable
+PASS        F001.held-1366-root200.premount-displaced
+PASS        F001.held-1366-root200.settled-usable
+PASS        F001.held-1366-cpu5.cls
+PASS        F001.held-1366-reduced.cls
+PASS        F001.held-390.cls
+PASS        F001.held-768.cls
+PASS        F001.held-1366-root200.cls
+RECORDED    F001.natural-1366-cpu5-r1.premount-displaced
+RECORDED    F001.natural-1366-cpu5-r1.cls
+RECORDED    F001.natural-1366-cpu5-r2.premount-displaced
+RECORDED    F001.natural-1366-cpu5-r2.cls
+RECORDED    F001.natural-1366-cpu5-r3.premount-displaced
+RECORDED    F001.natural-1366-cpu5-r3.cls
+== F003
+PASS        F003.held-face0.main-stable
+PASS        F003.held-face0.lineboxes-stable
+PASS        F003.held-face0.face0-shift
+PASS        F003.held-face0.fallback-used  - checkpoint font Arial
+PASS        F003.held-face0.primary-settled
+RECORDED    F003.held-face0.full-cls
+== F003-CTRL
+PASS        F003-CTRL.1366.settled
+PASS        F003-CTRL.390.settled
+PASS        F003-CTRL.other-pages.no-regress
+audit-fixes: {"PASS":23,"RECORDED":7} exit 0

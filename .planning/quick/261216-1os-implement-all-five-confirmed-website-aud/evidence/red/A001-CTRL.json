@@ -1,0 +1,380 @@
+{
+ "check": "A001-CTRL",
+ "samples": {},
+ "assertions": {
+  "A001-CTRL.768.normal.choice-enables-next": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.normal.next-q2": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 2 of 11",
+    "back": false,
+    "legendFocused": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.normal.back-q1": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 1 of 11",
+    "checked": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.normal.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "message": true,
+    "mailShown": true,
+    "qDisplayed": 0,
+    "fixed": {
+     "count": {
+      "text": "Question 1 of 11",
+      "left": 62.390625,
+      "top": 387.734375,
+      "width": 643.21875,
+      "height": 21
+     },
+     "bar": {
+      "left": 62.390625,
+      "top": 420.734375,
+      "width": 643.21875,
+      "height": 4
+     },
+     "next": {
+      "disabled": true,
+      "text": "Next",
+      "left": 593.609375,
+      "top": 562.734375,
+      "width": 112,
+      "height": 48
+     },
+     "back": {
+      "hidden": true,
+      "display": "none"
+     }
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.reduced.choice-enables-next": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.reduced.next-q2": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 2 of 11",
+    "back": false,
+    "legendFocused": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.reduced.back-q1": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 1 of 11",
+    "checked": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.reduced.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "message": true,
+    "mailShown": true,
+    "qDisplayed": 0,
+    "fixed": {
+     "count": {
+      "text": "Question 1 of 11",
+      "left": 62.390625,
+      "top": 387.734375,
+      "width": 643.21875,
+      "height": 21
+     },
+     "bar": {
+      "left": 62.390625,
+      "top": 420.734375,
+      "width": 643.21875,
+      "height": 4
+     },
+     "next": {
+      "disabled": true,
+      "text": "Next",
+      "left": 593.609375,
+      "top": 562.734375,
+      "width": 112,
+      "height": 48
+     },
+     "back": {
+      "hidden": true,
+      "display": "none"
+     }
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.normal.choice-enables-next": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.normal.next-q2": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 2 of 11",
+    "back": false,
+    "legendFocused": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.normal.back-q1": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 1 of 11",
+    "checked": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.normal.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "message": true,
+    "mailShown": true,
+    "qDisplayed": 0,
+    "fixed": {
+     "count": {
+      "text": "Question 1 of 11",
+      "left": 36.859375,
+      "top": 414.765625,
+      "width": 316.28125,
+      "height": 21
+     },
+     "bar": {
+      "left": 36.859375,
+      "top": 447.765625,
+      "width": 316.28125,
+      "height": 4
+     },
+     "next": {
+      "disabled": true,
+      "text": "Next",
+      "left": 241.140625,
+      "top": 635.765625,
+      "width": 112,
+      "height": 48
+     },
+     "back": {
+      "hidden": true,
+      "display": "none"
+     }
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.reduced.choice-enables-next": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.reduced.next-q2": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 2 of 11",
+    "back": false,
+    "legendFocused": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.reduced.back-q1": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 1 of 11",
+    "checked": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.reduced.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "message": true,
+    "mailShown": true,
+    "qDisplayed": 0,
+    "fixed": {
+     "count": {
+      "text": "Question 1 of 11",
+      "left": 36.859375,
+      "top": 414.765625,
+      "width": 316.28125,
+      "height": 21
+     },
+     "bar": {
+      "left": 36.859375,
+      "top": 447.765625,
+      "width": 316.28125,
+      "height": 4
+     },
+     "next": {
+      "disabled": true,
+      "text": "Next",
+      "left": 241.140625,
+      "top": 635.765625,
+      "width": 112,
+      "height": 48
+     },
+     "back": {
+      "hidden": true,
+      "display": "none"
+     }
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  }
+ },
+ "baseline": {
+  "768.normal": {
+   "count": {
+    "text": "Question 1 of 11",
+    "left": 62.390625,
+    "top": 387.734375,
+    "width": 643.21875,
+    "height": 21
+   },
+   "bar": {
+    "left": 62.390625,
+    "top": 420.734375,
+    "width": 643.21875,
+    "height": 4
+   },
+   "next": {
+    "disabled": true,
+    "text": "Next",
+    "left": 593.609375,
+    "top": 562.734375,
+    "width": 112,
+    "height": 48
+   },
+   "back": {
+    "hidden": true,
+    "display": "none"
+   }
+  },
+  "768.reduced": {
+   "count": {
+    "text": "Question 1 of 11",
+    "left": 62.390625,
+    "top": 387.734375,
+    "width": 643.21875,
+    "height": 21
+   },
+   "bar": {
+    "left": 62.390625,
+    "top": 420.734375,
+    "width": 643.21875,
+    "height": 4
+   },
+   "next": {
+    "disabled": true,
+    "text": "Next",
+    "left": 593.609375,
+    "top": 562.734375,
+    "width": 112,
+    "height": 48
+   },
+   "back": {
+    "hidden": true,
+    "display": "none"
+   }
+  },
+  "390.normal": {
+   "count": {
+    "text": "Question 1 of 11",
+    "left": 36.859375,
+    "top": 414.765625,
+    "width": 316.28125,
+    "height": 21
+   },
+   "bar": {
+    "left": 36.859375,
+    "top": 447.765625,
+    "width": 316.28125,
+    "height": 4
+   },
+   "next": {
+    "disabled": true,
+    "text": "Next",
+    "left": 241.140625,
+    "top": 635.765625,
+    "width": 112,
+    "height": 48
+   },
+   "back": {
+    "hidden": true,
+    "display": "none"
+   }
+  },
+  "390.reduced": {
+   "count": {
+    "text": "Question 1 of 11",
+    "left": 36.859375,
+    "top": 414.765625,
+    "width": 316.28125,
+    "height": 21
+   },
+   "bar": {
+    "left": 36.859375,
+    "top": 447.765625,
+    "width": 316.28125,
+    "height": 4
+   },
+   "next": {
+    "disabled": true,
+    "text": "Next",
+    "left": 241.140625,
+    "top": 635.765625,
+    "width": 112,
+    "height": 48
+   },
+   "back": {
+    "hidden": true,
+    "display": "none"
+   }
+  }
+ }
+}

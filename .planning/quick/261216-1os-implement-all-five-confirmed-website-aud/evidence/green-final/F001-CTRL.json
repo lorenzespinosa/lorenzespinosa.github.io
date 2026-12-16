@@ -1,0 +1,117 @@
+{
+ "check": "F001-CTRL",
+ "samples": {},
+ "assertions": {
+  "F001-CTRL.1366.begin-route": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.approve-completion": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.next-subject": {
+   "outcome": "PASS",
+   "measured": {
+    "before": "Folder access",
+    "after": "New starter"
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.reset-step1": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.supporting-opens": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "deskDisplay": "none",
+    "noscript": {
+     "text": "Enable JavaScript to route a sample request offline, or read the case studies below.",
+     "shown": true
+    },
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "pending": false
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.begin-route": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.approve-completion": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.next-subject": {
+   "outcome": "PASS",
+   "measured": {
+    "before": "Folder access",
+    "after": "New starter"
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.reset-step1": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.supporting-opens": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "deskDisplay": "none",
+    "noscript": {
+     "text": "Enable JavaScript to route a sample request offline, or read the case studies below.",
+     "shown": true
+    },
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "pending": false
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  }
+ },
+ "baseline": {}
+}

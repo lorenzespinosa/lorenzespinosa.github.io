@@ -1,0 +1,230 @@
+{
+ "exitCode": 0,
+ "argv": [
+  "--isolate=F003",
+  "--runs=3",
+  "--out=.planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/isolation"
+ ],
+ "head": "eb45b438fdef57fb1176a95c71be4a9d8f708e29",
+ "chrome": "159.0.8154.59",
+ "f003Branch": null,
+ "red": false,
+ "startedAt": "2026-12-16T07:40:45.931Z",
+ "finishedAt": "2026-12-16T07:41:32.576Z",
+ "counts": {
+  "RECORDED": 16
+ },
+ "expectFail": [],
+ "provisional": [],
+ "assertions": {
+  "F003-ISO.control.r1": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cpFont": "Bricolage Grotesque 96pt ExtraBold",
+    "stFont": "Bricolage Grotesque 96pt ExtraBold",
+    "mainMove": 0,
+    "face0Sum": 0,
+    "fullCls": 0.101275
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-ISO.hold-face0.r1": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cpFont": "Helvetica",
+    "stFont": "Bricolage Grotesque 96pt ExtraBold",
+    "mainMove": 64.640625,
+    "face0Sum": 0.094096,
+    "fullCls": 0.09458
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-ISO.hold-face1.r1": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cpFont": "Bricolage Grotesque 96pt ExtraBold",
+    "stFont": "Bricolage Grotesque 96pt ExtraBold",
+    "mainMove": 0,
+    "face0Sum": 0,
+    "fullCls": 0.09455
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-ISO.hold-art-svg.r1": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cpFont": "Bricolage Grotesque 96pt ExtraBold",
+    "stFont": "Bricolage Grotesque 96pt ExtraBold",
+    "mainMove": 0,
+    "face0Sum": 0,
+    "fullCls": 0.101275
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-ISO.abort-face0.r1": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cpFont": "Helvetica",
+    "stFont": "Helvetica",
+    "mainMove": 0,
+    "face0Sum": 0,
+    "fullCls": 0.000483
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-ISO.control.r2": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cpFont": "Bricolage Grotesque 96pt ExtraBold",
+    "stFont": "Bricolage Grotesque 96pt ExtraBold",
+    "mainMove": 0,
+    "face0Sum": 0,
+    "fullCls": 0.101275
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-ISO.hold-face0.r2": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cpFont": "Helvetica",
+    "stFont": "Bricolage Grotesque 96pt ExtraBold",
+    "mainMove": 64.640625,
+    "face0Sum": 0.094096,
+    "fullCls": 0.094096
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-ISO.hold-face1.r2": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cpFont": "Bricolage Grotesque 96pt ExtraBold",
+    "stFont": "Bricolage Grotesque 96pt ExtraBold",
+    "mainMove": 0,
+    "face0Sum": 0,
+    "fullCls": 0.09455
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-ISO.hold-art-svg.r2": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cpFont": "Bricolage Grotesque 96pt ExtraBold",
+    "stFont": "Bricolage Grotesque 96pt ExtraBold",
+    "mainMove": 0,
+    "face0Sum": 0,
+    "fullCls": 0.101275
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-ISO.abort-face0.r2": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cpFont": "Helvetica",
+    "stFont": "Helvetica",
+    "mainMove": 0,
+    "face0Sum": 0,
+    "fullCls": 0
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-ISO.control.r3": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cpFont": "Bricolage Grotesque 96pt ExtraBold",
+    "stFont": "Bricolage Grotesque 96pt ExtraBold",
+    "mainMove": 0,
+    "face0Sum": 0,
+    "fullCls": 0
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-ISO.hold-face0.r3": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cpFont": "Helvetica",
+    "stFont": "Bricolage Grotesque 96pt ExtraBold",
+    "mainMove": 64.640625,
+    "face0Sum": 0.094096,
+    "fullCls": 0.09458
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-ISO.hold-face1.r3": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cpFont": "Bricolage Grotesque 96pt ExtraBold",
+    "stFont": "Bricolage Grotesque 96pt ExtraBold",
+    "mainMove": 0,
+    "face0Sum": 0,
+    "fullCls": 0.09455
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-ISO.hold-art-svg.r3": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cpFont": "Bricolage Grotesque 96pt ExtraBold",
+    "stFont": "Bricolage Grotesque 96pt ExtraBold",
+    "mainMove": 0,
+    "face0Sum": 0,
+    "fullCls": 0.101275
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-ISO.abort-face0.r3": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cpFont": "Helvetica",
+    "stFont": "Helvetica",
+    "mainMove": 0,
+    "face0Sum": 0,
+    "fullCls": 0
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-ISO.verdict": {
+   "outcome": "RECORDED",
+   "measured": {
+    "branch": "fallback",
+    "confirmed": true,
+    "runs": 3,
+    "reasons": [],
+    "head": "eb45b438fdef57fb1176a95c71be4a9d8f708e29",
+    "chrome": "159.0.8154.59"
+   },
+   "threshold": null,
+   "reason": "mechanism CONFIRMED",
+   "provisionalEligible": false
+  }
+ }
+}

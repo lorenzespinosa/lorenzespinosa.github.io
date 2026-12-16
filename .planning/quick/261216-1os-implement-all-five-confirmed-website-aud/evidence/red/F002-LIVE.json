@@ -1,0 +1,99 @@
+{
+ "check": "F002-LIVE",
+ "samples": {
+  "timer": {
+   "timer": {
+    "delay": 600,
+    "at": 1906.7000000476837,
+    "name": "run"
+   },
+   "switchAt": 1912.2999999523163,
+   "after": {
+    "nodes": {
+     "trigger": "gnode trigger",
+     "validate": "gnode",
+     "process": "gnode",
+     "deliver": "gnode",
+     "audit": "gnode",
+     "fallback": "gnode"
+    },
+    "wires": [
+     "wire",
+     "wire",
+     "wire",
+     "wire",
+     "err wire"
+    ],
+    "badges": [
+     "itembadge",
+     "itembadge",
+     "itembadge",
+     "itembadge",
+     "errlabel"
+    ],
+    "pulses": 0,
+    "live": 0
+   }
+  },
+  "click": {
+   "nodes": {
+    "trigger": "gnode trigger",
+    "validate": "gnode",
+    "process": "gnode",
+    "deliver": "gnode",
+    "audit": "gnode",
+    "fallback": "gnode"
+   },
+   "wires": [
+    "wire",
+    "wire",
+    "wire",
+    "wire",
+    "err wire"
+   ],
+   "badges": [
+    "itembadge",
+    "itembadge",
+    "itembadge",
+    "itembadge",
+    "errlabel"
+   ],
+   "pulses": 0,
+   "live": 0,
+   "t": 4140
+  }
+ },
+ "assertions": {
+  "F002-LIVE.home.queued-timer-suppressed": {
+   "outcome": "PASS",
+   "measured": {
+    "timer": {
+     "delay": 600,
+     "at": 1906.7000000476837,
+     "name": "run"
+    },
+    "switchAt": 1912.3,
+    "touched": [],
+    "badges": 0,
+    "pulses": 0
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F002-LIVE.home.click-finished": {
+   "outcome": "FAIL",
+   "measured": {
+    "ok": false,
+    "nodesOk": false,
+    "badges": 0,
+    "fallbackIdle": true,
+    "pulses": 0
+   },
+   "threshold": null,
+   "reason": "first frame: 0 badges",
+   "provisionalEligible": false
+  }
+ },
+ "baseline": {}
+}
