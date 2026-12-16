@@ -1,32 +1,34 @@
 ---
 phase: quick-261216-1os
-verified: 2026-12-16T08:02:31Z
-status: gaps_found
-score: 5/6 must-haves verified
+verified: 2026-12-16T08:07:40Z
+status: passed
+score: 6/6 must-haves verified
 behavior_unverified: 0
 overrides_applied: 0
-source_commit: 4fe29e35fabcfc75985d93f90b11da2fc36d0b4d
+source_commit: a6be1d5f7786b22f99a35bebe7e676c85b357193
+browser_source_commit: 4fe29e35fabcfc75985d93f90b11da2fc36d0b4d
 covered_files: [".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/261216-1os-PLAN.md", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/SUMMARY.md", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/A001-CTRL.json", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/A001-PREINIT.json", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/A001.json", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/F001-CTRL.json", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/F001-FAIL.json", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/F001-HASH.json", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/F001-LATE.json", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/F001-RESIZE.json", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/F001.json", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/F002-CTRL.json", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/F002-LIVE.json", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/F002.json", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/F003-CTRL.json", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/F003.json", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/F004-CTRL.json", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/F004.json", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/boundary-checks.json", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/diff-check.json", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/projects-pairs.json", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/run.log", ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra/summary.json", "automation-assessment/index.html", "coral.css", "index.html", "js/editor.js", "shift-desk/index.html", "styles/assessment.css", "tests/assessment-layout.test.cjs", "tests/browser/audit-fixes.cjs", "tests/editor-sync.test.cjs", "tests/shift-desk-guide.test.cjs"]
 covered_digest: "v4:sha256:52315225895b5689890564c73100a6309eb13a75b245725576fecc67455fd55e"
-gaps:
-  - truth: "git diff --check over the branch is clean"
-    status: failed
-    reason: "Base to exact implementation HEAD exits 2 on 12 whitespace-only lines introduced by the evidence commit."
-    artifacts:
-      - path: ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/red/node-task2.log"
-        issue: "Trailing spaces at 105, 109, 128, 299, 318, 320, 357, 359, 378, 380, 399, 401."
-    missing:
-      - "Have the evidence owner resolve the log whitespace in a follow-up, then rerun the full base-to-tip check. Do not weaken the gate."
+re_verification:
+  previous_status: gaps_found
+  previous_score: 5/6
+  gaps_closed:
+    - "git diff --check over the branch is clean"
+  gaps_remaining: []
+  regressions: []
 ---
 # Quick 261216-1os: independent verification
 
-**ISSUES_FOUND. Hold the local merge of the complete branch.** All five browser fixes meet the revision 4 behavioral checks. The sixth must-have fails only on the committed RED log. No production defect was found in the reviewed changes. No override applied.
+**VERIFIED — local merge gate clear.** All five behavioral findings and the branch hygiene requirement pass. The `/projects/` control remains noisy on both base and source; see F-003. No override applied.
 
-- Source: `hermes-subagent/subagent-sa-0-4f0b36e4` at `4fe29e35fabcfc75985d93f90b11da2fc36d0b4d`. Base: `065c8965d5c52bda625d163faf87484a15359946`.
-- Initial verification on the isolated `hermes-subagent/subagent-sa-0-e7a938cf` branch at that exact source, before adding this report. No prior verification. Requirements come from the approved quick plan, not a numbered roadmap phase. SUMMARY was checked against Git and raw observations.
-- New evidence below is relative to `evidence/verification-astra/`. Original evidence is under `evidence/` in the task directory. Headless Chrome 159.0.8154.59; loopback only. No changes to production, tests, baselines, thresholds or earlier evidence.
+## Focused re-verification
 
-## Commands and gates
+- Checked out `hermes-subagent/subagent-sa-0-4f0b36e4` tip `a6be1d5f7786b22f99a35bebe7e676c85b357193` on isolated verifier branch `hermes-subagent/subagent-sa-0-e7a938cf`. The unfiltered `git diff --check 065c8965d5c52bda625d163faf87484a15359946..HEAD` exited 0 with no output. Fresh `node --test tests/*.test.cjs`: 91/91 passed, none skipped.
+- `git diff --name-status 4fe29e3..a6be1d5` contains only this report, 21 files under `evidence/verification-astra/`, and `evidence/red/node-task2.log`. `git diff --exit-code 4fe29e3..a6be1d5 -- . ':(exclude).planning'` exited 0. No production, test, harness or threshold changes.
+- `68411d1` has the identical Git tree as the original verifier commit `052a33c`. Only the RED Node log differs between that tree and `a6be1d5`: nine whitespace-only lines removed and three emptied. All 413 nonblank lines are byte-identical and in the same order. `diff-check.json` documents the original failure at `4fe29e3`, not the current gate.
+- Browser results below were collected at `4fe29e35fabcfc75985d93f90b11da2fc36d0b4d`, not rerun for this documentation-only correction. Rechecked the unchanged GSD fingerprint, the original browser summary and the paired control sources. The approved quick plan supplies the requirements; SUMMARY was checked against Git and raw observations. Evidence paths below refer to `evidence/verification-astra/` unless otherwise specified. Headless Chrome 159.0.8154.59; loopback only.
+
+## Original browser verification and gate commands
 
 ```sh
 Q=.planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence
@@ -39,7 +41,7 @@ git diff --check 065c8965d5c52bda625d163faf87484a15359946..HEAD
 
 - Node v24.18.0: exit 0, **91/91 passed**, no skips, failures, cancellations or TODOs. Browser and summary check: exit 0 on the first independent full run, **119 PASS, 8 RECORDED**, no FAIL, ERROR or PROVISIONAL (`summary.json`, `run.log`). No expected failures in this run.
 - `evidence/red/summary.json`: HEAD `dd8e0e0`, production identical to base; 37 FAIL exactly matching `expectFail`, 61 PASS, 29 RECORDED, no setup errors. The same 127 assertion IDs were present in the independent run; all 37 RED failures passed. `evidence/red/node-task2.log` records 81 passes and eight failures. The browser test change after RED (`eb45b43`) only corrected the isolation table's rounded-row sum, not its gate.
-- **FAILED: full branch diff check** exited 2 (`diff-check.json`). The whitespace-only lines listed above are in `evidence/red/node-task2.log`, added by `4fe29e3`. `git diff --check 065c896..d44a328` and the full range excluding only that log both exit 0. Thus the SUMMARY clean result before the docs commit does not certify the requested tip. The retained log was not edited. Have its owner resolve those spaces and rerun the original unfiltered gate.
+- **Branch hygiene: VERIFIED.** The unfiltered check above now passes at `a6be1d5`; the original failure and its resolution are documented in the focused re-verification.
 - Plan branch-count and allowlist/gzip commands: both exit 0, `fallback [1,0]`, no unexpected files. Gzip deltas in bytes: `automation-assessment/index.html` +237, `coral.css` +8, `index.html` +111, `js/editor.js` +115, `shift-desk/index.html` +336, `styles/assessment.css` +20 (limit +512 each). Four allowed test files. No ROI, claim, copy, analytics, route, dependency or deployment change; the static question duplicates existing content. No edits outside this worktree, no upstream, main ref still at base. Per isolation instructions I did not inspect the main checkout's dirty files or assert its local `.gitignore` state. No push, merge or deploy.
 
 ## Observable truths, artifacts and wiring
@@ -105,4 +107,8 @@ GSD `verify.key-links`: 6/6. `verify.artifacts` accepted nine files and rejected
 
 No CONTEXT.md - nothing to check.
 
-No human judgment is needed to reproduce the blocking diff failure. These findings concern the specified Chrome diagnostics, not field frequencies, physical devices, browser zoom, assistive technology or Safari/Firefox. Keep planning and evidence private; this is not publication approval.
+### Advisory (New Scope, Unevidenced)
+
+None. The evidenced `/projects/` warning and the late-engine, resize and enlarged-text limitations above remain unchanged.
+
+These findings concern the specified Chrome diagnostics, not field frequencies, physical devices, browser zoom, assistive technology or Safari/Firefox. Keep planning and evidence private; this is not publication approval.
