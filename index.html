@@ -2908,7 +2908,11 @@ if(mobileNav){
     })(performance.now());
   }
   function run(){
-    if(prm.matches)return;
+    if(prm.matches){            // reduced motion: show the finished run at once, no pulses or timers
+      ++runToken;clearRun();
+      mainOrder.forEach(i=>{const l=links[i];nodes[l.from].classList.add('run','done');nodes[l.to].classList.add('run','done');paths[i].classList.add('run');badges[i].classList.add('show');});
+      return;
+    }
     const my=++runToken;          // invalidate any run already in flight
     clearRun();
     nodes.trigger.classList.add('run');
@@ -2928,6 +2932,7 @@ if(mobileNav){
     })();
   }
   runBtn.addEventListener('click',run);
+  function autoRun(){if(!prm.matches)run();}   // a queued auto-run re-checks motion when it fires
   // runs once when the editor scrolls into view (it is hidden on small screens), not under reduced motion
   if(!prm.matches){
     const ed=document.querySelector('.editor');
@@ -2939,8 +2944,8 @@ if(mobileNav){
           // while the cursors are still carrying the demo in, wait until it lands
           const host=ed.closest('[data-wv-build]');
           if(host&&host.dataset.wvBuild!=='complete'&&ed.getAttribute('data-wv-hide')!==null&&document.documentElement.classList.contains('wv-construct'))
-            ed.addEventListener('wv-landed',()=>{draw();setTimeout(run,600);},{once:true});
-          else setTimeout(run,900);      // let the .editor reveal (0.52s) settle before the pass
+            ed.addEventListener('wv-landed',()=>{draw();setTimeout(autoRun,600);},{once:true});
+          else setTimeout(autoRun,900);      // let the .editor reveal (0.52s) settle before the pass
         }
       },{threshold:0.5});
       io.observe(ed);
