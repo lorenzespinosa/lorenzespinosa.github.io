@@ -1,0 +1,2073 @@
+{
+ "exitCode": 0,
+ "argv": [
+  "--baseline=.planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/red",
+  "--f003-branch=fallback",
+  "--out=.planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/verification-astra"
+ ],
+ "head": "4fe29e35fabcfc75985d93f90b11da2fc36d0b4d",
+ "chrome": "159.0.8154.59",
+ "f003Branch": "fallback",
+ "red": false,
+ "startedAt": "2026-12-16T07:55:01.343Z",
+ "finishedAt": "2026-12-16T07:56:38.687Z",
+ "counts": {
+  "PASS": 119,
+  "RECORDED": 8
+ },
+ "expectFail": [],
+ "provisional": [],
+ "assertions": {
+  "F004.320-200.containment": {
+   "outcome": "PASS",
+   "measured": {
+    "failing": [],
+    "contentLeft": 18,
+    "contentRight": 302,
+    "innerWidth": 320
+   },
+   "threshold": "0.5px",
+   "reason": "",
+   "provisionalEligible": false,
+   "failing": []
+  },
+  "F004.320-200.non-overlap": {
+   "outcome": "PASS",
+   "measured": {
+    "pairs": []
+   },
+   "threshold": "0.5px",
+   "reason": "",
+   "provisionalEligible": false,
+   "pairs": []
+  },
+  "F004.320-200.contact-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "scrollY": 3930,
+    "footer": {
+     "left": 0,
+     "top": -275.140625,
+     "right": 320,
+     "bottom": 567.734375,
+     "width": 320,
+     "height": 842.875
+    },
+    "contacts": [
+     {
+      "label": "LinkedIn",
+      "frags": [
+       {
+        "left": 164,
+        "top": 359.8125,
+        "right": 265.71875,
+        "bottom": 395.8125,
+        "width": 101.71875,
+        "height": 36
+       }
+      ]
+     },
+     {
+      "label": "Email",
+      "frags": [
+       {
+        "left": 18,
+        "top": 403.8125,
+        "right": 85.359375,
+        "bottom": 439.8125,
+        "width": 67.359375,
+        "height": 36
+       }
+      ]
+     }
+    ]
+   },
+   "threshold": "inside 0..innerWidth x 0..innerHeight +-0.5px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F004.320-200.no-hscroll": {
+   "outcome": "PASS",
+   "measured": {
+    "scrollWidth": 320,
+    "innerWidth": 320
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F004.390-200.containment": {
+   "outcome": "PASS",
+   "measured": {
+    "failing": [],
+    "contentLeft": 20.865,
+    "contentRight": 369.135,
+    "innerWidth": 390
+   },
+   "threshold": "0.5px",
+   "reason": "",
+   "provisionalEligible": false,
+   "failing": []
+  },
+  "F004.390-200.non-overlap": {
+   "outcome": "PASS",
+   "measured": {
+    "pairs": []
+   },
+   "threshold": "0.5px",
+   "reason": "",
+   "provisionalEligible": false,
+   "pairs": []
+  },
+  "F004.390-200.contact-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "scrollY": 3140,
+    "footer": {
+     "left": 0,
+     "top": 184.875,
+     "right": 390,
+     "bottom": 843.84375,
+     "width": 390,
+     "height": 658.96875
+    },
+    "contacts": [
+     {
+      "label": "LinkedIn",
+      "frags": [
+       {
+        "left": 199,
+        "top": 635.921875,
+        "right": 300.71875,
+        "bottom": 671.921875,
+        "width": 101.71875,
+        "height": 36
+       }
+      ]
+     },
+     {
+      "label": "Email",
+      "frags": [
+       {
+        "left": 20.859375,
+        "top": 679.921875,
+        "right": 88.21875,
+        "bottom": 715.921875,
+        "width": 67.359375,
+        "height": 36
+       }
+      ]
+     }
+    ]
+   },
+   "threshold": "inside 0..innerWidth x 0..innerHeight +-0.5px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F004.390-200.no-hscroll": {
+   "outcome": "PASS",
+   "measured": {
+    "scrollWidth": 390,
+    "innerWidth": 390
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F004.768-200.containment": {
+   "outcome": "PASS",
+   "measured": {
+    "failing": [],
+    "contentLeft": 38.4,
+    "contentRight": 729.6,
+    "innerWidth": 768
+   },
+   "threshold": "0.5px",
+   "reason": "",
+   "provisionalEligible": false,
+   "failing": []
+  },
+  "F004.768-200.non-overlap": {
+   "outcome": "PASS",
+   "measured": {
+    "pairs": []
+   },
+   "threshold": "0.5px",
+   "reason": "",
+   "provisionalEligible": false,
+   "pairs": []
+  },
+  "F004.768-200.contact-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "scrollY": 2176,
+    "footer": {
+     "left": 0,
+     "top": 467.6875,
+     "right": 768,
+     "bottom": 1024.4375,
+     "width": 768,
+     "height": 556.75
+    },
+    "contacts": [
+     {
+      "label": "LinkedIn",
+      "frags": [
+       {
+        "left": 509.203125,
+        "top": 782.859375,
+        "right": 610.921875,
+        "bottom": 818.859375,
+        "width": 101.71875,
+        "height": 36
+       }
+      ]
+     },
+     {
+      "label": "Email",
+      "frags": [
+       {
+        "left": 38.390625,
+        "top": 854.515625,
+        "right": 105.75,
+        "bottom": 890.515625,
+        "width": 67.359375,
+        "height": 36
+       }
+      ]
+     }
+    ]
+   },
+   "threshold": "inside 0..innerWidth x 0..innerHeight +-0.5px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F004.768-200.no-hscroll": {
+   "outcome": "PASS",
+   "measured": {
+    "scrollWidth": 768,
+    "innerWidth": 768
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F004.1440-200.containment": {
+   "outcome": "PASS",
+   "measured": {
+    "failing": [],
+    "contentLeft": 112,
+    "contentRight": 1328,
+    "innerWidth": 1440
+   },
+   "threshold": "0.5px",
+   "reason": "",
+   "provisionalEligible": false,
+   "failing": []
+  },
+  "F004.1440-200.non-overlap": {
+   "outcome": "PASS",
+   "measured": {
+    "pairs": []
+   },
+   "threshold": "0.5px",
+   "reason": "",
+   "provisionalEligible": false,
+   "pairs": []
+  },
+  "F004.1440-200.contact-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "scrollY": 1570,
+    "footer": {
+     "left": 0,
+     "top": 484.765625,
+     "right": 1440,
+     "bottom": 900.421875,
+     "width": 1440,
+     "height": 415.65625
+    },
+    "contacts": [
+     {
+      "label": "LinkedIn",
+      "frags": [
+       {
+        "left": 1072.65625,
+        "top": 658.84375,
+        "right": 1174.375,
+        "bottom": 694.84375,
+        "width": 101.71875,
+        "height": 36
+       }
+      ]
+     },
+     {
+      "label": "Email",
+      "frags": [
+       {
+        "left": 532,
+        "top": 730.5,
+        "right": 599.359375,
+        "bottom": 766.5,
+        "width": 67.359375,
+        "height": 36
+       }
+      ]
+     }
+    ]
+   },
+   "threshold": "inside 0..innerWidth x 0..innerHeight +-0.5px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F004.1440-200.no-hscroll": {
+   "outcome": "PASS",
+   "measured": {
+    "scrollWidth": 1440,
+    "innerWidth": 1440
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F004-CTRL.390-100.exact": {
+   "outcome": "PASS",
+   "measured": {
+    "diffs": []
+   },
+   "threshold": "0.5px vs RED baseline",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F004-CTRL.768-100.exact": {
+   "outcome": "PASS",
+   "measured": {
+    "diffs": []
+   },
+   "threshold": "0.5px vs RED baseline",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F004-CTRL.1440-100.exact": {
+   "outcome": "PASS",
+   "measured": {
+    "diffs": []
+   },
+   "threshold": "0.5px vs RED baseline",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F002-CTRL.normal-home.replay": {
+   "outcome": "PASS",
+   "measured": {
+    "badgesAfterClick": 0,
+    "end": {
+     "done": 5,
+     "badges": 4,
+     "pulses": 4
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F002-CTRL.normal-index.replay": {
+   "outcome": "PASS",
+   "measured": {
+    "badgesAfterClick": 0,
+    "end": {
+     "done": 5,
+     "badges": 4,
+     "pulses": 4
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F002.reduced-home.first-frame-finished": {
+   "outcome": "PASS",
+   "measured": {
+    "ok": true,
+    "nodesOk": true,
+    "badges": 4,
+    "fallbackIdle": true,
+    "pulses": 0
+   },
+   "threshold": "5 main nodes run+done, 4 badges, fallback idle, 0 pulses",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F002.reduced-home.stable": {
+   "outcome": "PASS",
+   "measured": {
+    "laterEqual": true,
+    "secondEqual": true,
+    "pulses": 0
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F002.reduced-home.matches-normal-end": {
+   "outcome": "PASS",
+   "measured": {
+    "first": "{\"nodes\":{\"trigger\":\"done gnode run trigger\",\"validate\":\"done gnode run\",\"process\":\"done gnode run\",\"deliver\":\"done gnode run\",\"audit\":\"done gnode run\",\"fallback\":\"gnode\"},\"wires\":[\"run wire\",\"run wire\",\"run wire\",\"run wire\",\"err wire\"],\"badges\":[\"itembadge show\",\"itembadge show\",\"itembadge show\",\"itembadge show\",\"errlabel\"]}",
+    "normalEnd": "{\"nodes\":{\"trigger\":\"done gnode run trigger\",\"validate\":\"done gnode run\",\"process\":\"done gnode run\",\"deliver\":\"done gnode run\",\"audit\":\"done gnode run\",\"fallback\":\"gnode\"},\"wires\":[\"run wire\",\"run wire\",\"run wire\",\"run wire\",\"err wire\"],\"badges\":[\"itembadge show\",\"itembadge show\",\"itembadge show\",\"itembadge show\",\"errlabel\"]}"
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F002.reduced-index.first-frame-finished": {
+   "outcome": "PASS",
+   "measured": {
+    "ok": true,
+    "nodesOk": true,
+    "badges": 4,
+    "fallbackIdle": true,
+    "pulses": 0
+   },
+   "threshold": "5 main nodes run+done, 4 badges, fallback idle, 0 pulses",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F002.reduced-index.stable": {
+   "outcome": "PASS",
+   "measured": {
+    "laterEqual": true,
+    "secondEqual": true,
+    "pulses": 0
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F002.reduced-index.matches-normal-end": {
+   "outcome": "PASS",
+   "measured": {
+    "first": "{\"nodes\":{\"trigger\":\"done gnode run trigger\",\"validate\":\"done gnode run\",\"process\":\"done gnode run\",\"deliver\":\"done gnode run\",\"audit\":\"done gnode run\",\"fallback\":\"gnode\"},\"wires\":[\"run wire\",\"run wire\",\"run wire\",\"run wire\",\"err wire\"],\"badges\":[\"itembadge show\",\"itembadge show\",\"itembadge show\",\"itembadge show\",\"errlabel\"]}",
+    "normalEnd": "{\"nodes\":{\"trigger\":\"done gnode run trigger\",\"validate\":\"done gnode run\",\"process\":\"done gnode run\",\"deliver\":\"done gnode run\",\"audit\":\"done gnode run\",\"fallback\":\"gnode\"},\"wires\":[\"run wire\",\"run wire\",\"run wire\",\"run wire\",\"err wire\"],\"badges\":[\"itembadge show\",\"itembadge show\",\"itembadge show\",\"itembadge show\",\"errlabel\"]}"
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F002-LIVE.home.queued-timer-suppressed": {
+   "outcome": "PASS",
+   "measured": {
+    "timer": {
+     "delay": 600,
+     "at": 1860.5,
+     "name": "autoRun"
+    },
+    "switchAt": 1868.2,
+    "touched": [],
+    "badges": 0,
+    "pulses": 0
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F002-LIVE.home.click-finished": {
+   "outcome": "PASS",
+   "measured": {
+    "ok": true,
+    "nodesOk": true,
+    "badges": 4,
+    "fallbackIdle": true,
+    "pulses": 0
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-cpu5.premount-displaced": {
+   "outcome": "PASS",
+   "measured": {
+    "displaced": [],
+    "classes": {
+     "#supporting": "hidden-pending",
+     "#studies": "hidden-pending",
+     ".study.frame": "hidden-pending",
+     ".site-footer": "hidden-pending",
+     ".index-grid a[0]": "hidden-pending",
+     ".index-grid a[1]": "hidden-pending",
+     ".index-grid a[2]": "hidden-pending"
+    },
+    "supporting": {
+     "cls": "hidden-pending",
+     "top": 188.21875
+    }
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-cpu5.settled-usable": {
+   "outcome": "PASS",
+   "measured": {
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "desk": true,
+    "beginClickable": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-reduced.premount-displaced": {
+   "outcome": "PASS",
+   "measured": {
+    "displaced": [],
+    "classes": {
+     "#supporting": "hidden-pending",
+     "#studies": "hidden-pending",
+     ".study.frame": "hidden-pending",
+     ".site-footer": "hidden-pending",
+     ".index-grid a[0]": "hidden-pending",
+     ".index-grid a[1]": "hidden-pending",
+     ".index-grid a[2]": "hidden-pending"
+    },
+    "supporting": {
+     "cls": "hidden-pending",
+     "top": 188.21875
+    }
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-reduced.settled-usable": {
+   "outcome": "PASS",
+   "measured": {
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "desk": true,
+    "beginClickable": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-390.premount-displaced": {
+   "outcome": "PASS",
+   "measured": {
+    "displaced": [],
+    "classes": {
+     "#supporting": "hidden-pending",
+     "#studies": "hidden-pending",
+     ".study.frame": "hidden-pending",
+     ".site-footer": "hidden-pending",
+     ".index-grid a[0]": "hidden-pending",
+     ".index-grid a[1]": "hidden-pending",
+     ".index-grid a[2]": "hidden-pending"
+    },
+    "supporting": {
+     "cls": "hidden-pending",
+     "top": 178.03125
+    }
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-390.settled-usable": {
+   "outcome": "PASS",
+   "measured": {
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "desk": true,
+    "beginClickable": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-768.premount-displaced": {
+   "outcome": "PASS",
+   "measured": {
+    "displaced": [],
+    "classes": {
+     "#supporting": "hidden-pending",
+     "#studies": "hidden-pending",
+     ".study.frame": "hidden-pending",
+     ".site-footer": "hidden-pending",
+     ".index-grid a[0]": "hidden-pending",
+     ".index-grid a[1]": "hidden-pending",
+     ".index-grid a[2]": "hidden-pending"
+    },
+    "supporting": {
+     "cls": "hidden-pending",
+     "top": 177.140625
+    }
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-768.settled-usable": {
+   "outcome": "PASS",
+   "measured": {
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "desk": true,
+    "beginClickable": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-root200.premount-displaced": {
+   "outcome": "PASS",
+   "measured": {
+    "displaced": [],
+    "classes": {
+     "#supporting": "hidden-pending",
+     "#studies": "hidden-pending",
+     ".study.frame": "hidden-pending",
+     ".site-footer": "hidden-pending",
+     ".index-grid a[0]": "hidden-pending",
+     ".index-grid a[1]": "hidden-pending",
+     ".index-grid a[2]": "hidden-pending"
+    },
+    "supporting": {
+     "cls": "hidden-pending",
+     "top": 362.71875
+    }
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-root200.settled-usable": {
+   "outcome": "PASS",
+   "measured": {
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "desk": true,
+    "beginClickable": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001.held-1366-cpu5.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0.000488,
+    "fullCls": 0.000488,
+    "entries": [
+     {
+      "t": 195.3,
+      "v": 0.000488,
+      "src": [
+       "DIV.nav-links",
+       "P.lede"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": true
+  },
+  "F001.held-1366-reduced.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0.000488,
+    "fullCls": 0.000488,
+    "entries": [
+     {
+      "t": 91.1,
+      "v": 0.000488,
+      "src": [
+       "DIV.nav-links",
+       "P.lede"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": true
+  },
+  "F001.held-390.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0.000282,
+    "fullCls": 0.000282,
+    "entries": [
+     {
+      "t": 110.7,
+      "v": 0.000282,
+      "src": [
+       "#text"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": true
+  },
+  "F001.held-768.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0,
+    "fullCls": 0.000197,
+    "entries": []
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": true
+  },
+  "F001.held-1366-root200.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0.001366,
+    "fullCls": 0.001366,
+    "entries": [
+     {
+      "t": 37.3,
+      "v": 0.001366,
+      "src": [
+       "#text",
+       "P.lede",
+       "DIV.nav-links",
+       "#text"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": true
+  },
+  "F001.natural-1366-cpu5-r1.premount-displaced": {
+   "outcome": "RECORDED",
+   "measured": {
+    "displaced": [],
+    "classes": {
+     "#supporting": "painted-in-viewport",
+     "#studies": "offscreen",
+     ".study.frame": "painted-in-viewport",
+     ".site-footer": "offscreen",
+     ".index-grid a[0]": "offscreen",
+     ".index-grid a[1]": "offscreen",
+     ".index-grid a[2]": "offscreen"
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001.natural-1366-cpu5-r1.cls": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cls": 0.00032
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001.natural-1366-cpu5-r2.premount-displaced": {
+   "outcome": "RECORDED",
+   "measured": {
+    "displaced": [],
+    "classes": {
+     "#supporting": "painted-in-viewport",
+     "#studies": "offscreen",
+     ".study.frame": "painted-in-viewport",
+     ".site-footer": "offscreen",
+     ".index-grid a[0]": "offscreen",
+     ".index-grid a[1]": "offscreen",
+     ".index-grid a[2]": "offscreen"
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001.natural-1366-cpu5-r2.cls": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cls": 0.000915
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001.natural-1366-cpu5-r3.premount-displaced": {
+   "outcome": "RECORDED",
+   "measured": {
+    "displaced": [],
+    "classes": {
+     "#supporting": "painted-in-viewport",
+     "#studies": "offscreen",
+     ".study.frame": "painted-in-viewport",
+     ".site-footer": "offscreen",
+     ".index-grid a[0]": "offscreen",
+     ".index-grid a[1]": "offscreen",
+     ".index-grid a[2]": "offscreen"
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001.natural-1366-cpu5-r3.cls": {
+   "outcome": "RECORDED",
+   "measured": {
+    "cls": 0.000915
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false,
+   "wouldBe": "PASS"
+  },
+  "F001-HASH.held-1366-studies.focus-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "active": true,
+    "activeDesc": "ASIDE#studies",
+    "chainVisible": true,
+    "chain": [
+     {
+      "n": "ASIDE#studies",
+      "v": "visible"
+     },
+     {
+      "n": "DIV.supporting-body",
+      "v": "visible"
+     },
+     {
+      "n": "DETAILS#supporting.supporting",
+      "v": "visible"
+     },
+     {
+      "n": "MAIN#main.wrap.walkthrough-wrap",
+      "v": "visible"
+     },
+     {
+      "n": "BODY.coral.shift",
+      "v": "visible"
+     },
+     {
+      "n": "HTML.theme-transition",
+      "v": "visible"
+     }
+    ],
+    "supportingOpen": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-HASH.held-1366-queue.focus-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "active": true,
+    "activeDesc": "SECTION#queue-ticket.examples",
+    "chainVisible": true,
+    "chain": [
+     {
+      "n": "SECTION#queue-ticket.examples",
+      "v": "visible"
+     },
+     {
+      "n": "DIV#desk.desk",
+      "v": "visible"
+     },
+     {
+      "n": "MAIN#main.wrap.walkthrough-wrap",
+      "v": "visible"
+     },
+     {
+      "n": "BODY.coral.shift",
+      "v": "visible"
+     },
+     {
+      "n": "HTML.theme-transition",
+      "v": "visible"
+     }
+    ],
+    "supportingOpen": false
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.engine-missing.recovered": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.engine-missing.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0.000488
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.engine-throws.recovered": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.engine-throws.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.reserve-throws.recovered": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.reserve-throws.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.reserve-throws-queue.recovered": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.reserve-throws-queue.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-LATE.held-4500.late-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": "late",
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-LATE.held-4500.no-insert": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "entriesAfterRelease": 0
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-LATE.held-4500.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0.000488
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-RESIZE.1366.cold-excludes-resize": {
+   "outcome": "PASS",
+   "measured": {
+    "coldCls": 0,
+    "postLoadResize": 0.155917
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-RESIZE.1366.desk-visible": {
+   "outcome": "PASS",
+   "measured": {
+    "deskShown": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-RESIZE.1366.begin-clickable": {
+   "outcome": "PASS",
+   "measured": {
+    "beginOk": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-RESIZE.1366.postLoadResize": {
+   "outcome": "RECORDED",
+   "measured": {
+    "postLoadResize": 0.155917,
+    "minHeightBefore": "497px",
+    "minHeightAfter": "497px"
+   },
+   "threshold": null,
+   "reason": "diagnostic only",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.begin-route": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.approve-completion": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.next-subject": {
+   "outcome": "PASS",
+   "measured": {
+    "before": "Folder access",
+    "after": "New starter"
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.reset-step1": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.supporting-opens": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.1366.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "deskDisplay": "none",
+    "noscript": {
+     "text": "Enable JavaScript to route a sample request offline, or read the case studies below.",
+     "shown": true
+    },
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "pending": false
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.begin-route": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.approve-completion": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.next-subject": {
+   "outcome": "PASS",
+   "measured": {
+    "before": "Folder access",
+    "after": "New starter"
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.reset-step1": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.supporting-opens": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-CTRL.390.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "deskDisplay": "none",
+    "noscript": {
+     "text": "Enable JavaScript to route a sample request offline, or read the case studies below.",
+     "shown": true
+    },
+    "supporting": true,
+    "study": true,
+    "footer": true,
+    "pending": false
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-768.question-painted": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": "painted-in-viewport",
+    "rect": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    },
+    "options": 7,
+    "optionsInViewport": 7,
+    "body": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-768.next-stable": {
+   "outcome": "PASS",
+   "measured": {
+    "checkpointTop": 959.640625,
+    "settledTop": 959.640625,
+    "worstDelta": 0,
+    "samples": 51
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-768.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0,
+    "fullCls": 0,
+    "entries": []
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-390.question-painted": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": "painted-in-viewport",
+    "rect": {
+     "left": 20.859375,
+     "top": 467.765625,
+     "right": 369.140625,
+     "bottom": 945.671875,
+     "width": 348.28125,
+     "height": 477.90625,
+     "docTop": 467.765625,
+     "docLeft": 20.859375
+    },
+    "options": 7,
+    "optionsInViewport": 6,
+    "body": {
+     "left": 20.859375,
+     "top": 467.765625,
+     "right": 369.140625,
+     "bottom": 945.671875,
+     "width": 348.28125,
+     "height": 477.90625,
+     "docTop": 467.765625,
+     "docLeft": 20.859375
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-390.next-stable": {
+   "outcome": "PASS",
+   "measured": {
+    "checkpointTop": 978.671875,
+    "settledTop": 978.671875,
+    "worstDelta": 0,
+    "samples": 34
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-390.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0,
+    "fullCls": 0,
+    "entries": []
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-1366.question-painted": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": "painted-in-viewport",
+    "rect": {
+     "left": 645.421875,
+     "top": 201.09375,
+     "right": 1294.703125,
+     "bottom": 684.78125,
+     "width": 649.28125,
+     "height": 483.6875,
+     "docTop": 201.09375,
+     "docLeft": 645.421875
+    },
+    "options": 7,
+    "optionsInViewport": 7,
+    "body": {
+     "left": 645.421875,
+     "top": 201.09375,
+     "right": 1294.703125,
+     "bottom": 684.78125,
+     "width": 649.28125,
+     "height": 483.6875,
+     "docTop": 201.09375,
+     "docLeft": 645.421875
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-1366.next-stable": {
+   "outcome": "PASS",
+   "measured": {
+    "checkpointTop": 725.78125,
+    "settledTop": 725.78125,
+    "worstDelta": 0,
+    "samples": 56
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-1366.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0,
+    "fullCls": 0,
+    "entries": []
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-768-root200.question-painted": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": "painted-in-viewport",
+    "rect": {
+     "left": 38.390625,
+     "top": 541.234375,
+     "right": 729.609375,
+     "bottom": 1409.078125,
+     "width": 691.21875,
+     "height": 867.84375,
+     "docTop": 541.234375,
+     "docLeft": 38.390625
+    },
+    "options": 7,
+    "optionsInViewport": 4,
+    "body": {
+     "left": 38.390625,
+     "top": 541.234375,
+     "right": 729.609375,
+     "bottom": 1409.078125,
+     "width": 691.21875,
+     "height": 867.84375,
+     "docTop": 541.234375,
+     "docLeft": 38.390625
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-768-root200.next-stable": {
+   "outcome": "PASS",
+   "measured": {
+    "checkpointTop": 1450.078125,
+    "settledTop": 1450.078125,
+    "worstDelta": 0,
+    "samples": 41
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.held-768-root200.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0.000059,
+    "fullCls": 0.000059,
+    "entries": [
+     {
+      "t": 92.4,
+      "v": 0.000059,
+      "src": [
+       "DIV.nav-links"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.natural-768-r1.question-painted": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": "painted-in-viewport",
+    "rect": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    },
+    "options": 7,
+    "optionsInViewport": 7,
+    "body": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.natural-768-r1.next-stable": {
+   "outcome": "PASS",
+   "measured": {
+    "checkpointTop": 959.640625,
+    "settledTop": 959.640625,
+    "worstDelta": 0,
+    "samples": 16
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.natural-768-r1.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0.000059,
+    "fullCls": 0.000059,
+    "entries": [
+     {
+      "t": 68.3,
+      "v": 0.000059,
+      "src": [
+       "DIV.nav-links"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.natural-768-r2.question-painted": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": "painted-in-viewport",
+    "rect": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    },
+    "options": 7,
+    "optionsInViewport": 7,
+    "body": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.natural-768-r2.next-stable": {
+   "outcome": "PASS",
+   "measured": {
+    "checkpointTop": 959.640625,
+    "settledTop": 959.640625,
+    "worstDelta": 0,
+    "samples": 17
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.natural-768-r2.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0,
+    "fullCls": 0,
+    "entries": []
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.natural-768-r3.question-painted": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": "painted-in-viewport",
+    "rect": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    },
+    "options": 7,
+    "optionsInViewport": 7,
+    "body": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.natural-768-r3.next-stable": {
+   "outcome": "PASS",
+   "measured": {
+    "checkpointTop": 959.640625,
+    "settledTop": 959.640625,
+    "worstDelta": 0,
+    "samples": 16
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001.natural-768-r3.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0.000059,
+    "fullCls": 0.000059,
+    "entries": [
+     {
+      "t": 79.9,
+      "v": 0.000059,
+      "src": [
+       "DIV.nav-links"
+      ]
+     }
+    ]
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-PREINIT.held-768.inert": {
+   "outcome": "PASS",
+   "measured": {
+    "checked": 0,
+    "activeInBody": false,
+    "focusMoved": false,
+    "activeAfter": "BODY.coral.assessment.assessment-page",
+    "nextDisabled": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-PREINIT.held-768.post-init-choice": {
+   "outcome": "PASS",
+   "measured": {
+    "checked": true,
+    "nextDisabled": false
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.normal.choice-enables-next": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.normal.next-q2": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 2 of 11",
+    "back": false,
+    "legendFocused": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.normal.back-q1": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 1 of 11",
+    "checked": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.normal.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "message": true,
+    "mailShown": true,
+    "qDisplayed": 0,
+    "fixed": {
+     "count": {
+      "text": "Question 1 of 11",
+      "left": 62.390625,
+      "top": 387.734375,
+      "width": 643.21875,
+      "height": 21
+     },
+     "bar": {
+      "left": 62.390625,
+      "top": 420.734375,
+      "width": 643.21875,
+      "height": 4
+     },
+     "next": {
+      "disabled": true,
+      "text": "Next",
+      "left": 593.609375,
+      "top": 562.734375,
+      "width": 112,
+      "height": 48
+     },
+     "back": {
+      "hidden": true,
+      "display": "none"
+     }
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.reduced.choice-enables-next": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.reduced.next-q2": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 2 of 11",
+    "back": false,
+    "legendFocused": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.reduced.back-q1": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 1 of 11",
+    "checked": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.768.reduced.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "message": true,
+    "mailShown": true,
+    "qDisplayed": 0,
+    "fixed": {
+     "count": {
+      "text": "Question 1 of 11",
+      "left": 62.390625,
+      "top": 387.734375,
+      "width": 643.21875,
+      "height": 21
+     },
+     "bar": {
+      "left": 62.390625,
+      "top": 420.734375,
+      "width": 643.21875,
+      "height": 4
+     },
+     "next": {
+      "disabled": true,
+      "text": "Next",
+      "left": 593.609375,
+      "top": 562.734375,
+      "width": 112,
+      "height": 48
+     },
+     "back": {
+      "hidden": true,
+      "display": "none"
+     }
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.normal.choice-enables-next": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.normal.next-q2": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 2 of 11",
+    "back": false,
+    "legendFocused": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.normal.back-q1": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 1 of 11",
+    "checked": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.normal.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "message": true,
+    "mailShown": true,
+    "qDisplayed": 0,
+    "fixed": {
+     "count": {
+      "text": "Question 1 of 11",
+      "left": 36.859375,
+      "top": 414.765625,
+      "width": 316.28125,
+      "height": 21
+     },
+     "bar": {
+      "left": 36.859375,
+      "top": 447.765625,
+      "width": 316.28125,
+      "height": 4
+     },
+     "next": {
+      "disabled": true,
+      "text": "Next",
+      "left": 241.140625,
+      "top": 635.765625,
+      "width": 112,
+      "height": 48
+     },
+     "back": {
+      "hidden": true,
+      "display": "none"
+     }
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.reduced.choice-enables-next": {
+   "outcome": "PASS",
+   "measured": null,
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.reduced.next-q2": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 2 of 11",
+    "back": false,
+    "legendFocused": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.reduced.back-q1": {
+   "outcome": "PASS",
+   "measured": {
+    "count": "Question 1 of 11",
+    "checked": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-CTRL.390.reduced.nojs": {
+   "outcome": "PASS",
+   "measured": {
+    "message": true,
+    "mailShown": true,
+    "qDisplayed": 0,
+    "fixed": {
+     "count": {
+      "text": "Question 1 of 11",
+      "left": 36.859375,
+      "top": 414.765625,
+      "width": 316.28125,
+      "height": 21
+     },
+     "bar": {
+      "left": 36.859375,
+      "top": 447.765625,
+      "width": 316.28125,
+      "height": 4
+     },
+     "next": {
+      "disabled": true,
+      "text": "Next",
+      "left": 241.140625,
+      "top": 635.765625,
+      "width": 112,
+      "height": 48
+     },
+     "back": {
+      "hidden": true,
+      "display": "none"
+     }
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003.held-face0.main-stable": {
+   "outcome": "PASS",
+   "measured": {
+    "checkpoint": 613.921875,
+    "settled": 613.921875,
+    "move": 0
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003.held-face0.lineboxes-stable": {
+   "outcome": "PASS",
+   "measured": {
+    "checkpoint": [
+     {
+      "top": 185.96875,
+      "height": 83,
+      "left": 71.296875,
+      "right": 638.15625
+     },
+     {
+      "top": 255.96875,
+      "height": 83,
+      "left": 71.296875,
+      "right": 691.65625
+     },
+     {
+      "top": 325.96875,
+      "height": 83,
+      "left": 71.296875,
+      "right": 695.171875
+     }
+    ],
+    "settled": [
+     {
+      "top": 186.96875,
+      "height": 82,
+      "left": 71.296875,
+      "right": 633.4375
+     },
+     {
+      "top": 256.96875,
+      "height": 82,
+      "left": 71.296875,
+      "right": 689.296875
+     },
+     {
+      "top": 326.96875,
+      "height": 82,
+      "left": 71.296875,
+      "right": 689.71875
+     }
+    ]
+   },
+   "threshold": "1px",
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003.held-face0.face0-shift": {
+   "outcome": "PASS",
+   "measured": {
+    "face0Sum": 0,
+    "face0End": 1245.7,
+    "entries": []
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003.held-face0.fallback-used": {
+   "outcome": "PASS",
+   "measured": {
+    "familyName": "Arial",
+    "isCustomFont": false
+   },
+   "threshold": null,
+   "reason": "checkpoint font Arial",
+   "provisionalEligible": false
+  },
+  "F003.held-face0.primary-settled": {
+   "outcome": "PASS",
+   "measured": {
+    "familyName": "Bricolage Grotesque 96pt ExtraBold",
+    "isCustomFont": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003.held-face0.full-cls": {
+   "outcome": "RECORDED",
+   "measured": {
+    "fullCls": 0.000484,
+    "postFcpCls": 0,
+    "preCheckpoint": 0.000484,
+    "face0": 0,
+    "otherPost": 0
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-CTRL.1366.settled": {
+   "outcome": "PASS",
+   "measured": {
+    "font": "Bricolage Grotesque 96pt ExtraBold",
+    "lines": 3,
+    "mainTop": 613.921875,
+    "sha": "7c0c80a0182cf14519ede0dc6a37245a6e7a7d85f39b180d6adc60da176971e8"
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-CTRL.390.settled": {
+   "outcome": "PASS",
+   "measured": {
+    "font": "Bricolage Grotesque 96pt ExtraBold",
+    "lines": 4,
+    "mainTop": 679.4375,
+    "sha": "7c0c80a0182cf14519ede0dc6a37245a6e7a7d85f39b180d6adc60da176971e8"
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F003-CTRL.other-pages.no-regress": {
+   "outcome": "PASS",
+   "measured": {
+    "/projects/": {
+     "postCheckpointCls": 0.011938,
+     "lines": 1,
+     "held": {
+      "hit": true,
+      "heldMs": 1200
+     }
+    },
+    "/shift-desk/": {
+     "postCheckpointCls": 0.000213,
+     "lines": 1,
+     "held": {
+      "hit": true,
+      "heldMs": 1201
+     }
+    },
+    "/automation-assessment/": {
+     "postCheckpointCls": 0,
+     "lines": 3,
+     "held": {
+      "hit": true,
+      "heldMs": 1201
+     }
+    },
+    "/law-firm-automation/": {
+     "postCheckpointCls": 0.000136,
+     "lines": 2,
+     "held": {
+      "hit": true,
+      "heldMs": 1200
+     }
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  }
+ }
+}

@@ -1,0 +1,304 @@
+{
+ "check": "F001-FAIL",
+ "samples": {
+  "engine-missing": {
+   "at500": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "timing": {
+    "dcl": 28.299999952316284,
+    "at": 542.2999999523163,
+    "patch": null
+   },
+   "errors": [],
+   "shifts": {
+    "ls": [
+     {
+      "startTime": 97.5,
+      "value": 0.0004882901470814425,
+      "hadRecentInput": false,
+      "sources": [
+       {
+        "node": "DIV.nav-links",
+        "chain": [
+         "DIV.nav-links",
+         "DIV.nav-in",
+         "NAV#nav.site-nav.portfolio-home",
+         "BODY.coral.shift",
+         "HTML.theme-transition"
+        ],
+        "prev": {
+         "x": 669.046875,
+         "y": 12,
+         "width": 625.65625,
+         "height": 44
+        },
+        "curr": {
+         "x": 684.140625,
+         "y": 12,
+         "width": 610.5625,
+         "height": 44
+        }
+       },
+       {
+        "node": "P.lede",
+        "chain": [
+         "P.lede",
+         "HEADER.intro",
+         "MAIN#main.wrap.walkthrough-wrap",
+         "BODY.coral.shift",
+         "HTML.theme-transition"
+        ],
+        "prev": {
+         "x": 458.703125,
+         "y": 109.171875,
+         "width": 380.40625,
+         "height": 48.59375
+        },
+        "curr": {
+         "x": 454.875,
+         "y": 109.171875,
+         "width": 383.03125,
+         "height": 48.59375
+        }
+       }
+      ]
+     }
+    ],
+    "fontsReadyAt": 34.200000047683716,
+    "lsError": null,
+    "fcp": 32,
+    "now": 1258.2999999523163
+   }
+  },
+  "engine-throws": {
+   "at500": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "timing": {
+    "dcl": 25.59999990463257,
+    "at": 534.9000000953674,
+    "patch": null
+   },
+   "errors": [
+    "audit-injected"
+   ],
+   "shifts": {
+    "ls": [],
+    "fontsReadyAt": 30.90000009536743,
+    "lsError": null,
+    "fcp": 92,
+    "now": 1274.7999999523163
+   }
+  },
+  "reserve-throws": {
+   "at500": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "timing": {
+    "dcl": 25.100000143051147,
+    "at": 543.1000001430511,
+    "patch": {
+     "fired": true,
+     "deskHidden": false
+    }
+   },
+   "errors": [
+    "audit-injected-reserve"
+   ],
+   "shifts": {
+    "ls": [],
+    "fontsReadyAt": 30.5,
+    "lsError": null,
+    "fcp": 100,
+    "now": 1211.5
+   }
+  },
+  "reserve-throws-queue": {
+   "at500": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "timing": {
+    "dcl": 26.899999856948853,
+    "at": 536.8999998569489,
+    "patch": {
+     "fired": true,
+     "deskHidden": false
+    }
+   },
+   "errors": [
+    "audit-injected-reserve"
+   ],
+   "shifts": {
+    "ls": [],
+    "fontsReadyAt": 32.09999990463257,
+    "lsError": null,
+    "fcp": 112,
+    "now": 1263.6999998092651
+   }
+  }
+ },
+ "assertions": {
+  "F001-FAIL.engine-missing.recovered": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.engine-missing.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0.000488
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.engine-throws.recovered": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.engine-throws.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.reserve-throws.recovered": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.reserve-throws.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.reserve-throws-queue.recovered": {
+   "outcome": "PASS",
+   "measured": {
+    "deskHidden": true,
+    "queueHidden": true,
+    "minHeight": "",
+    "clones": 0,
+    "pending": false,
+    "late": null,
+    "shown": {
+     "supporting": true,
+     "study": true,
+     "footer": true,
+     "desk": false
+    }
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "F001-FAIL.reserve-throws-queue.cls": {
+   "outcome": "PASS",
+   "measured": {
+    "cls": 0
+   },
+   "threshold": 0.01,
+   "reason": "",
+   "provisionalEligible": false
+  }
+ },
+ "baseline": {}
+}

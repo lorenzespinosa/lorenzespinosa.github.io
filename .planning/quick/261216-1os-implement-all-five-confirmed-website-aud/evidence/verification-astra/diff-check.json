@@ -1,0 +1,22 @@
+{
+  "command": "git diff --check 065c8965d5c52bda625d163faf87484a15359946..4fe29e35fabcfc75985d93f90b11da2fc36d0b4d",
+  "result": {
+    "output": ".planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/red/node-task2.log:105: trailing whitespace.\n+  \n.planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/red/node-task2.log:109: trailing whitespace.\n+  \n.planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/red/node-task2.log:128: trailing whitespace.\n+  \n.planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/red/node-task2.log:299: trailing whitespace.\n+  \n.planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/red/node-task2.log:318: trailing whitespace.\n+  \n.planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/red/node-task2.log:320: trailing whitespace.\n+  \n.planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/red/node-task2.log:357: trailing whitespace.\n+  \n.planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/red/node-task2.log:359: trailing whitespace.\n+  \n.planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/red/node-task2.log:378: trailing whitespace.\n+  \n.planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/red/node-task2.log:380: trailing whitespace.\n+  \n.planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/red/node-task2.log:399: trailing whitespace.\n+  \n.planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence/red/node-task2.log:401: trailing whitespace.\n+",
+    "exit_code": 2,
+    "error": null
+  },
+  "whitespaceLines": [
+    105,
+    109,
+    128,
+    299,
+    318,
+    320,
+    357,
+    359,
+    378,
+    380,
+    399,
+    401
+  ]
+}

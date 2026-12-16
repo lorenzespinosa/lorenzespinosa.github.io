@@ -1,0 +1,148 @@
+{
+ "check": "A001-PREINIT",
+ "samples": {
+  "run": {
+   "pre": {
+    "checked": 0,
+    "activeInBody": false,
+    "focusMoved": false,
+    "activeAfter": "BODY.coral.assessment.assessment-page",
+    "nextDisabled": true
+   },
+   "post": {
+    "checked": true,
+    "nextDisabled": false
+   },
+   "m": {
+    "next": {
+     "disabled": true,
+     "text": "Next",
+     "top": 959.640625
+    },
+    "count": {
+     "left": 62.390625,
+     "top": 387.734375,
+     "right": 705.609375,
+     "bottom": 408.734375,
+     "width": 643.21875,
+     "height": 21,
+     "docTop": 387.734375,
+     "docLeft": 62.390625,
+     "inViewport": true,
+     "text": "Question 1 of 11"
+    },
+    "body": {
+     "left": 38.390625,
+     "top": 440.734375,
+     "right": 729.609375,
+     "bottom": 918.640625,
+     "width": 691.21875,
+     "height": 477.90625,
+     "docTop": 440.734375,
+     "docLeft": 38.390625
+    },
+    "q": {
+     "cls": "painted-in-viewport",
+     "rect": {
+      "left": 38.390625,
+      "top": 440.734375,
+      "right": 729.609375,
+      "bottom": 918.640625,
+      "width": 691.21875,
+      "height": 477.90625,
+      "docTop": 440.734375,
+      "docLeft": 38.390625
+     },
+     "inViewport": true,
+     "ownIntersects": true
+    },
+    "options": 7,
+    "optionsInViewport": 7,
+    "optionRects": [
+     {
+      "left": 62.390625,
+      "top": 482.640625,
+      "right": 705.609375,
+      "bottom": 534.640625,
+      "width": 643.21875,
+      "height": 52
+     },
+     {
+      "left": 62.390625,
+      "top": 546.640625,
+      "right": 705.609375,
+      "bottom": 598.640625,
+      "width": 643.21875,
+      "height": 52
+     },
+     {
+      "left": 62.390625,
+      "top": 610.640625,
+      "right": 705.609375,
+      "bottom": 662.640625,
+      "width": 643.21875,
+      "height": 52
+     },
+     {
+      "left": 62.390625,
+      "top": 674.640625,
+      "right": 705.609375,
+      "bottom": 726.640625,
+      "width": 643.21875,
+      "height": 52
+     },
+     {
+      "left": 62.390625,
+      "top": 738.640625,
+      "right": 705.609375,
+      "bottom": 790.640625,
+      "width": 643.21875,
+      "height": 52
+     },
+     {
+      "left": 62.390625,
+      "top": 802.640625,
+      "right": 705.609375,
+      "bottom": 854.640625,
+      "width": 643.21875,
+      "height": 52
+     },
+     {
+      "left": 62.390625,
+      "top": 866.640625,
+      "right": 705.609375,
+      "bottom": 918.640625,
+      "width": 643.21875,
+      "height": 52
+     }
+    ]
+   }
+  }
+ },
+ "assertions": {
+  "A001-PREINIT.held-768.inert": {
+   "outcome": "PASS",
+   "measured": {
+    "checked": 0,
+    "activeInBody": false,
+    "focusMoved": false,
+    "activeAfter": "BODY.coral.assessment.assessment-page",
+    "nextDisabled": true
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  },
+  "A001-PREINIT.held-768.post-init-choice": {
+   "outcome": "PASS",
+   "measured": {
+    "checked": true,
+    "nextDisabled": false
+   },
+   "threshold": null,
+   "reason": "",
+   "provisionalEligible": false
+  }
+ },
+ "baseline": {}
+}
