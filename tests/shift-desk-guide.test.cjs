@@ -76,7 +76,7 @@ function fakeDocument() {
   return document
 }
 
-function loadDesk(document = null) {
+function loadDesk(document = null, {hash = ''} = {}) {
   const browser = {OperationsFixtures: {}, structuredClone}
   vm.createContext(browser)
   vm.runInContext(source('const train = ['), browser)
@@ -95,7 +95,7 @@ function loadDesk(document = null) {
       throw Error(`Unexpected require: ${id}`)
     },
     matchMedia: () => ({matches: true}),
-    location: {hash: ''}
+    location: {hash}
   }
   vm.createContext(sandbox)
   const deskSource = source('function createDesk').replace(
@@ -249,6 +249,133 @@ test('core fixtures still support approval, checklists, safe retry and manual se
   review.select('Identity')
   review.approve()
   assert.equal(review.view().ticket.status, 'completed')
+})
+
+// F-001: support content stays hidden (visibility only) until the desk commits its reserved height.
+function recordingRoot(log) {
+  const classes = new Set()
+  return {
+    dataset: {},
+    classList: {
+      add(name) { classes.add(name); log.push(`add:${name}`) },
+      remove(name) { classes.delete(name); log.push(`remove:${name}`) },
+      contains: name => classes.has(name)
+    },
+    has: name => classes.has(name)
+  }
+}
+
+function pendingMount({hash = '', late = false, throwOnReserve = false} = {}) {
+  const log = []
+  const document = fakeDocument()
+  const element = recordingRoot(log)
+  element.classList.add('desk-pending')
+  if (late) element.dataset.desk = 'late'
+  document.documentElement = element
+  const desk = document.getElementById('desk')
+  let hidden = true
+  Object.defineProperty(desk, 'hidden', {get: () => hidden, set(value) { hidden = value; log.push(`desk.hidden=${value}`) }})
+  // reserveHeight() first reads the live scope, which is #desk in the fake DOM (no closest)
+  desk.getBoundingClientRect = () => {
+    log.push('desk.rect')
+    if (throwOnReserve && desk.hidden === false) throw new Error('audit-injected-reserve')
+    return {width: 0, height: 0, bottom: 0}
+  }
+  const card = document.getElementById('ticket-detail')
+  card.getBoundingClientRect = () => { log.push('ticket-detail.rect'); return {width: 0, height: 0, bottom: 0} }
+  const supporting = document.getElementById('supporting')
+  let open = false
+  Object.defineProperty(supporting, 'open', {get: () => open, set(value) { open = value; log.push(`supporting.open=${value}`) }})
+  const {createDesk, mountDesk} = loadDesk(document, {hash})
+  let error = null
+  try { mountDesk(createDesk(), document) } catch (caught) { error = caught }
+  return {log, error, element, get: id => document.getElementById(id)}
+}
+
+test('head script gates support content with a bounded, idempotent release', () => {
+  const head = scripts[0]
+  assert.match(head, /desk-pending/)
+  assert.match(html, /\.desk-pending #desk ~ \*,\.desk-pending \.site-footer\{visibility:hidden\}/)
+  assert.doesNotMatch(html, /\.desk-pending[^{]*\{[^}]*display:\s*none/)
+  const run = () => {
+    const log = []
+    const timers = []
+    const listeners = []
+    const element = recordingRoot(log)
+    const sandbox = {
+      document: {documentElement: element, addEventListener: (type, fn, options) => listeners.push({type, fn, options})},
+      localStorage: {getItem: () => null},
+      matchMedia: () => ({matches: false}),
+      setTimeout: (fn, delay) => { timers.push({fn, delay, cleared: false}); return timers.length },
+      clearTimeout: id => { if (timers[id - 1]) timers[id - 1].cleared = true }
+    }
+    vm.createContext(sandbox)
+    vm.runInContext(head, sandbox)
+    return {log, timers, listeners, element}
+  }
+  const ready = run()
+  assert.ok(ready.element.has('desk-pending'))
+  const dcl = ready.listeners.filter(listener => listener.type === 'DOMContentLoaded')
+  assert.equal(dcl.length, 1)
+  assert.equal(dcl[0].options?.once, true)
+  const bound = ready.timers.filter(timer => timer.delay === 4000)
+  assert.equal(bound.length, 1)
+  dcl[0].fn()
+  assert.ok(!ready.element.has('desk-pending'))
+  assert.ok(bound[0].cleared, 'DOMContentLoaded clears the 4000ms timer')
+  bound[0].fn()
+  assert.equal(ready.element.dataset.desk, undefined, 'a released page is never marked late')
+
+  const slow = run()
+  slow.timers.find(timer => timer.delay === 4000).fn()
+  assert.equal(slow.element.dataset.desk, 'late')
+  assert.ok(!slow.element.has('desk-pending'))
+})
+
+test('the gate lifts after the first reserved height and before the hash section opens', () => {
+  const {log, error} = pendingMount({hash: '#studies'})
+  assert.equal(error, null)
+  const shown = log.indexOf('desk.hidden=false')
+  const reserved = log.indexOf('desk.rect', shown)
+  const released = log.indexOf('remove:desk-pending')
+  const opened = log.indexOf('supporting.open=true')
+  assert.ok(shown >= 0 && reserved > shown, `order: ${log.join(' > ')}`)
+  assert.ok(released > reserved, `release after the first reserveHeight(): ${log.join(' > ')}`)
+  assert.ok(opened > released, `release before showSection(): ${log.join(' > ')}`)
+})
+
+test('a late engine never inserts the desk', () => {
+  const {log, error, get, element} = pendingMount({late: true})
+  assert.equal(error, null)
+  assert.equal(get('desk').hidden, true)
+  assert.equal(get('ticket-status').textContent, '', 'render() never ran')
+  assert.ok(!log.includes('desk.hidden=false'))
+  assert.equal(element.dataset.desk, 'late')
+})
+
+for (const hash of ['', '#queue-ticket']) {
+  test(`a failure before the reserved height rolls the desk back${hash ? ` (${hash})` : ''}`, () => {
+    const {error, get, element} = pendingMount({hash, throwOnReserve: true})
+    assert.equal(error?.message, 'audit-injected-reserve')
+    assert.equal(get('desk').hidden, true)
+    assert.equal(get('queue-ticket').hidden, true)
+    assert.equal(get('ticket-detail').style.minHeight, '')
+    assert.ok(!element.has('desk-pending'))
+  })
+}
+
+test('the mount call site lifts the gate and rethrows when mounting throws', () => {
+  const engine = source('function createDesk')
+  const site = /else (try \{ mountDesk\(createDesk\(\), root\.document\) \} catch \(error\) \{[^\n]*\})\n/.exec(engine)
+  assert.ok(site, 'call-site try/catch present')
+  const log = []
+  const element = recordingRoot(log)
+  element.classList.add('desk-pending')
+  const document = {documentElement: element, getElementById() { throw new Error('audit-injected') }}
+  const sandbox = {root: {document}, createDesk: () => ({}), mountDesk: (desk, doc) => doc.getElementById('desk')}
+  vm.createContext(sandbox)
+  assert.throws(() => vm.runInContext(site[1], sandbox), /audit-injected/)
+  assert.ok(!element.has('desk-pending'))
 })
 
 // Optional real layout suite: serve the project locally and set SHIFT_DESK_URL to

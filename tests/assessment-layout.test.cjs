@@ -178,3 +178,36 @@ test('confidentiality guidance precedes no-script email and travels in both draf
   assert.match(results, />Email my results to Lorenz<\/a>/);
   assert.match(results, />Copy summary<\/button>/);
 });
+
+// A-001: the first question ships inert with the page so nothing is inserted above Next.
+const asBody = () => {
+  const open = '<div class="as-body">';
+  const start = html.indexOf(open);
+  assert.ok(start >= 0, '.as-body present');
+  const end = html.indexOf('</div>\n  <div class="as-nav">', start);
+  assert.ok(end > start, '.as-body closes before .as-nav');
+  return html.slice(start + open.length, end);
+};
+
+test('the first question ships inert after the only noscript and equals the rendered step 0', () => {
+  assert.equal(html.split('<noscript>').length - 1, 1);
+  const body = asBody();
+  assert.ok(body.startsWith('<noscript>'), 'the only noscript is inside .as-body');
+  const after = body.split('</noscript>')[1];
+  const page = loadAssessment();
+  const rendered = page.body.innerHTML;
+  assert.ok(rendered.includes('<fieldset class="as-q">'));
+  assert.ok(!rendered.includes('inert'), 'render() output is never inert');
+  assert.equal(after, rendered.replace('<fieldset class="as-q">', '<fieldset class="as-q" inert>'));
+  assert.equal(after.split('<fieldset class="as-q" inert>').length - 1, 1);
+  page.pick(page.options()[0]);
+  page.next();
+  assert.ok(!page.body.innerHTML.includes('inert'));
+});
+
+test('the head script marks JavaScript before its theme try block and only no-JS visitors lose the static question', () => {
+  assert.match(html, /<head>[^]*?<script>document\.documentElement\.classList\.add\('js'\);try\{document\.documentElement\.dataset\.theme=/);
+  assert.ok(css.includes('html:not(.js) .as-body>.as-q{display:none}'));
+  // the new js class must not reveal-hide anything: the page has no .reveal elements
+  assert.equal((html.match(/class="[^"]*\breveal\b/g) || []).length, 0);
+});
