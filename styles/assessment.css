@@ -96,7 +96,8 @@ html{scroll-behavior:auto}
 .assessment-page .post-cta :focus-visible{outline-color:var(--color-focus)}
 .assessment-page .post-cta .cta-micro{color:var(--color-muted)}
 
-.assessment-page .nav-links a,.assessment-page .mobile-nav a,.assessment-page .foot-links a{white-space:nowrap}
+.assessment-page .nav-links a,.assessment-page .mobile-nav a{white-space:nowrap}
+.assessment-page .foot-links a{white-space:normal;overflow-wrap:anywhere}
 .assessment-page .mobile-nav{overflow:visible}
 .assessment-page .mobile-nav-panel{max-block-size:calc(100dvh - var(--space-3xl));overflow-y:auto;border-color:var(--color-rule-strong);box-shadow:var(--shadow-pop)}
 .assessment-page .site-footer{padding-block-start:var(--space-xl)}
