@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script><link rel="stylesheet" href="/styles/tokens.css"><link rel="stylesheet" href="/styles/typography.css"><link rel="stylesheet" href="/styles/main.css">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><script>(()=>{const d=document.documentElement;d.classList.add('desk-pending');let t=0;const r=()=>{d.classList.remove('desk-pending');clearTimeout(t)};document.addEventListener('DOMContentLoaded',r,{once:true});t=setTimeout(()=>{if(d.classList.contains('desk-pending'))d.dataset.desk='late';r()},4000)})();try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script><link rel="stylesheet" href="/styles/tokens.css"><link rel="stylesheet" href="/styles/typography.css"><link rel="stylesheet" href="/styles/main.css">
 
 
   <title>Shift Desk | A guided request walkthrough by Lorenz Espinosa</title>
@@ -215,6 +215,7 @@ dd { margin: 0; color: var(--ink0) }
 }
 .shift #nav .mobile-nav-panel { width: min(15rem, 72vw) }
 .shift #nav .mobile-nav-panel a { padding-inline: 8px }
+.desk-pending #desk ~ *,.desk-pending .site-footer{visibility:hidden}
 </style>
 <script type="module" src="/js/theme.js"></script><script type="module" src="/js/nav.js"></script></head><body class="coral shift "><a class="skip" href="#main">Skip to content</a><div id="progress" class="progress-x" aria-hidden="true"></div><nav id="nav" class="site-nav portfolio-home" aria-label="Main">
   <div class="nav-in">
@@ -777,6 +778,7 @@ dd { margin: 0; color: var(--ink0) }
   }
 
   function mountDesk(desk, document) {
+    if (document.documentElement?.dataset?.desk === 'late') return
     const get = id => document.getElementById(id)
     const write = (id, value) => { get(id).textContent = value }
     const picker = get('example-select')
@@ -1118,9 +1120,22 @@ dd { margin: 0; color: var(--ink0) }
         focus('ticket-status')
       })
     }
-    render()
-    get('desk').hidden = false
-    reserveHeight()
+    try {
+      render()
+      get('desk').hidden = false
+      reserveHeight()
+    } catch (error) {
+      const undo = [
+        () => { get('desk').hidden = true },
+        () => { get('queue-ticket').hidden = true },
+        () => { get('ticket-detail').style.minHeight = '' },
+        () => document.querySelectorAll?.('.walkthrough-wrap[aria-hidden="true"]').forEach(n => n.remove()),
+        () => document.documentElement?.classList?.remove('desk-pending')
+      ]
+      for (const step of undo) try { step() } catch {}
+      throw error
+    }
+    document.documentElement?.classList?.remove('desk-pending')
     document.fonts?.ready.then(reserveHeight)
     const observed = get('desk').closest?.('.walkthrough-wrap') || get('desk')
     let resizeFrame = 0
@@ -1157,7 +1172,7 @@ dd { margin: 0; color: var(--ink0) }
   }
 
   if (isNode) module.exports = {createDesk}
-  else mountDesk(createDesk(), root.document)
+  else try { mountDesk(createDesk(), root.document) } catch (error) { root.document?.documentElement?.classList?.remove('desk-pending'); throw error }
 })(globalThis)
 
 </script></body></html>
