@@ -288,6 +288,7 @@ async function settle(page, extra = 600) {
 const shifts = page => page.evaluate(() => ({ls: (window.__ls || []).slice(), fontsReadyAt: window.__fontsReadyAt ?? null, lsError: window.__lsError || null,
   fcp: (performance.getEntriesByName('first-contentful-paint')[0] || {}).startTime ?? null, now: performance.now()}))
 const sum = es => es.reduce((s, e) => s + e.value, 0)
+const vsum = es => es.reduce((s, e) => s + e.v, 0) // rounded {t, v, src} rows
 const postFcp = (ls, fcp) => ls.filter(e => !e.hadRecentInput && e.startTime >= fcp)
 const r6 = x => (typeof x === 'number' ? Math.round(x * 1e6) / 1e6 : x)
 
@@ -1152,7 +1153,7 @@ async function isolateF003() {
     `**Verdict:** ${confirmed ? 'CONFIRMED' : 'NOT CONFIRMED'} -> branch \`${verdict.branch}\``, ...(reasons.length ? ['', 'Unmet:', ...reasons.map(r => '- ' + r)] : []), '']
   for (const [name] of variants) {
     md.push(`## ${name}`, '', '| run | checkpoint font | settled font | #main cp -> settled | move | h1 lines stable | h1 height | face0 responseEnd | checkpoint | pre-cp shift | face0 shift (sources) | other post-cp | full-cls |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|')
-    ;(runs[name] || []).forEach((r, i) => md.push(`| r${i + 1} | ${r.cpFont} | ${r.stFont} | ${r6(r.cpMain)} -> ${r6(r.stMain)} | ${r6(r.mainMove)} | ${r.linesStable} | ${r6(r.h1Height)} | ${r6(r.face0End)} | ${r6(r.checkpointAt)} | ${r6(sum(r.pre))} | ${r6(r.face0Sum)} (${[...new Set(r.face0.flatMap(e => e.src))].join(', ')}) | ${r6(sum(r.other))} | ${r6(r.fullCls)} |`))
+    ;(runs[name] || []).forEach((r, i) => md.push(`| r${i + 1} | ${r.cpFont} | ${r.stFont} | ${r6(r.cpMain)} -> ${r6(r.stMain)} | ${r6(r.mainMove)} | ${r.linesStable} | ${r6(r.h1Height)} | ${r6(r.face0End)} | ${r6(r.checkpointAt)} | ${r6(vsum(r.pre))} | ${r6(r.face0Sum)} (${[...new Set(r.face0.flatMap(e => e.src))].join(', ')}) | ${r6(vsum(r.other))} | ${r6(r.fullCls)} |`))
     md.push('')
   }
   fs.writeFileSync(path.join(OUT, 'ISOLATION.md'), md.join('\n'))
