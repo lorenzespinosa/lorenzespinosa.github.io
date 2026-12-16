@@ -102,11 +102,10 @@ test at tests/assessment-layout.test.cjs:192:1
 ✖ the first question ships inert after the only noscript and equals the rendered step 0 (1.554166ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
   + actual - expected
-  
   + ''
   - '<fieldset class="as-q" inert><legend><span class="as-qt">What kind of business is it?</span></legend>\n' +
   -   '      <div class="as-opts"><label class="as-opt"><input type="radio" name="industry" value="0"><span>Law firm or legal services</span></label><label class="as-opt"><input type="radio" name="industry" value="1"><span>Agency or professional services</span></label><label class="as-opt"><input type="radio" name="industry" value="2"><span>Healthcare or clinic</span></label><label class="as-opt"><input type="radio" name="industry" value="3"><span>Real estate or property</span></label><label class="as-opt"><input type="radio" name="industry" value="4"><span>Trades or field services</span></label><label class="as-opt"><input type="radio" name="industry" value="5"><span>E-commerce or retail</span></label><label class="as-opt"><input type="radio" name="industry" value="6"><span>Something else</span></label></div></fieldset>'
-  
+
       at TestContext.<anonymous> (/Users/lorenzleslie/Documents/Projects/Jelly/lorenzespinosa.github.io/.worktrees/subagent-sa-0-4f0b36e4/tests/assessment-layout.test.cjs:201:10)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1325:25)
@@ -125,7 +124,6 @@ test at tests/assessment-layout.test.cjs:192:1
 test at tests/assessment-layout.test.cjs:208:1
 ✖ the head script marks JavaScript before its theme try block and only no-JS visitors lose the static question (0.933875ms)
   AssertionError [ERR_ASSERTION]: The input did not match the regular expression /<head>[^]*?<script>document\.documentElement\.classList\.add\('js'\);try\{document\.documentElement\.dataset\.theme=/. Input:
-  
   `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script><link rel="stylesheet" href="/styles/tokens.css"><link rel="stylesheet" href="/styles/typography.css"><link rel="stylesheet" href="/styles/main.css"><link rel="stylesheet" href="/styles/layout.css"><link rel="stylesheet" href="/styles/blog.css"><link rel="stylesheet" href="/styles/assessment.css">\n` +
     '\n' +
     '\n' +
@@ -296,7 +294,7 @@ test at tests/assessment-layout.test.cjs:208:1
     '    <div class="foot-contact">\n' +
     '      <ul class="foot-links"><li><a href="/projects/">All projects</a></li>\n' +
     '        <li><a href="/missed-call-rescue/">'... 1415 more characters
-  
+
       at TestContext.<anonymous> (/Users/lorenzleslie/Documents/Projects/Jelly/lorenzespinosa.github.io/.worktrees/subagent-sa-0-4f0b36e4/tests/assessment-layout.test.cjs:209:10)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1325:25)
@@ -315,9 +313,8 @@ test at tests/assessment-layout.test.cjs:208:1
 test at tests/shift-desk-guide.test.cjs:295:1
 ✖ head script gates support content with a bounded, idempotent release (1.068292ms)
   AssertionError [ERR_ASSERTION]: The input did not match the regular expression /desk-pending/. Input:
-  
   "try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}"
-  
+
       at TestContext.<anonymous> (/Users/lorenzleslie/Documents/Projects/Jelly/lorenzespinosa.github.io/.worktrees/subagent-sa-0-4f0b36e4/tests/shift-desk-guide.test.cjs:297:10)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1325:25)
@@ -354,9 +351,7 @@ test at tests/shift-desk-guide.test.cjs:335:1
 test at tests/shift-desk-guide.test.cjs:347:1
 ✖ a late engine never inserts the desk (1.004791ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
   false !== true
-  
       at TestContext.<anonymous> (/Users/lorenzleslie/Documents/Projects/Jelly/lorenzespinosa.github.io/.worktrees/subagent-sa-0-4f0b36e4/tests/shift-desk-guide.test.cjs:350:10)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1325:25)
@@ -375,9 +370,7 @@ test at tests/shift-desk-guide.test.cjs:347:1
 test at tests/shift-desk-guide.test.cjs:357:3
 ✖ a failure before the reserved height rolls the desk back (0.94475ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
   false !== true
-  
       at TestContext.<anonymous> (/Users/lorenzleslie/Documents/Projects/Jelly/lorenzespinosa.github.io/.worktrees/subagent-sa-0-4f0b36e4/tests/shift-desk-guide.test.cjs:360:12)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1325:25)
@@ -396,9 +389,7 @@ test at tests/shift-desk-guide.test.cjs:357:3
 test at tests/shift-desk-guide.test.cjs:357:3
 ✖ a failure before the reserved height rolls the desk back (#queue-ticket) (0.876625ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
   false !== true
-  
       at TestContext.<anonymous> (/Users/lorenzleslie/Documents/Projects/Jelly/lorenzespinosa.github.io/.worktrees/subagent-sa-0-4f0b36e4/tests/shift-desk-guide.test.cjs:360:12)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1325:25)
