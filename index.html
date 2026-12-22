@@ -452,8 +452,8 @@ html.snap-on:has(main details[open],.mobile-nav[open]) { scroll-snap-type:none; 
 <section id="roi" data-snap aria-labelledby="roi-h"><div class="wrap block"><div class="chapter"><div><div class="role">Cost calculator</div><h2 class="display" id="roi-h">What does the busywork cost?</h2></div><p>Adjust the numbers to fit your team. This estimates the cost of manual work, not how much you’ll save.</p></div>    <div class="calc">
       <div class="calc-inputs">
         <div class="calc-field">
-          <div class="row"><label for="cHours">Hours per process, each week</label><span class="val" id="cHoursV">40h</span></div>
-          <input type="range" id="cHours" min="1" max="40" value="40" aria-label="Hours per process each week">
+          <div class="row"><label for="cHours">Hours per process, each week</label><span class="val" id="cHoursV">5h</span></div>
+          <input type="range" id="cHours" min="1" max="40" value="5" aria-label="Hours per process each week">
         </div>
         <div class="calc-field">
           <div class="row"><label for="cRate">Loaded cost per hour</label><span class="val" id="cRateV">$45</span></div>
@@ -462,7 +462,7 @@ html.snap-on:has(main details[open],.mobile-nav[open]) { scroll-snap-type:none; 
         <div class="calc-field">
           <div class="row"><span class="calc-label" id="cProcL">Processes to automate</span></div>
           <div class="proc-btns" id="cProc" role="group" aria-labelledby="cProcL">
-            <button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="3" aria-pressed="false">3</button><button type="button" data-v="5" aria-pressed="false">5</button><button type="button" data-v="10" class="on" aria-pressed="true">10</button>
+            <button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="3" class="on" aria-pressed="true">3</button><button type="button" data-v="5" aria-pressed="false">5</button><button type="button" data-v="10" aria-pressed="false">10</button>
           </div>
         </div>
         <div class="calc-field">
@@ -472,11 +472,11 @@ html.snap-on:has(main details[open],.mobile-nav[open]) { scroll-snap-type:none; 
       </div>
       <div class="calc-result">
         <p class="lbl">Estimated manual-work cost, <span id="cPeriodLbl">yearly</span></p>
-        <div class="big" id="cBig">$936,000</div>
+        <div class="big" id="cBig">$35,100</div>
         <p class="sr-only" id="cLive" role="status" aria-live="polite"></p>
         <p class="bleed">Estimate based on the inputs you selected</p>
-        <div class="calc-stat"><span class="k">Team capacity represented</span><span class="v" id="cFte">10.0x FTE</span></div>
-        <div class="calc-stat"><span class="k">Five-year equivalent</span><span class="v" id="c5">$4,680,000</span></div>
+        <div class="calc-stat"><span class="k">Team capacity represented</span><span class="v" id="cFte">0.4x FTE</span></div>
+        <div class="calc-stat"><span class="k">Five-year equivalent</span><span class="v" id="c5">$175,500</span></div>
       </div><div class="calc-contact"><p>Not sure which process to start with?</p><a class="plain" href="/automation-assessment/">Take the assessment <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></div>    </div>    <div>
     <details class="scn-box" id="scnBox">
     <summary class="scn-toggle"><h3 class="scn-title" id="scn-h">ROI scenario comparison</h3></summary>
@@ -2961,7 +2961,7 @@ if(mobileNav){
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const big=document.getElementById('cBig');
   const CALENDAR_SECONDS_PER_YEAR=365*24*3600;   // 24/7 accrual, never pauses
-  let processes=10,period='yearly',yearly=0;
+  let processes=3,period='yearly',yearly=0;
   // base = the period projection (target); baseShown eases toward it; accrued bleeds live
   let base=0,baseShown=0,baseFrom=0,baseT0=0,accrued=0,raf=0;
   const dur=650;
