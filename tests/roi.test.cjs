@@ -93,15 +93,15 @@ function checkSelection(group, value) {
   }
 }
 
-test('markup and initialization use the original yearly example', () => {
+test('markup and initialization use a small-team yearly example', () => {
   for (const start of [false, true]) {
     const { el } = calculator({ start });
-    assert.equal(el.cHours.value, '40');
+    assert.equal(el.cHours.value, '5');
     assert.equal(el.cRate.value, '45');
-    checkSelection(el.cProc, '10');
+    checkSelection(el.cProc, '3');
     checkSelection(el.cPeriod, 'yearly');
     assert.deepEqual(['cHoursV','cRateV','cBig','cPeriodLbl','cFte','c5'].map(id => el[id].textContent),
-      ['40h','$45','$936,000','yearly','10.0x FTE','$4,680,000']);
+      ['5h','$45','$35,100','yearly','0.4x FTE','$175,500']);
   }
   assert.match(html, /estimates the cost of manual work, not how much you’ll save/);
   assert.match(html, /Estimate based on the inputs you selected/);
@@ -114,12 +114,12 @@ test('the large amount counts up from zero and continues ticking in cents', () =
   frame(0);
   assert.equal(el.cBig.textContent, '$0.00');
   frame(325);
-  assert.equal(el.cBig.textContent, '$819,000.01');
+  assert.equal(el.cBig.textContent, '$30,712.50');
   frame(650);
-  assert.equal(el.cBig.textContent, '$936,000.02');
-  frame(3000);
-  assert.equal(el.cBig.textContent, '$936,000.09');
-  assert.equal(el.c5.textContent, '$4,680,000');
+  assert.equal(el.cBig.textContent, '$35,100.00');
+  frame(60000);
+  assert.equal(el.cBig.textContent, '$35,100.07');
+  assert.equal(el.c5.textContent, '$175,500');
   assert.equal(el.cLive.textContent, '');
   assert.equal(timers.size, 0);
 });
@@ -148,8 +148,8 @@ test('the settled meter sleeps offscreen and replays on entry', () => {
   intersect(true);
   frame(30000);
   assert.equal(el.cBig.textContent, '$0.00');
-  frame(31000);
-  assert.equal(el.cBig.textContent, '$936,000.03');
+  frame(48000);
+  assert.equal(el.cBig.textContent, '$35,100.02');
 });
 
 test('switching projections eases from the current amount without resetting cents', () => {
@@ -160,9 +160,9 @@ test('switching projections eases from the current amount without resetting cent
   choose('cPeriod', 'weekly');
   frame(1325);
   const during = Number(el.cBig.textContent.replace(/[$,]/g, ''));
-  assert.ok(during > 18001 && during < 936000);
+  assert.ok(during > 676 && during < 35100);
   frame(2000);
-  assert.equal(el.cBig.textContent, '$18,000.06');
+  assert.equal(el.cBig.textContent, '$675.00');
 });
 
 test('the status announces just the settled result, not the animated cents', () => {
@@ -186,7 +186,7 @@ test('the status announces just the settled result, not the animated cents', () 
 
 test('reduced motion stays still and responds immediately to all controls', () => {
   const { el, choose, input, frames, pulses, frame } = calculator({ reduce: true });
-  assert.equal(el.cBig.textContent, '$936,000');
+  assert.equal(el.cBig.textContent, '$35,100');
   input('cHours', 6);
   input('cRate', 50);
   choose('cProc', '3');

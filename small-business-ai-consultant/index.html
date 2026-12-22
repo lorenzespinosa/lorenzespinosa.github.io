@@ -171,7 +171,7 @@
   <li><b>Answering internal questions.</b> A question-and-answer helper over your own documented procedures, pointing back to the source it used.</li>
 </ul>
 
-<p><b>One concrete lead follow-up example.</b> A caller hangs up before anyone answers. The workflow checks business hours, looks up the caller in the CRM and drafts a reply for human review. See <a href="https://github.com/lorenzespinosa/openphone-n8n-connector" target="_blank" rel="noopener">openphone-n8n-connector on GitHub</a>. It is inactive and not ready to send texts. The approval and sending steps need work, and checks for consent and opt-outs are missing. The sample uses placeholder keys and has not run against a live account.</p>
+<p><b>One concrete example of approval.</b> A new request comes in. The workflow checks it, then holds it until someone approves it. Only then is it saved to the CRM. See <a href="https://github.com/lorenzespinosa/n8n-legal-ops-templates" target="_blank" rel="noopener">n8n-legal-ops-templates</a> on GitHub. In local tests with made-up data and a stand-in CRM, a request with no approval never reached the CRM. An approved request was saved once. When a save failed and was retried, there was still only one record. The tests simulate the reviewer.</p>
 
 <h2>When rules are better than AI</h2>
 <p>AI is useful for reading, classifying and drafting from messy text. It is the wrong tool when the logic is already clear. If a step can be written as "when this field says X, do Y", a normal workflow is cheaper, faster, easier to test and gives the same answer every time. Calculations, date logic, copying data between systems and sending a fixed notice are all rules work. Many small-business projects end up as mostly plain automation with one AI step, or none at all.</p>
@@ -203,8 +203,7 @@
 <ul>
   <li><a href="https://github.com/lorenzespinosa/n8n-error-handling-pattern" target="_blank" rel="noopener">n8n-error-handling-pattern</a>: a pattern for catching and routing failures.</li>
   <li><a href="https://github.com/lorenzespinosa/n8n-lint" target="_blank" rel="noopener">n8n-lint</a>: a command-line check for n8n workflow files before import.</li>
-  <li><a href="https://github.com/lorenzespinosa/airtable-automation-toolkit" target="_blank" rel="noopener">airtable-automation-toolkit</a>: reusable pieces for Airtable-based automation.</li>
-  <li><a href="https://github.com/lorenzespinosa/openphone-n8n-connector" target="_blank" rel="noopener">openphone-n8n-connector</a>: two inactive samples. One syncs CRM contacts. The other drafts a reply for human review after a missed call and is not ready to send texts.</li>
+  <li><a href="https://github.com/lorenzespinosa/n8n-legal-ops-templates" target="_blank" rel="noopener">n8n-legal-ops-templates</a>: the approval demo described above, with its recorded test results.</li>
 </ul>
 <p>The tools I use depend on your situation. I often build with <a href="/n8n-consultant/">n8n</a>, and also work with Make, Zapier, Airtable and direct API integrations. Law firms have their own considerations, covered on the <a href="/law-firm-automation/">law firm automation</a> page.</p>
 
@@ -255,6 +254,5 @@
       </ul>
       <p class="cta-micro">Start with a general, non-confidential description</p>
     </div>
-    <p class="credit">Created by <a href="https://weavendo.com/">Weavendo</a></p>
   </div>
 </footer></body></html>

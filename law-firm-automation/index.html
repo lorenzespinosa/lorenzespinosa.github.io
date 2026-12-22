@@ -173,6 +173,7 @@
 
 <h2>AI where it helps, with a person in charge</h2>
 <p>AI can be useful for narrow jobs: summarizing intake notes, sorting inquiries by practice area, or drafting a reply for a staff member to review. It does not give legal advice and it does not get unchecked access. Anything that reaches a client, changes a matter or affects money waits for a person to approve it, and the information a model can see is kept to what the task needs.</p>
+<p><b>See the approval step.</b> My public demo, <a href="https://github.com/lorenzespinosa/n8n-legal-ops-templates" target="_blank" rel="noopener">n8n-legal-ops-templates</a>, holds a new client request until a reviewer approves it. In local tests with made-up data and a stand-in CRM, a request with no approval never reached the CRM, and a failed save that was retried left one record instead of two. The tests simulate the reviewer. It is a demo, not a system to install in your firm.</p>
 
 <div class="callout">
   <p><b>Confidential information:</b> access is limited to what each workflow needs, sensitive fields can be masked in logs, and the firm keeps ownership of its accounts and data. The exact safeguards depend on your systems and are agreed in the scope. This is not a compliance guarantee.</p>
@@ -234,6 +235,5 @@
       </ul>
       <p class="cta-micro">Start with a general, non-confidential description</p>
     </div>
-    <p class="credit">Created by <a href="https://weavendo.com/">Weavendo</a></p>
   </div>
 </footer></body></html>

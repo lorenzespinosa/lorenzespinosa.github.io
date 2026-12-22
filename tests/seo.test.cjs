@@ -204,16 +204,16 @@ test('internal hrefs and fragments on changed pages resolve locally', () => {
   }
 });
 
-// --- Client language pass: identity, descriptions, the public CRM sample and the social card ---
-const SAMPLE_URL = 'https://github.com/lorenzespinosa/openphone-n8n-connector';
+// --- Client language pass: identity, descriptions, the public approval demo and the social card ---
+const SAMPLE_URL = 'https://github.com/lorenzespinosa/n8n-legal-ops-templates';
+const RETIRED_REPOS = /openphone-n8n-connector|airtable-automation-toolkit/;
 const CARD_ALT = 'Lorenz Espinosa, AI Automation Engineer: I make the systems you already use work together. Workflow automation and API integration, tested and documented.';
 const RETIRED_ROLE = /IT Systems (?:&|&amp;|and) Automation Consultant/i;
 const COPY_PAGES = ['index.html', 'n8n-consultant/index.html', 'small-business-ai-consultant/index.html'];
-// Whole file in scope for the retired role label. clio-integrations keeps its FAQ wording,
-// so it is checked through its alt tags only, together with the two app policy pages.
+// Whole file in scope for the retired role label. The two app policy pages are checked through their alt tags only.
 const ROLE_LABEL_PAGES = ['index.html', '404.html', 'llms.txt', 'llms-full.txt', 'site.webmanifest', 'projects/index.html',
   'n8n-consultant/index.html', 'small-business-ai-consultant/index.html', 'automation-assessment/index.html',
-  'law-firm-automation/index.html'];
+  'law-firm-automation/index.html', 'clio-integrations/index.html'];
 const namesBothServices = s => /workflow automation/i.test(s) && /API integrations?/i.test(s);
 const bodyMarkup = html => (/<body\b[^>]*>([\s\S]*)<\/body>/.exec(html) || [])[1] || '';
 const withoutNoise = html => html.replace(/<(script|style|template|svg)\b[\s\S]*?<\/\1>/g, '');
@@ -236,7 +236,7 @@ test('client language: edited pages name workflow automation and API integration
   }
 });
 
-test('client language: visible copy names both services and links the public CRM sample', () => {
+test('client language: visible copy names both services and links the public approval demo', () => {
   for (const rel of COPY_PAGES) {
     const html = read(rel);
     const text = visibleText(html);
@@ -244,28 +244,39 @@ test('client language: visible copy names both services and links the public CRM
     assert.match(text, /API integrations?/i, `${rel}: visible text names API integration`);
     const links = [...withoutNoise(bodyMarkup(html)).matchAll(/<a\b[^>]*\shref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)];
     const sample = links.filter(m => decode(m[1]) === SAMPLE_URL);
-    assert.ok(sample.length >= 1, `${rel}: links the public sample`);
-    for (const m of sample) assert.match(stripTags(m[2]), /openphone-n8n-connector/, `${rel}: the sample link is named`);
+    assert.ok(sample.length >= 1, `${rel}: links the approval demo`);
+    for (const m of sample) assert.match(stripTags(m[2]), /n8n-legal-ops-templates/, `${rel}: the demo link is named`);
   }
 });
 
 for (const rel of COPY_PAGES) {
-  test(`client language: ${rel} distinguishes draft review from verified sending`, () => {
-    // Check each linked example, not approval wording in a nearby service description.
+  test(`client language: ${rel} states what the approval demo proved and its limits`, () => {
     const body = withoutNoise(bodyMarkup(read(rel)));
     const examples = [...body.matchAll(/<(p|li)\b[^>]*>([\s\S]*?)<\/\1>/g)]
       .filter(m => m[2].includes(SAMPLE_URL)).map(m => stripTags(m[2]));
-    assert.equal(examples.length, rel === NEW_FILE ? 2 : 1);
-    for (const text of examples) {
-      assert.match(text, /\binactive\b/i);
-      assert.match(text, /\bdraft\w*\b[^.]*\breview\b/i);
-      assert.match(text, /not ready to send/i);
-      assert.doesNotMatch(text, /before anything is sent|only sends after|waits for approval/i);
-      assert.doesNotMatch(text, /deployed in production|live deployment|client deployment|rolled out/i);
+    const described = examples.filter(text => /CRM/.test(text));
+    assert.equal(described.length, 1, 'one full description per page');
+    const [text] = described;
+    assert.match(text, /no approval[^.]*never reached the CRM/i);
+    assert.match(text, /saved once/i);
+    assert.match(text, /retried[^.]*one record/i);
+    assert.match(text, /made-up data/i);
+    assert.match(text, /stand-in CRM/i);
+    assert.match(text, /simulate the reviewer/i);
+    for (const t of examples) {
+      assert.doesNotMatch(t, /deployed in production|live deployment|client deployment|rolled out/i);
     }
-    assert.ok(examples.some(text => /approval[^.]*\bneeds?\b/i.test(text)), 'identify unfinished approval work');
   });
 }
+
+test('retired sample repos are not linked from any page or llms file', () => {
+  for (const rel of [...COPY_PAGES, 'projects/index.html', 'law-firm-automation/index.html', 'llms.txt', 'llms-full.txt']) {
+    assert.doesNotMatch(read(rel), RETIRED_REPOS, `${rel}: no retired repo`);
+  }
+  for (const rel of ['projects/index.html', 'law-firm-automation/index.html', 'llms.txt', 'llms-full.txt']) {
+    assert.ok(read(rel).includes(SAMPLE_URL), `${rel}: links the approval demo`);
+  }
+});
 
 test('client language: identity is AI Automation Engineer in every field this pass may touch', () => {
   const home = read('index.html');
@@ -301,7 +312,7 @@ test('client language: every page sharing the social card uses one alt text that
     }
   };
   walk(root);
-  const expected = [...ROLE_LABEL_PAGES, 'clio-integrations/index.html', 'jelly-workspace/index.html', 'jelly-workspace/privacy.html']
+  const expected = [...ROLE_LABEL_PAGES, 'jelly-workspace/index.html', 'jelly-workspace/privacy.html']
     .filter(rel => rel !== '404.html' && rel !== 'llms.txt' && rel !== 'llms-full.txt' && rel !== 'site.webmanifest');
   assert.deepEqual(users.sort(), expected.sort(), 'the pages using og/home.jpg are exactly the reviewed list');
   for (const rel of users) {

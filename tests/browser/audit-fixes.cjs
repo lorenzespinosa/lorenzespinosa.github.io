@@ -42,7 +42,7 @@ const RUNS = Math.max(1, parseInt(args.runs || '3', 10) || 3)
 const OUT = typeof args.out === 'string' ? args.out : null
 const BASE = typeof args.baseline === 'string' ? args.baseline : null
 const BRANCH = typeof args['f003-branch'] === 'string' ? args['f003-branch'] : null
-const QDIR = '.planning/quick/261216-1os-implement-all-five-confirmed-website-aud/evidence'
+const VERDICT = 'tests/browser/f003-verdict.json'
 if (!OUT) { console.error('audit-fixes: --out=DIR is required'); process.exit(2) }
 fs.mkdirSync(OUT, {recursive: true})
 const LOG = path.join(OUT, 'run.log')
@@ -1190,8 +1190,8 @@ async function main() {
         else if (BRANCH === 'preload-candidate' && !(ONLY.length && ONLY.every(c => c === 'F003-PAIRED' || c === 'F003-CTRL'))) problem = 'preload-candidate requires --only within F003-PAIRED,F003-CTRL'
         else {
           let v = null
-          try { v = JSON.parse(fs.readFileSync(path.join(QDIR, 'isolation/verdict.json'), 'utf8')).branch } catch (e) { problem = 'cannot read isolation/verdict.json: ' + e.message }
-          if (!problem && v !== BRANCH) problem = `--f003-branch ${BRANCH} does not equal verdict.json branch ${v}`
+          try { v = JSON.parse(fs.readFileSync(VERDICT, 'utf8')).branch } catch (e) { problem = 'cannot read ' + VERDICT + ': ' + e.message }
+          if (!problem && v !== BRANCH) problem = `--f003-branch ${BRANCH} does not equal f003-verdict.json branch ${v}`
         }
         if (problem) { record('HARNESS', 'HARNESS.f003-branch.valid', 'ERROR', {reason: problem}); selected = selected.filter(c => !c.startsWith('F003')) }
       }

@@ -23,7 +23,8 @@ I work on IT systems and connect tools teams already use. Projects are scoped ar
 - [Automation assessment](https://lorenzespinosa.com/automation-assessment/): a free 3-minute self-assessment for any small business that scores manual work in intake, follow-up and handoffs and suggests three workflows to automate first. Runs in the browser; answers are not sent unless the visitor emails them.
 ## Public code examples
 - [n8n-lint](https://github.com/lorenzespinosa/n8n-lint): a JavaScript CLI for checking n8n workflow files before import. Findings need human review; this tool is not evidence of client deployments or results.
-- Also public, as code examples only: [n8n-audit](https://github.com/lorenzespinosa/n8n-audit), [n8n-antipatterns](https://github.com/lorenzespinosa/n8n-antipatterns), [n8n-error-handling-pattern](https://github.com/lorenzespinosa/n8n-error-handling-pattern), [airtable-automation-toolkit](https://github.com/lorenzespinosa/airtable-automation-toolkit).
+- [n8n-legal-ops-templates](https://github.com/lorenzespinosa/n8n-legal-ops-templates): a local n8n demo that holds a request until a reviewer approves it before writing to a mock CRM. It uses fictional data and simulates the reviewer; not a client deployment.
+- Also public, as code examples only: [n8n-audit](https://github.com/lorenzespinosa/n8n-audit), [n8n-antipatterns](https://github.com/lorenzespinosa/n8n-antipatterns), [n8n-error-handling-pattern](https://github.com/lorenzespinosa/n8n-error-handling-pattern).
 
 ## Contact
 - [Portfolio](https://lorenzespinosa.com/)
