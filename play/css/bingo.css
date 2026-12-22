@@ -1,0 +1,43 @@
+/* Bingo: the ball, the number boards (1 to 75, 1 to 90, or a list), and checking a card. */
+button.ball, .callcard, .board button { font: inherit; padding: 0; cursor: pointer; }
+.board button { border: 0; }
+.board button:hover { outline: 3px solid var(--gold); }
+.ball.wait em { font: normal 800 min(1.5vw, 2.8vh)/1.2 'Hanken Grotesk', sans-serif; }
+.ball.wait b { font-size: min(6.7vw, 13vh); }
+.board .cell { width: 100%; line-height: 1; }
+.ninety { grid-template-columns: repeat(10, 1fr); gap: clamp(3px, .7vmin, 8px); }
+.ninety .cell { height: clamp(24px, 5.7vh, 72px); font-size: clamp(14px, min(2.6vw, 4.3vh), 50px); }
+#frame:has(.many) .ninety .cell { height: clamp(22px, 5vh, 72px); font-size: clamp(14px, min(2.6vw, 3.9vh), 50px); }
+.words-board { grid-template: repeat(var(--rows), minmax(0, 1fr)) / repeat(var(--cols), minmax(0, 1fr)); gap: clamp(3px, .6vmin, 7px); height: min(60vh, calc(var(--rows) * 9vh)); }
+.words-board .cell { height: 100%; min-height: 0; padding: 0 .3em; font-size: clamp(11px, min(1.5vw, calc(34vh / var(--rows))), 30px); line-height: 1.05; text-align: center; overflow: hidden; overflow-wrap: anywhere; }
+.callcard { width: 100%; height: 34vh; display: grid; place-items: center; background: var(--gold); color: var(--ink); border: calc(var(--line) * 1.5) solid var(--ink); border-radius: 24px; overflow: hidden; }
+.callcard .word { color: var(--ink); text-shadow: none; padding: 0 .15em; -webkit-text-stroke: 0; }
+.lasts { flex-wrap: wrap; } .k-list .lasts { flex-direction: column; align-items: center; } .k-list .lasts span { white-space: normal; }
+.words-board.dense .cell { font-size: clamp(11px, min(1.2vw, calc(27vh / var(--rows))), 22px); line-height: 1; }
+.words-board.recent { height: 56vh; } .words-board.recent .cell { font-size: clamp(16px, min(2.3vw, 4.4vh), 52px); padding: .2em .4em; }
+.k-75 .lasts, .k-90 .lasts, .k-ours .lasts { flex-wrap: nowrap; font-size: clamp(16px, min(2vw, 3.8vh), 44px); }
+/* Setup: everything on one sheet without scrolling */
+@media (min-width: 1100px) { .rules .two:has(.bset) { grid-template-columns: 5fr 7fr; } }
+.rules .sheet.bset { gap: .4em; padding: .6em 1em; font-size: .93em; } .bset h2 { font-size: 1.15em; } .bset .field { gap: .28em; } .bset .field > b .hint { font-weight: 600; margin-left: .5em; } .bset .chips { gap: .35em; } .bset .chip { padding: .42em .7em; } .bset .pair { grid-template-columns: auto auto; justify-content: start; gap: 1.6em; }
+.bset #blist { min-height: 0; height: 3.6em; padding: .4em .7em; line-height: 1.3; }
+/* Checking what a player reads out */
+.checkrow { justify-content: flex-start; flex-wrap: nowrap; }
+.box input.long { flex: 1; min-width: 0; font-weight: 800; letter-spacing: .04em; }
+.readback { display: flex; flex-wrap: wrap; gap: 10px; width: min(46vh, 34vw); align-content: center; justify-content: center; }
+.readback span { display: grid; justify-items: center; min-width: 4.2em; padding: .35em .6em; border-radius: 14px; border: var(--line) solid var(--ink); background: var(--gold); color: var(--ink); font: 400 1.35em/1.1 var(--display); }
+.readback small { font: 800 .5em/1.3 'Hanken Grotesk', sans-serif; }
+.readback .no { background: var(--blush); opacity: 1; text-decoration: line-through; } .readback .no small { text-decoration: none; display: inline-block; }
+.readback.wide { width: 100%; justify-content: flex-start; }
+.win .readback { width: min(60vh, 38vw); font-size: min(2.6vh, 1.7vw); }
+.win .verdict.solo { grid-template-columns: minmax(0, 1fr); text-align: center; } .win .solo .field { justify-items: center; justify-content: center; } .win .solo p { justify-self: center; }
+.box .board { color: var(--ink); } .box .board .cell { background: var(--blush); color: rgb(42 11 28 / .62); } .box .board .hit { background: var(--gold); color: var(--ink); } .box .board .now { background: var(--ink); color: var(--gold); }
+.box .words-board { height: min(56vh, calc(var(--rows) * 8vh)); }
+@media (max-width: 760px) {
+  .ninety { gap: 4px; } .ninety .cell { height: 34px; font-size: 16px; }
+  .words-board { grid-template: none / 1fr 1fr; height: auto; } .words-board .cell { min-height: 40px; font-size: 15px; }
+  .words-board.recent { height: auto; }
+  #stage:has(.bingo) { overflow: clip; } .board:not(.ninety, .words-board) .cell { height: 40px; }
+  .play:has(.bingo) .ctl { position: sticky; bottom: 0; z-index: 3; background: var(--f); padding: 8px 0; gap: 8px; } .play:has(.bingo) .ctl .btn { font-size: 14px; padding: 0 .7em; min-height: 48px; } .play:has(.bingo) .ctl kbd { display: none; }
+  .box .words-board { height: auto; } .callcard { height: 24vh; }
+  .readback, .win .readback { width: 100%; font-size: 15px; } .checkrow { flex-wrap: wrap; }
+}
