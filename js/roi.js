@@ -5,7 +5,7 @@
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const big=document.getElementById('cBig');
   const CALENDAR_SECONDS_PER_YEAR=365*24*3600;   // 24/7 accrual, never pauses
-  let processes=3,period='yearly',yearly=0;
+  let processes=10,period='yearly',yearly=0;
   // base = the period projection (target); baseShown eases toward it; accrued bleeds live
   let base=0,baseShown=0,baseFrom=0,baseT0=0,accrued=0,raf=0;
   const dur=650;
