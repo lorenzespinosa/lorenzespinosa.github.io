@@ -210,11 +210,10 @@ const RETIRED_REPOS = /openphone-n8n-connector|airtable-automation-toolkit/;
 const CARD_ALT = 'Lorenz Espinosa, AI Automation Engineer: I make the systems you already use work together. Workflow automation and API integration, tested and documented.';
 const RETIRED_ROLE = /IT Systems (?:&|&amp;|and) Automation Consultant/i;
 const COPY_PAGES = ['index.html', 'n8n-consultant/index.html', 'small-business-ai-consultant/index.html'];
-// Whole file in scope for the retired role label. clio-integrations keeps its FAQ wording,
-// so it is checked through its alt tags only, together with the two app policy pages.
+// Whole file in scope for the retired role label. The two app policy pages are checked through their alt tags only.
 const ROLE_LABEL_PAGES = ['index.html', '404.html', 'llms.txt', 'llms-full.txt', 'site.webmanifest', 'projects/index.html',
   'n8n-consultant/index.html', 'small-business-ai-consultant/index.html', 'automation-assessment/index.html',
-  'law-firm-automation/index.html'];
+  'law-firm-automation/index.html', 'clio-integrations/index.html'];
 const namesBothServices = s => /workflow automation/i.test(s) && /API integrations?/i.test(s);
 const bodyMarkup = html => (/<body\b[^>]*>([\s\S]*)<\/body>/.exec(html) || [])[1] || '';
 const withoutNoise = html => html.replace(/<(script|style|template|svg)\b[\s\S]*?<\/\1>/g, '');
@@ -313,7 +312,7 @@ test('client language: every page sharing the social card uses one alt text that
     }
   };
   walk(root);
-  const expected = [...ROLE_LABEL_PAGES, 'clio-integrations/index.html', 'jelly-workspace/index.html', 'jelly-workspace/privacy.html']
+  const expected = [...ROLE_LABEL_PAGES, 'jelly-workspace/index.html', 'jelly-workspace/privacy.html']
     .filter(rel => rel !== '404.html' && rel !== 'llms.txt' && rel !== 'llms-full.txt' && rel !== 'site.webmanifest');
   assert.deepEqual(users.sort(), expected.sort(), 'the pages using og/home.jpg are exactly the reviewed list');
   for (const rel of users) {
