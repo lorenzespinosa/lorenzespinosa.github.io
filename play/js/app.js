@@ -782,5 +782,5 @@
     BOX.open(asked);
   } else if (S.timer) { S.timer.end = null; if (BOX.stopsInPlace()) ui.held = true; else ui.paused = true; } // reloaded mid-turn: wait for the host
   render();
-  PHOTO.load(() => R.pics(JSON.stringify(S), ...past)).then(() => { if (!ui.modal) render(); });
+  PHOTO.load(() => R.pics(JSON.stringify(S), ...past)).then(() => { if (!ui.modal && S.view !== 'title') render(); }); // the title has no pictures, and drawing it again would cut off the sign coming on
 })();

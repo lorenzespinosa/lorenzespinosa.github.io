@@ -89,8 +89,15 @@ kbd { font: 800 .78em/1 var(--body); padding: .36em .52em; border-radius: .35em;
 .sign { display: block; width: 100%; overflow: visible; font-family: var(--display); }
 .sign .face { fill: var(--gold); } .sign .face.small { fill: var(--paper); }
 .lamps circle { fill: #fff; stroke: #d98f00; stroke-width: 2.4; }
-.enter .lamps circle { animation: lamp-on .3s calc(.25s + var(--i) * 11ms) backwards, lamp-chase 1.5s calc(1.6s + var(--n) * .5s) steps(1) infinite; }
-@keyframes lamp-on { from { fill: #b87400; } }
+/* The sign switches on: bulbs sit dark in the letters, light up one by one along each stroke, then the whole sign comes on. */
+.lamps circle { transform-box: fill-box; transform-origin: center; }
+.enter .lamps circle { animation: bulb-on .42s calc(.3s + var(--i) * 10ms) ease-out backwards, bulb-flash .5s 1.55s ease-out, lamp-chase 1.5s calc(2.2s + var(--n) * .5s) steps(1) infinite; }
+@keyframes bulb-on { from { fill: #7a4a12; stroke: #5b3208; } 30% { fill: #fff; stroke: #fffbe8; stroke-width: 7; scale: 1.3; } }
+@keyframes bulb-flash { 30% { stroke: #fffbe8; stroke-width: 8; scale: 1.2; } }
+.enter .sign .face { animation: face-on 1.75s backwards; } .enter .sign .face.small { animation-name: face-on-small; }
+@keyframes face-on { 0%, 88% { fill: #c98a1e; } } @keyframes face-on-small { 0%, 88% { fill: #d9b9b4; } }
+.enter .logo { animation: sign-on .5s 1.55s ease-out; }
+@keyframes sign-on { 35% { scale: 1.045; } 70% { scale: .992; } }
 @keyframes lamp-chase { 0%, 66% { fill: #fff; } 67%, 100% { fill: #f0a92a; } }
 .logo .hat { position: absolute; width: 15%; right: -2%; top: 14%; rotate: 18deg; }
 .title p { font-weight: 700; font-size: max(1.3em, min(1.9vw, 3.3vh)); text-align: center; text-wrap: balance; color: var(--say); max-width: 34em; }
