@@ -3,7 +3,7 @@
   'use strict';
   const L = root.LOGIC, B = root.BOXLOGIC, ART = root.ART, FX = root.FX, esc = L.esc;
   const TOOLS = {}, PALETTE = ['#ff7468', '#62b6ff', '#ffd84a', '#5fe08c', '#c09bff', '#ffa64d'];
-  const ORDER = ['race', 'wheel', 'lights', 'number', 'groups', 'dice', 'coin', 'cups', 'cards', 'ask', 'countdown', 'calm', 'speech', 'exam', 'stopwatch', 'clock', 'days'];
+  const ORDER = ['race', 'color', 'redlight', 'rps', 'pairs', 'balloon', 'ten', 'dice', 'coin', 'cups', 'cards', 'ask', 'wheel', 'lights', 'number', 'groups', 'countdown', 'calm', 'speech', 'exam', 'stopwatch', 'clock', 'days'];
   const AWARD = 10, VIEWS = ['box', 'toolset', 'tool'];
   const calmMotion = root.matchMedia('(prefers-reduced-motion: reduce)');
   let H = null; // what app.js lends us: the state, undo, the clock and the button helpers

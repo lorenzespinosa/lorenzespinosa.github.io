@@ -102,6 +102,27 @@
   }
   const follow = (ball, moves) => moves.reduce((b, [x, y]) => (b === x ? y : b === y ? x : b), ball);
 
+  /* ---- Party games without points ---- */
+  const deal = (pictures, pairs, rand = Math.random) => { const some = L.shuffle([...pictures], rand).slice(0, pairs); return L.shuffle([...some, ...some], rand); };
+  /* A cube as six flat pictures, so every browser draws it the same: turned by three angles, with one side ending up in front.
+     Per side: does it face us, and its 2D matrix (shift in sizes). half: from the middle to the lowest corner. */
+  const ENDS = [[0, 0], [0, -90], [0, 180], [0, 90], [-90, 0], [90, 0]];
+  const mul = (a, b) => a.map((r) => [0, 1, 2].map((k) => r[0] * b[0][k] + r[1] * b[1][k] + r[2] * b[2][k]));
+  const around = (axis, deg) => {
+    const c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180);
+    return axis === 'x' ? [[1, 0, 0], [0, c, -s], [0, s, c]] : axis === 'y' ? [[c, 0, s], [0, 1, 0], [-s, 0, c]] : [[c, -s, 0], [s, c, 0], [0, 0, 1]];
+  };
+  function cube(end, x, y, z) {
+    const turned = [around('x', x), around('z', z), around('y', y), around('x', ENDS[end][0]), around('y', ENDS[end][1])].reduce(mul);
+    const sides = ENDS.map(([ax, ay]) => { const m = [around('y', -ay), around('x', -ax)].reduce(mul, turned); return { front: m[2][2] > 0.001, m: [m[0][0], m[1][0], m[0][1], m[1][1], m[0][2] / 2, m[1][2] / 2] }; });
+    return { sides, half: turned[1].reduce((sum, v) => sum + Math.abs(v), 0) / 2 };
+  }
+  /* How often each color came up, most first: [[4, 2], [1, 1]]. */
+  const tally = (dice) => [...new Set(dice)].map((c) => [c, dice.filter((x) => x === c).length]).sort((a, b) => b[1] - a[1]);
+  const FEWEST = 4, MOST = 18; // pumps
+  const burstsAt = (rand = Math.random) => FEWEST + Math.floor(rand() * (MOST - FEWEST + 1));
+  const wait = (from, to, rand = Math.random) => from + rand() * (to - from);
+
   /* ---- Dates ---- */
   function easter(y) { // Gregorian computus
     const a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - (b >> 2) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
@@ -139,7 +160,7 @@
   }
   const light = (left, amber, red) => (left <= red * 1000 ? 'red' : left <= amber * 1000 ? 'amber' : 'green');
 
-  const api = { MAX_NAMES, names, race, at, crowdSize, grid, pack, ground, lastStretch, effort, dodge, looks, wheelAt, wheelStop, lightsOut, groups, number, deck, cupMoves, follow, easter, thanksgiving, holidays, daysTo, time, lap, light };
+  const api = { cube, MOST, deal, tally, burstsAt, wait, MAX_NAMES, names, race, at, crowdSize, grid, pack, ground, lastStretch, effort, dodge, looks, wheelAt, wheelStop, lightsOut, groups, number, deck, cupMoves, follow, easter, thanksgiving, holidays, daysTo, time, lap, light };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.BOXLOGIC = api;
 })(typeof window !== 'undefined' ? window : globalThis);

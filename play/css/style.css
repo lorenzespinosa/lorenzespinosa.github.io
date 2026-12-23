@@ -46,6 +46,7 @@ h1, h2, h3, .big { font-family: var(--display); font-weight: 400; line-height: 1
 #frame { position: fixed; inset: 0; padding: var(--band); display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 #bulbs { position: absolute; inset: calc(var(--band) / 2); pointer-events: none; }
 #bulbs i { position: absolute; width: calc(var(--band) * .54); aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; background: var(--bulb); box-shadow: 0 0 calc(var(--band) * .4) rgb(255 220 130 / .75); }
+#bulbs i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #fffbe8; box-shadow: 0 0 calc(var(--band) * .8) calc(var(--band) * .2) #ffe08a; opacity: 0; will-change: opacity, scale; } /* the flash for a right answer or a win, see motion.js. Kept ready: making 80 layers at the moment of the flash drops frames */
 [data-xmas='1'] #bulbs i:nth-child(4n) { background: #ff5b5b; box-shadow: 0 0 14px #ff5b5b; }
 [data-xmas='1'] #bulbs i:nth-child(4n+1) { background: #5fe08c; box-shadow: 0 0 14px #5fe08c; }
 [data-xmas='1'] #bulbs i:nth-child(4n+2) { background: #ffd84a; box-shadow: 0 0 14px #ffd84a; }

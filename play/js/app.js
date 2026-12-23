@@ -414,7 +414,7 @@
           const tag = isNext ? '<span class="tag next">Up next</span>' : slots.length && slots.every((x) => x.done) ? '<span class="tag done">Played</span>' : '';
           return `<button class="tile" data-game="${g}" data-a="open" data-v="${g}"><div class="tile-copy"><div class="tile-key"><kbd>${(i + 1) % 10}</kbd>${tag}</div><h2>${INFO[g].name}</h2><p>${INFO[g].line}</p></div>${ART.picture(g, S.xmas)}</button>`;
         }).join('')}</div>
-        <button class="boxbar" data-a="box"><kbd>B</kbd><b>Party Box</b><span>Races, wheels, dice and timers</span><i>${['race', 'wheel', 'dice', 'countdown'].map((x) => ART.picture(x)).join('')}</i></button></div>`;
+        <button class="boxbar" data-a="box"><kbd>B</kbd><b>Party Box</b><span>Color Game, races, quick games and timers</span><i>${['race', 'color', 'balloon', 'countdown'].map((x) => ART.picture(x)).join('')}</i></button></div>`;
     },
 
     rules: () => {

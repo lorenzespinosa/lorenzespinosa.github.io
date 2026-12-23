@@ -3,7 +3,7 @@
   'use strict';
   const K = root.BOX.kit, { B, L, FX, ART, esc } = K, { RACERS, racer } = root.BOXART, LOOKS = root.BOXLOOKS, RUN = root.RUN;
   const LANES = 8, COAST_SECS = 1.05, WAVE = 0.045, COAST = 0.07, LAMPS = 3, LAMP_SECS = 0.65, HURRY = 1.08; // more racers than LANES run as one crowd
-  const SHOWN = 24, LEADERS = 3, SETTLE = 60, MARKS = [[0, 'Start'], [0.25, 'A quarter'], [0.5, 'Halfway'], [0.75, 'Nearly there']], TILE = 240, KERB = 160, FREEZE = 0.08, PASS_MS = 1500; // TILE: px before the ground repeats
+  const SHOWN = 24, LEADERS = 3, SETTLE = 60, MARKS = [[0, 'Start'], [0.25, 'A quarter'], [0.5, 'Halfway'], [0.75, 'Nearly there']], TILE = 240, KERB = 160, FREEZE = 0.08, PASS_MS = 1500, TOP = 150, STEP = 0.15; // TILE: px before the ground repeats
   const LENGTHS = [[10, '10 sec'], [20, '20 sec'], [30, '30 sec'], [60, '1 min'], [120, '2 min'], [300, '5 min'], [600, '10 min']];
   let memo = {}, parts = null, lap = null, lastLead = 0, lastPass = 0, kept = null; // kept: the race before a redraw, so a redraw moves nobody
   const course = (r) => { if (memo.seed !== r.seed || memo.n !== r.field.length) memo = { seed: r.seed, n: r.field.length, ...B.race(r.field.length, L.rng(r.seed)) }; return memo; };
@@ -82,7 +82,7 @@
       return {
         title: { ready: 'On your marks', finish: 'Across the line!' }[r.phase] || 'And they’re off!',
         mid: `<div class="track ${track} ${crowd ? 'crowd' : ''}" style="--n:${n}" role="img" aria-label="${n} ${word(o)} racing">${crowd ? '' : `<div class="docks">${r.field.map((p) => `<div style="--c:${p.color}"><span>${esc(p.name)}</span></div>`).join('')}</div>`}
-          <div class="course">${scenery}${r.field.map(one).join('')}</div></div>${r.phase === 'ready' ? `<div class="gantry" aria-hidden="true">${'<i></i>'.repeat(LAMPS)}</div>` : '<div class="shoutout" aria-hidden="true"></div>'}`,
+          <div class="course ${crowd && !rolls && !K.calmMotion.matches ? 'whole' : ''}">${scenery}${again(r) ? '' : r.field.map(one).join('')}</div></div>${r.phase === 'ready' ? `<div class="gantry" aria-hidden="true">${'<i></i>'.repeat(LAMPS)}</div>` : '<div class="shoutout" aria-hidden="true"></div>'}`,
         ctl: '',
       };
     },
@@ -91,7 +91,8 @@
       lap = hero && r.phase === 'done' ? RUN.solo(hero, r.kind) : null;
       if (!box) { parts = null; return; }
       if (r.phase === 'ready') FX.ready('chase'); // so the music can hit on GO, also after a reload
-      const n = r.field.length, crowd = n > LANES, els = [...box.querySelectorAll('.racer')], ratio = r.field[0].look ? 128 / 138 : 1.23, line = box.querySelector('.line');
+      const old = again(r), n = r.field.length, crowd = n > LANES;
+      const els = old || [...box.querySelectorAll('.racer')], whole = crowd && !RACERS[r.kind].rolls && !K.calmMotion.matches, ratio = r.field[0].look ? 128 / 138 : 1.23, line = box.querySelector('.line');
       const same = kept && kept.seed === r.seed && kept.n === n ? kept : null;
       const before = same && { ys: same.parts.ys, h: same.parts.h }; // only the numbers, so the old screen can be forgotten
       const place = () => {
@@ -105,11 +106,12 @@
         parts.spray.size(w, h);
         parts.end = null;
       };
-      const team = RUN.team(els, r.kind, same && same.team);
-      parts = { els, at: [], crowd, place, team, spray: RUN.spray(box.querySelector('.spray'), RACERS[r.kind].track), line, tape: line.querySelector('.tape'), ground: box.querySelector('.ground'), kerbs: [...box.querySelectorAll('.kerb')], marks: [...box.querySelectorAll('.mark')], was: performance.now() };
+      const team = RUN.team(els, r.kind, same && same.team, whole);
+      parts = { els, whole, spots: [], at: [], zs: [], crowd, place, team, spray: RUN.spray(box.querySelector('.spray'), RACERS[r.kind].track), line, tape: line.querySelector('.tape'), ground: box.querySelector('.ground'), kerbs: [...box.querySelectorAll('.kerb')], marks: [...box.querySelectorAll('.mark')], was: performance.now() };
       lastLead = 0;
       place();
-      kept = { seed: r.seed, n, team, parts };
+      if (old) { old.forEach((d) => d.classList.remove('won')); box.append(...old); } // after place(), so they are styled once and not twice
+      kept = { seed: r.seed, n, team, parts, calm: K.calmMotion.matches };
     },
     draw(el, r, p) {
       if (lap) lap();
@@ -130,19 +132,27 @@
     parts.lamps = on;
     el.querySelectorAll('.gantry i').forEach((x, i) => x.classList.toggle('on', i < on));
   }
+  /* The same racers again after a redraw. Drawing a hundred of them anew would freeze the picture right at GO. */
+  const again = (r) => (kept && kept.seed === r.seed && kept.n === r.field.length && kept.calm === K.calmMotion.matches ? kept.parts.els : null);
   /* The moment of winning: the lane lights up and the winner grows. */
   function crownWinner(win, k) {
     const d = parts.els[win], lane = document.querySelectorAll('.lane')[win];
     d.classList.add('won');
     if (lane) lane.classList.add('won');
-    d.style.transform += ` scale(${(1 + (parts.crowd ? 0.9 : 0.25) * k).toFixed(3)})`;
-    d.style.zIndex = 150;
+    const grow = `scale(${(1 + (parts.crowd ? 0.9 : 0.25) * k).toFixed(3)})`, { w, h } = parts.size;
+    if (parts.whole && !K.calmMotion.matches) parts.spots[win] += ` translate(${w * 0.35}px,${h * -0.28}px) ${grow} translate(${w * -0.35}px,${h * 0.28}px)`; // it grows from the same point as in a small race
+    else d.style.transform += ` ${grow}`;
+    d.style.zIndex = TOP;
   }
   const slide = (el, x) => { el.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; };
   function put(xs) {
     parts.els.forEach((d, i) => {
-      d.style.transform = `translate3d(${xs[i].toFixed(1)}px,${parts.ys[i].toFixed(1)}px,0)`;
-      if (parts.crowd) d.style.zIndex = Math.round(parts.h - parts.ys[i]); // a hat never covers the name above it
+      const spot = `translate3d(${xs[i].toFixed(1)}px,${parts.ys[i].toFixed(1)}px,0)`;
+      if (parts.whole) parts.spots[i] = spot;
+      if (!parts.whole || K.calmMotion.matches) d.style.transform = spot; // reduced motion can be switched on in the middle of a race
+      if (!parts.crowd) return;
+      const z = Math.max(1, Math.min(TOP - 1, Math.round((parts.h - parts.ys[i]) / (parts.size.h * STEP)))); // a hat never covers the name above it
+      if (parts.zs[i] !== z) { parts.zs[i] = z; d.style.zIndex = z; } // written only when it changes: a new order makes the browser draw the whole crowd again
     });
   }
   /* Where everybody is across the screen, in px, and where the finish line is by the course itself. */
@@ -169,7 +179,8 @@
     parts.at = ats;
     put(xs);
     if (over) crownWinner(win, Math.min(1, after / 0.25));
-    if (!frozen) parts.team.step(dt, {
+    parts.team.step(frozen ? 0 : dt, {
+      spot: (i) => parts.spots[i],
       speed: ready ? 0 : Math.min(1.45, speed / 0.9), ready: ready ? 0.35 + 0.65 * p : 0, since: ready || over ? 9 : t, height: parts.size.h, late: (i) => (parts.start[i].back / parts.size.w) * WAVE, effort: (i) => (ready || over ? 1 : B.effort(c.runs[i], p)),
       landed: (i, hard) => { if (Math.random() < 14 / parts.els.length) parts.spray.kick(xs[i] + parts.size.w * 0.32, parts.ys[i] + parts.size.h * 0.95, parts.size.h, hard); },
     });

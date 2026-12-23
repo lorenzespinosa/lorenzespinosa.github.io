@@ -2,21 +2,21 @@
 (function (root) {
   'use strict';
   const calm = root.matchMedia('(prefers-reduced-motion: reduce)');
-  const LIT = '#fffbe8', DARK = '#5b2a45';
-  const glow = (size, color) => `0 0 calc(var(--band) * ${size}) calc(var(--band) * ${size / 4}) ${color}`;
 
-  /* The sign answers: a wave up both sides for right, a blackout flicker for wrong, a sparkle for a win. */
+  /* The sign answers: a wave up both sides for right, a blackout flicker for wrong, a sparkle for a win.
+     Only size and see-through change, because the graphics chip does those alone. Animating the glow itself repaints every bulb and drops frames. */
+  const DIM = 0.16, flash = (size) => [{ opacity: 0, scale: 1 }, { opacity: 1, scale: size }, { opacity: 0, scale: 1 }]; // the lit bulb that lies ready on top, see style.css
   const MOODS = {
-    good: (y) => ({ frames: [{ scale: 1 }, { scale: 1.7, background: LIT, boxShadow: glow(0.8, '#ffe08a') }, { scale: 1 }], time: { delay: (1 - y) * 380, duration: 340, iterations: 2, easing: 'ease-out' } }),
-    bad: () => ({ frames: [{ background: DARK, boxShadow: 'none' }, { background: DARK, boxShadow: 'none', offset: 0.35 }, {}, { background: DARK, boxShadow: 'none', offset: 0.7 }, {}], time: { duration: 620 } }),
-    win: () => ({ frames: [{ scale: 1 }, { scale: 1.8, background: LIT, boxShadow: glow(0.9, '#ffe08a') }, { scale: 1 }], time: { delay: Math.random() * 900, duration: 300, iterations: 6, easing: 'ease-in-out' } }),
+    good: (y) => ({ frames: flash(1.7), on: '::after', time: { delay: (1 - y) * 380, duration: 340, iterations: 2, easing: 'ease-out' } }),
+    bad: () => ({ frames: [{ opacity: DIM }, { opacity: DIM, offset: 0.35 }, { opacity: 1 }, { opacity: DIM, offset: 0.7 }, { opacity: 1 }], time: { duration: 620 } }),
+    win: () => ({ frames: flash(1.8), on: '::after', time: { delay: Math.random() * 900, duration: 300, iterations: 6, easing: 'ease-in-out' } }),
   };
   function mood(name) {
     if (calm.matches) return;
-    const box = document.getElementById('bulbs'), tall = box.clientHeight || 1;
-    [...box.children].forEach((b) => {
-      const { frames, time } = MOODS[name](b.offsetTop / tall);
-      b.animate(frames, time);
+    const box = document.getElementById('bulbs'), tall = box.clientHeight || 1, bulbs = [...box.children], tops = bulbs.map((b) => b.offsetTop);
+    bulbs.forEach((b, i) => {
+      const { frames, on, time } = MOODS[name](tops[i] / tall);
+      b.animate(frames, { ...time, pseudoElement: on });
     });
     if (WORD[name]) requestAnimationFrame(() => document.querySelectorAll('#stage :is(.word, .pts)').forEach((w) => w.animate(...WORD[name]))); // after the screen is redrawn
   }

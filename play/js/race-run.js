@@ -13,7 +13,7 @@
     heart: { rate: 2.6, beats: 1, hop: 0.12, lean: 4, charge: 8 },
   };
   const KICKS = { water: { color: '#fff8f1', up: 260, fall: 900, life: 0.5, size: 0.05 }, grass: { color: '#fff8f1', up: 60, fall: -40, life: 0.5, size: 0.085, puff: true }, road: { color: '#fff8f1', up: 40, fall: -60, life: 0.45, size: 0.08, puff: true } };
-  const MOST = 260, POSED = 26, LAG = 0.09, REACT = 0.14, LAUNCH = 0.22, CROUCH = 0.16; // POSED: how many racers get a new pose in one frame
+  const MOST = 260, POSED = 26, POSED_SLOW = 12, SLOW = 0.019, LAG = 0.09, REACT = 0.14, LAUNCH = 0.22, CROUCH = 0.16; // POSED: how many racers get a new pose in one frame, and how many when frames take longer than SLOW seconds
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), odd = (i, k = 1) => (Math.sin(i * 127.1 * k + 311.7) * 43758.5453) % 1, own = (i, k) => Math.abs(odd(i, k)); // own: a number from 0 to 1 that stays with one racer
   const easeOut = (x) => 1 - (1 - clamp(x, 0, 1)) ** 3;
 
@@ -25,15 +25,16 @@
     for (const { g, name, at } of parts) { const how = pose[name] || extra[name]; if (how) g.setAttribute('transform', posed(how, at)); }
   }
 
-  /* A team of runners. els: one element each, whose first child holds the picture. */
-  function team(els, kind, was) {
-    const n = els.length, g = GAIT[kind], rigs = els.map((e) => joints(e, kind)), bodies = els.map((e) => e.firstElementChild);
+  /* A team of runners. els: one element each, whose first child holds the picture. whole: the element moves in one piece, with its place from spot(i), which halves the work for a crowd. */
+  function team(els, kind, was, whole) {
+    const n = els.length, g = GAIT[kind], rigs = els.map((e) => joints(e, kind)), bodies = whole ? els : els.map((e) => e.firstElementChild);
     const stride = was && was.stride.length === n ? was.stride : els.map((_, i) => own(i)), push = was && was.push.length === n ? was.push : els.map(() => 1);
-    let tick = 0;
-    const each = Math.max(1, Math.ceil(n / POSED));
+    let tick = 0, usual = 1 / 60;
     /* speed 0..1.5: standing to sprinting. ready 0..1: how deep they crouch. effort(i): 1 is the pack's pace. late(i): seconds it waits after GO. landed(i): a foot came down. */
-    function step(dt, { speed, ready = 0, effort, height, since = 9, late, landed }) {
+    function step(dt, { speed, ready = 0, effort, height, since = 9, late, landed, spot }) {
       tick++;
+      if (dt) usual += (dt - usual) * 0.06;
+      const each = Math.max(1, Math.ceil(n / (usual > SLOW ? POSED_SLOW : POSED))); // a slow computer keeps the race smooth and moves the feet less often
       for (let i = 0; i < n; i++) {
         const gone = clamp((since - own(i, 3) * REACT - (late ? late(i) : 0)) / LAUNCH, 0, 1), crouch = ready ? ready : 1 - easeOut(gone), going = ready ? 0 : speed * easeOut(gone);
         push[i] += (effort(i) - push[i]) * Math.min(1, dt * 5);
@@ -44,7 +45,8 @@
         const up = air * g.hop * height * Math.min(1, going) * (1 + Math.max(0, hard) * 0.4), wide = 1 + 0.07 * land + 0.05 * Math.max(0, hard) * going - 0.02 * air * going + crouch * 0.08, tall = 1 - 0.12 * land + 0.03 * air * going - crouch * CROUCH;
         const squeeze = `scale(${wide.toFixed(3)},${tall.toFixed(3)})`, lift = `translate3d(${(-crouch * height * 0.16).toFixed(1)}px,${(-up).toFixed(1)}px,0)`;
         const turn = g.rolls ? stride[i] * 360 : (g.lean + g.charge * hard) * going + (g.arc ? -Math.cos(Math.PI * g.beats * (t - 0.25)) * g.arc * going : 0) - crouch * 5;
-        bodies[i].style.transform = g.rolls ? `${lift} ${squeeze} rotate(${turn.toFixed(1)}deg)` : `${lift} rotate(${turn.toFixed(1)}deg) ${squeeze}`;
+        const move = g.rolls ? `${lift} ${squeeze} rotate(${turn.toFixed(1)}deg)` : `${lift} rotate(${turn.toFixed(1)}deg) ${squeeze}`;
+        bodies[i].style.transform = whole ? `${spot(i)} ${move}` : move;
         if (i % each === tick % each) strike(rigs[i], kind, t, going ? Math.min(1.2, going) : 0.2);
       }
     }

@@ -12,11 +12,11 @@
 
 /* ---- Menu: one color per kind of tool ---- */
 .boxmenu { grid-template-rows: auto minmax(0, 1fr); }
-.tools { display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(6, minmax(0, 1fr)); gap: 1vmin; }
-.tool { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .5em; justify-items: center; text-align: center; background: var(--f); color: var(--say); border-radius: 1.6vmin; padding: 1.5vmin .8vmin 1.5vmin; font-size: min(1.42vw, 2.65vh); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.tools { display: grid; grid-template: repeat(4, minmax(0, 1fr)) / repeat(6, minmax(0, 1fr)); gap: 1vmin; }
+.tool { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .25em; justify-items: center; text-align: center; background: var(--f); color: var(--say); border-radius: 1.6vmin; padding: 1vmin .8vmin; font-size: min(1.42vw, 2.65vh); font-weight: 700; line-height: 1.2; text-wrap: balance; }
 .tool[data-game='exam'] { --f: var(--green); --say: var(--paper); }
 .tool .art { order: -1; height: 100%; width: 100%; min-height: 0; transition: rotate .2s; }
-.tool b { display: block; font: 400 1.24em/1.05 var(--display); margin-bottom: .2em; }
+.tool b { display: block; font: 400 1.24em/1.05 var(--display); margin-bottom: .12em; }
 .tool.id-race { grid-column: span 2; background: var(--coral); color: var(--ink); grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; text-align: left; padding: 0 1vmin 0 2.4vmin; font-size: min(1.6vw, 3vh); }
 [data-xmas='1'] .tool.id-race { color: var(--paper); }
 .tool.id-race .art { order: 0; height: 92%; } .tool.id-race b { font-size: 2.5em; line-height: .98; }
@@ -74,7 +74,7 @@ input[type='date'] { width: 100%; min-height: max(44px, 2.1em); padding: .2em .6
 .lane:nth-child(even), .crowd .course { background: var(--f2); }
 .lane + .lane { border-top: calc(var(--line) * .8) dashed rgb(255 248 241 / .55); }
 .racer { position: absolute; left: 0; top: 0; will-change: transform; }
-.racer > div { transform-origin: 45% 98%; will-change: transform; } .racer.rolls > div { transform-origin: 50% 50%; } .racer.rolls > div:has(.dressed) { transform-origin: 49% 65%; }
+.racer > div { transform-origin: 45% 98%; will-change: transform; } .whole .racer, .whole .racer.won { transform-origin: 45% 98%; } .whole .racer > div { will-change: auto; } .racer.rolls > div { transform-origin: 50% 50%; } .racer.rolls > div:has(.dressed) { transform-origin: 49% 65%; }
 .racer.won { transform-origin: 80% 70%; } .racer.won::before { content: ''; position: absolute; inset: 14% -6% -8%; border-radius: 50%; background: var(--gold); border: var(--line) solid var(--ink); } .crowd .racer.won::before { inset: 0 -14% -14%; } .lane.won { background: #e0a800; } .racer.won > div { position: relative; }
 .racer svg { width: 100%; height: auto; }
 /* The header keeps one row, so the track never changes size in the middle of a race. */
