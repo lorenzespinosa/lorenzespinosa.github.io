@@ -13,6 +13,7 @@
 .new-view .steps li { animation: slide .4s calc(var(--at, 0) * .06s) var(--settle) backwards; }
 @keyframes slide { from { opacity: 0; translate: -6vw 0; } }
 :is(.tile, .steps li):nth-child(2) { --at: 1; } :is(.tile, .steps li):nth-child(3) { --at: 2; } .tile:nth-child(4) { --at: 3; }
+.tile:nth-child(5) { --at: 4; } .tile:nth-child(6) { --at: 5; } .tile:nth-child(7) { --at: 6; } .tile:nth-child(8) { --at: 7; } .tile:nth-child(9) { --at: 8; } .tile:nth-child(10) { --at: 9; }
 .tool:nth-child(3n+2) { --at: 1; } .tool:nth-child(3n) { --at: 2; } .tool:nth-child(n+7) { --at: 3; } .tool:nth-child(n+12) { --at: 5; }
 .title .lights .art { animation: bob 2.4s ease-in-out infinite alternate; } .title .lights .art:nth-child(2) { animation-delay: -.7s; } .title .lights .art:nth-child(3) { animation-delay: -1.5s; } .title .lights .art:nth-child(4) { animation-delay: -2.1s; }
 @keyframes bob { from { translate: 0 3%; rotate: -2deg; } to { translate: 0 -5%; rotate: 2deg; } }
@@ -37,7 +38,8 @@
 @keyframes roll-in { 0% { translate: -34vw -8vh; rotate: -420deg; } 55% { translate: 2vw 0; rotate: 24deg; } 75% { translate: -.6vw 0; rotate: -8deg; } 100% { translate: 0 0; rotate: 0deg; } }
 .enter .callcard { animation: stamp .5s cubic-bezier(.3, 0, .3, 1) both; } .enter .callcard .word { animation: none; }
 .enter .lasts span:first-child { animation: hop .4s var(--spring) backwards; }
-.enter .board .now { animation: lamp-up .5s .5s var(--spring) backwards; }
+.enter .board .now { animation: cell-on .3s .5s ease-out backwards; }
+@keyframes cell-on { from { background: var(--f3); color: var(--paper); } }
 @keyframes lamp-up { from { scale: .4; background: var(--paper); } 50% { scale: 1.35; } }
 .win .card .w { animation: lamp-up .45s var(--spring) backwards; }
 .win .card .w:nth-child(5n+2) { animation-delay: .12s; } .win .card .w:nth-child(5n+3) { animation-delay: .24s; } .win .card .w:nth-child(5n+4) { animation-delay: .36s; } .win .card .w:nth-child(5n) { animation-delay: .48s; }

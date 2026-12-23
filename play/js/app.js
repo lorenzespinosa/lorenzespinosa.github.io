@@ -1,7 +1,7 @@
 /* Oh, It's On! One state object, one render, saved to this device after every move. */
 (function () {
   'use strict';
-  const L = window.LOGIC, C = window.CONTENT, FX = window.FX, ART = window.ART, BOX = window.BOX, R = window.ROSTER, BOARD = window.BOARD, PHOTO = window.PHOTO, esc = L.esc;
+  const L = window.LOGIC, C = window.CONTENT, FX = window.FX, ART = window.ART, BOX = window.BOX, R = window.ROSTER, BOARD = window.BOARD, PHOTO = window.PHOTO, GAMES = window.GAMES, esc = L.esc;
   const $ = (s) => document.querySelector(s);
   const KEY = 'oh-its-on:v1', WIPED = KEY + ':wiped';
 
@@ -20,37 +20,46 @@
       rules: ['One runner per team stands at the start line.', 'The screen names something to find. Go!', 'First to put it in the host’s hands wins. Swap runners every round.'],
       solo: { 0: 'Everybody stands at the start line.', 2: 'First to put it in the host’s hands wins the round.' },
     },
-    ynm: {
-      name: 'Yes, No, Maybe', line: 'One guesser. Backs to the screen.',
-      rules: ['One player turns their back to the TV. Everyone else sees the word.', 'They ask questions. Their team may only answer yes, no or maybe.', 'Guess as many words as you can before the lights go out.'],
-      solo: { 0: 'The player who is up turns their back to the TV. Everyone else sees the word.', 1: 'They ask questions. Everyone else may only answer yes, no or maybe.' },
-    },
+    ...Object.fromEntries(Object.entries(GAMES.all).map(([id, d]) => [id, d.info])),
   };
   const rulesFor = (g) => (g === 'bingo' ? BINGO.rules() : INFO[g].rules.map((r, i) => (solo() && INFO[g].solo[i]) || r));
-  const POINTS = { song: 10, steal: 5, bring: 10, ynm: 10 };
-  const STEAL_SECS = 5, SKIPS = 3;
+  const POINTS = { song: 10, steal: 5, bring: 10 };
+  const STEAL_SECS = 5;
+  /* What the setup screen offers for each game. The newer games bring their own. */
+  const SETUP = { song: { max: 12, secs: [5, 10, 15, 20] }, bring: { rounds: 'Rounds', max: 20, secs: [30, 60, 90] }, ...Object.fromEntries(Object.entries(GAMES.all).map(([id, d]) => [id, d.setup])) };
+  const OWN = {
+    song: { hint: 'words to sing', example: 'corazón\ntahanan\nsummer' }, bring: { hint: 'things to find, such as “Grandpa’s glasses”', example: 'Grandpa’s glasses\nthe TV remote' },
+    ...Object.fromEntries(Object.entries(GAMES.all).map(([id, d]) => [id, d.own])),
+  };
+  const WORDS = { song: C.SONG, bring: C.BRING, ...Object.fromEntries(Object.entries(GAMES.all).map(([id, d]) => [id, d.words])) };
+  const more = () => (S.view === 'game' || S.view === 'results') && S.g ? GAMES.of(S.g.type) : undefined; // one of the newer games, if one is on
 
   /* ================= State ================= */
   const defaultOpts = (place, xmas, kids = false) => {
     const plus = xmas ? ['xmas'] : [];
     return {
       song: { rounds: 3, secs: kids ? 15 : 10, steal: true, packs: ['easy', ...plus] },
-      ynm: { rounds: 1, secs: 90, packs: [...(place === 'work' ? ['work'] : kids ? ['easy'] : ['easy', 'hard']), ...plus] },
       bring: { rounds: 8, secs: 60, packs: [place, ...plus] },
       bingo: { ...BINGO.DEFAULTS },
+      ...Object.fromEntries(Object.entries(GAMES.all).map(([id, d]) => { const o = d.opts({ place, kids }); return [id, { ...o, packs: [...o.packs, ...plus] }]; })),
     };
   };
+  const each = (v) => Object.fromEntries(Object.keys(WORDS).map((id) => [id, v])); // one per game with words
   const fresh = () => {
     const xmas = new Date().getMonth() === 11;
     return {
       view: 'title', place: 'home', xmas, mute: false, music: true,
       mode: 'teams', teams: R.starters('teams'), bench: R.starters('players'),
       night: { people: 10, minutes: 60, move: true, kids: false }, lineup: [],
-      opts: defaultOpts('home', xmas), custom: { song: '', bring: '', ynm: '' }, only: { song: false, bring: false, ynm: false },
-      used: { song: [], bring: [], ynm: [] }, cur: null, g: null, before: [], timer: null, box: BOX.fresh(),
+      opts: defaultOpts('home', xmas), custom: each(''), only: each(false), snaps: [],
+      used: each([]), cur: null, g: null, before: [], timer: null, box: BOX.fresh(),
     };
   };
-  const tidy = (s) => ({ ...R.tidy(s), opts: { ...s.opts, bingo: { ...BINGO.DEFAULTS, ...s.opts.bingo } } }); // saves from before bought bingo cards
+  /* Saves can be older than some of the games, so whatever is missing is filled in. */
+  const tidy = (s) => {
+    const usual = defaultOpts(s.place, s.xmas), opts = Object.fromEntries(Object.entries(usual).map(([id, o]) => [id, { ...o, ...(s.opts || {})[id] }]));
+    return { ...R.tidy(s), opts, custom: { ...each(''), ...s.custom }, only: { ...each(false), ...s.only }, used: { ...each([]), ...s.used } };
+  };
   let S = load() || fresh();
   const solo = () => S.mode === 'players';
   let past = [];
@@ -89,12 +98,12 @@
     clearTimeout(shoutTimer);
     hush();
     BINGO.forget();
-    const { mute, music } = S;
+    const { mute, music, snaps } = S; // not host moves, so U leaves them alone
     const old = tidy({ ...fresh(), ...JSON.parse(past[past.length - 1]) });
     if (BOX_VIEWS.includes(S.view) && !BOX.canUndo(old)) return toast('Nothing to undo here');
     past.pop();
     S = BOX_VIEWS.includes(S.view) ? BOX.keep(old) : old;
-    Object.assign(S, { mute, music });
+    Object.assign(S, { mute, music, snaps });
     ui.paused = false;
     ui.held = !!S.timer;
     if (S.timer) S.timer.end = null;
@@ -118,8 +127,8 @@
     const inBox = S.view === 'tool';
     if (!S.timer) { FX.clock(inBox ? BOX.bulbs(null) : timeIsUp() ? 0 : null); lastSec = null; return; } // time's up: every bulb stays dark
     sync();
-    const t = S.timer, sec = Math.ceil(t.left / 1000);
-    FX.clock(inBox ? BOX.bulbs(t) : t.left / t.dur, sec <= 3 && !(inBox && !BOX.TOOLS[S.box.tool].ticks));
+    const t = S.timer, sec = Math.ceil(t.left / 1000), d = more(), secret = !!(d && d.tick && d.tick(S.g, t, running())); // a secret clock shows and sounds the same until the end
+    if (!secret) FX.clock(inBox ? BOX.bulbs(t) : t.left / t.dur, sec <= 3 && !(inBox && !BOX.TOOLS[S.box.tool].ticks));
     const el = $('#secs');
     if (el) {
       if (el.textContent !== String(sec)) el.textContent = sec;
@@ -129,7 +138,8 @@
     if (sec !== lastSec) {
       if (inBox) { if (lastSec !== null && sec > 0) BOX.second(sec); }
       else if (lastSec !== null && sec > 0 && S.g && S.g.type !== 'bingo') {
-        if (sec <= 3 || S.g.phase === 'count') FX.play('tock');
+        if (secret) FX.play('tick');
+        else if (sec <= 3 || S.g.phase === 'count') FX.play('tock');
         else if (S.g.type === 'song' || sec <= 10) FX.play('tick');
       }
       lastSec = sec;
@@ -140,13 +150,16 @@
   setInterval(pulse, 60);
 
   /* ================= Words ================= */
-  const mine = (game) => (S.custom[game] || '').split('\n').map((x) => x.trim()).filter(Boolean);
+  const typed = (game) => (S.custom[game] || '').split('\n').map((x) => x.trim()).filter(Boolean);
+  function mine(game) {
+    const d = GAMES.of(game) || {};
+    return d.mine ? d.mine() : typed(game).map(d.parse || ((w) => w)).filter(Boolean);
+  }
   const TEAMWORK = /\bteam(mate)?\b/i; // nobody has a teammate when everyone plays alone
   function pool(game) {
-    const own = mine(game).map((w) => (game === 'ynm' ? { w, cat: 'Your word' } : w));
+    const own = mine(game), src = WORDS[game];
     if (S.only[game] && own.length) return own;
-    const src = { song: C.SONG, bring: C.BRING, ynm: C.YNM }[game];
-    const all = [...S.opts[game].packs.flatMap((p) => src[p].words).filter((x) => !solo() || !TEAMWORK.test(x.w || x)), ...own];
+    const all = [...S.opts[game].packs.filter((p) => src[p]).flatMap((p) => src[p].words).filter((x) => !solo() || !TEAMWORK.test(x.w || x)), ...own];
     const seen = new Set();
     return all.filter((x) => { const k = (x.w || x).toLowerCase(); return !seen.has(k) && seen.add(k); });
   }
@@ -186,9 +199,9 @@
       S.before = S.teams.map((t) => t.score);
       S.timer = null;
       if (game === 'song') S.g = { type: 'song', turn: 0, total: o.rounds * S.teams.length, phase: 'ready' };
-      if (game === 'ynm') S.g = { type: 'ynm', turn: 0, total: o.rounds * S.teams.length, phase: 'ready', got: [], skips: SKIPS };
       if (game === 'bring') S.g = { type: 'bring', turn: 0, total: o.rounds, phase: 'ready' };
       if (game === 'bingo') S.g = BINGO.fresh();
+      if (GAMES.of(game)) S.g = { type: game, ...GAMES.of(game).fresh(o) };
     });
   }
   function finish() {
@@ -196,6 +209,7 @@
     if (S.cur.idx !== null && S.lineup[S.cur.idx]) S.lineup[S.cur.idx].done = true;
     S.view = 'results';
     if (S.g.type === 'bingo' && !S.g.winners.length) return;
+    if (more() && more().quiet && more().quiet(S.g)) return;
     FX.play('win');
     party(120);
   }
@@ -221,13 +235,11 @@
     if (g.type === 'song') {
       if (g.phase === 'ready') act(() => { g.word = draw('song'); g.phase = 'play'; start(S.opts.song.secs); FX.play('show'); });
       else if (g.phase === 'done') act(() => nextTurn({ word: null, result: null }));
-    } else if (g.type === 'ynm') {
-      if (g.phase === 'ready') act(() => { g.word = draw('ynm'); g.phase = 'play'; start(S.opts.ynm.secs); FX.play('show'); });
-      else if (g.phase === 'done') act(() => nextTurn({ word: null, got: [], skips: SKIPS }));
     } else if (g.type === 'bring') {
       if (g.phase === 'ready') act(() => { g.phase = 'count'; g.item = null; g.winner = null; start(3); FX.play('tock'); });
       else if (g.phase === 'done') act(() => nextTurn({ item: null, winner: null }));
     } else if (g.type === 'bingo') BINGO.call();
+    else more().next(g, S.opts[g.type]);
   }
   function yes() {
     const g = S.g;
@@ -240,14 +252,7 @@
         S.timer = null; g.phase = 'done'; g.result = { i, pts, steal };
         FX.play('good'); party(60);
       });
-    } else if (g.type === 'ynm' && ['play', 'judge'].includes(g.phase)) {
-      act(() => {
-        award(order(g.turn), POINTS.ynm);
-        g.got = [...g.got, g.word.w];
-        FX.play('good'); party(40);
-        if (g.phase === 'play') g.word = draw('ynm'); else g.phase = 'done';
-      });
-    }
+    } else if (more() && more().yes) more().yes(g);
   }
   function no() {
     const g = S.g;
@@ -258,15 +263,13 @@
         if (S.opts.song.steal) { g.phase = 'steal'; start(STEAL_SECS); } else { S.timer = null; g.phase = 'done'; g.result = null; }
       });
       else if (['steal', 'stealjudge'].includes(g.phase)) act(() => { FX.play('bad'); S.timer = null; g.phase = 'done'; g.result = null; });
-    } else if (g.type === 'ynm') {
-      if (g.phase === 'play') {
-        if (!g.skips) return toast('No skips left');
-        act(() => { g.skips--; g.word = draw('ynm'); FX.play('show'); });
-      } else if (g.phase === 'judge') act(() => { g.phase = 'done'; });
     } else if (g.type === 'bring' && ['play', 'judge'].includes(g.phase)) act(() => { FX.play('bad'); S.timer = null; g.phase = 'done'; g.winner = null; });
+    else if (more() && more().no) more().no(g);
   }
-  function brought(i) {
+  /* A score was tapped, or its number pressed. */
+  function choose(i) {
     const g = S.g;
+    if (S.view === 'game' && more() && more().pick && S.teams[i]) return more().pick(g, i);
     if (S.view !== 'game' || g.type !== 'bring' || !['play', 'judge'].includes(g.phase) || !S.teams[i]) return;
     act(() => { award(i, POINTS.bring); S.timer = null; g.phase = 'done'; g.winner = i; FX.play('good'); party(70); });
   }
@@ -281,7 +284,8 @@
       start(S.opts.bring.secs);
       FX.play('on');
       later(() => FX.bringMe(g.item), 350);
-    } else {
+    } else if (more()) more().timeUp(g);
+    else {
       g.phase = g.phase === 'steal' ? 'stealjudge' : 'judge';
       FX.play('buzz');
       if (g.type !== 'song') later(() => FX.say('timeup'), 700);
@@ -317,12 +321,12 @@
     PHOTO.clear().then(() => toast('Everything is cleared'), () => toast('Cleared, but this browser kept the pictures'));
   }
   const cleanTeams = () => { S.teams = R.clean(S.teams, S.mode); };
-  const setPacks = () => { const d = defaultOpts(S.place, S.xmas, S.night.kids && S.place === 'home'); for (const g of ['song', 'ynm', 'bring']) S.opts[g].packs = d[g].packs; };
+  const setPacks = () => { const d = defaultOpts(S.place, S.xmas, S.night.kids && S.place === 'home'); for (const g of Object.keys(WORDS)) S.opts[g].packs = d[g].packs; };
   const ready = () => {
     const g = S.cur.game;
     if (g === 'bingo') return BINGO.ready();
     if (pool(g).length) return true;
-    toast('Pick at least one word pack');
+    toast(g === 'reveal' ? 'Pick some drawings or add your photos' : 'Pick at least one word pack');
     return false;
   };
 
@@ -352,11 +356,17 @@
   BOARD.connect({ get S() { return S; }, act, change, btn, chip, sys });
   PHOTO.connect({
     btn, toast, modal: (m) => openModal(m), redraw: () => renderModal(), close: () => closeModal(),
+    many: (files) => { if (ui.modal === 'snaps') GAMES.of('reveal').addPhotos(files); },
     dropped: (i, file) => { if (S.view === 'setup' && !ui.modal) BOARD.photo(i, file); },
   });
   BINGO.connect({
-    get S() { return S; }, act, change, save, start, toast, party, btn, chip, render: () => render(), modal: (m) => openModal(m),
+    get S() { return S; }, act, change, save, start, toast, party, btn, chip, wait: (secs) => { start(secs); if (ui.modal) { hold(); ui.resumeOnClose = true; } save(); }, render: () => render(), modal: (m) => openModal(m),
     sys: () => sys(), checked: (c) => { ui.check = c; renderModal(); },
+  });
+
+  GAMES.connect({
+    get S() { return S; }, act, change, save, start, toast, party, btn, chip, who, award, draw, later, nextTurn, finish, solo, words: BOARD.words, sys: () => sys(),
+    word: (w) => word(w), upNow: (t) => upNow(t), lead: (g, t) => lead(g, t), clock: () => clockEl(),
   });
 
   /* ================= Views ================= */
@@ -402,9 +412,9 @@
         <div class="tiles">${L.GAMES.map((g, i) => {
           const slots = S.lineup.filter((x) => x.game === g), isNext = up >= 0 && S.lineup[up].game === g;
           const tag = isNext ? '<span class="tag next">Up next</span>' : slots.length && slots.every((x) => x.done) ? '<span class="tag done">Played</span>' : '';
-          return `<button class="tile" data-game="${g}" data-a="open" data-v="${g}"><div class="tile-copy"><div class="tile-key"><kbd>${i + 1}</kbd>${tag}</div><h2>${INFO[g].name}</h2><p>${INFO[g].line}</p></div>${ART.picture(g, S.xmas)}</button>`;
+          return `<button class="tile" data-game="${g}" data-a="open" data-v="${g}"><div class="tile-copy"><div class="tile-key"><kbd>${(i + 1) % 10}</kbd>${tag}</div><h2>${INFO[g].name}</h2><p>${INFO[g].line}</p></div>${ART.picture(g, S.xmas)}</button>`;
         }).join('')}</div>
-        <button class="boxbar" data-a="box"><kbd>5</kbd><b>Party Box</b><span>Races, wheels, dice and timers</span><i>${['race', 'wheel', 'dice', 'countdown'].map((x) => ART.picture(x)).join('')}</i></button></div>`;
+        <button class="boxbar" data-a="box"><kbd>B</kbd><b>Party Box</b><span>Races, wheels, dice and timers</span><i>${['race', 'wheel', 'dice', 'countdown'].map((x) => ART.picture(x)).join('')}</i></button></div>`;
     },
 
     rules: () => {
@@ -418,10 +428,15 @@
     shout: () => (ui.shout ? `<div class="shout" data-a="next"><div class="logo its" role="img" aria-label="It’s On!">${ART.sign()}${S.xmas ? HAT : ''}</div></div>`
       : '<div class="shout" data-a="next"><div class="big oh">Oh…</div><p>Everybody, get ready to shout</p></div>'),
 
-    game: () => PLAY[S.g.type](),
+    game: () => {
+      if (!more()) return PLAY[S.g.type]();
+      const p = more().play(S.g);
+      return frame(p.title, p.mid + heldEl(), p.ctl);
+    },
 
     results: () => {
       if (S.cur.game === 'bingo') return BINGO.results();
+      if (more() && more().results) return more().results(S.g);
       return BOARD.results(`After ${INFO[S.cur.game].name}`, upNext() >= 0 || !S.lineup.length ? 'Keep going' : 'Back to games');
     },
 
@@ -430,21 +445,22 @@
     winner: BOARD.winner,
   };
 
-  const describe = ({ game, opts: o }) => ({
-    song: () => `${o.rounds} ${o.rounds === 1 ? 'turn' : 'turns'} each`, ynm: () => `${o.rounds} ${o.rounds === 1 ? 'turn' : 'turns'} each`,
-    bring: () => `${o.rounds} rounds`, bingo: () => L.RULES[L.ruleOf({ ...S.opts.bingo, ...o })].label,
-  }[game]());
+  const describe = ({ game, opts: o }) => {
+    if (GAMES.of(game)) return GAMES.of(game).describe({ ...S.opts[game], ...o });
+    return { song: () => `${o.rounds} ${o.rounds === 1 ? 'turn' : 'turns'} each`, bring: () => `${o.rounds} rounds`, bingo: () => L.RULES[L.ruleOf({ ...S.opts.bingo, ...o })].label }[game]();
+  };
 
   function options(g, o) {
     if (g === 'bingo') return BINGO.options();
-    const packs = Object.entries({ song: C.SONG, ynm: C.YNM, bring: C.BRING }[g]);
-    const own = mine(g).length;
+    const u = SETUP[g], own = mine(g).length, [open, label] = u.ownButton || ['words', (n) => (n ? `Your own (${n})` : 'Add your own')];
+    const mins = `<span class="hint">About ${L.estimate(g, o, S.teams.length)} minutes</span>`;
     return `
-      <div class="pair"><div class="field"><b>${g === 'bring' ? 'Rounds' : BOARD.words().per}</b>${stepper('rounds', o.rounds, 'Rounds')}<span class="hint">About ${L.estimate(g, o, S.teams.length)} minutes</span></div>
-      ${g === 'song' ? `<div class="field"><b>Allow steals?</b><div class="chips">${chip('steal', '1', 'Yes', o.steal)}${chip('steal', '', 'No', !o.steal)}</div></div>` : ''}</div>
-      <div class="field"><b>Time limit</b><div class="chips">${{ song: [5, 10, 15, 20], ynm: [60, 90, 120], bring: [30, 60, 90] }[g].map((n) => chip('secs', n, `${n} sec`, o.secs === n)).join('')}</div></div>
-      <div class="field"><b>Words</b><div class="chips">${packs.map(([k, p]) => chip('pack', k, p.label, o.packs.includes(k))).join('')}</div></div>
-      <div class="row" style="justify-content:flex-start">${btn('words', own ? `Your words (${own})` : 'Add your own words', { c: 'flat' })}</div>`;
+      ${u.max ? `<div class="pair"><div class="field"><b>${u.rounds || BOARD.words().per}</b>${stepper('rounds', o.rounds, 'Rounds')}${mins}</div>
+      ${g === 'song' ? `<div class="field"><b>Allow steals?</b><div class="chips">${chip('steal', '1', 'Yes', o.steal)}${chip('steal', '', 'No', !o.steal)}</div></div>` : ''}</div>` : ''}
+      ${u.extra ? u.extra(o, { chip }) + mins : ''}
+      ${u.secs ? `<div class="field"><b>${u.secsName || 'Time limit'}</b><div class="chips">${u.secs.map((n) => chip('secs', n, `${n} sec`, o.secs === n)).join('')}</div></div>` : ''}
+      <div class="field"><b>${u.packs || { quiz: 'Questions about', hot: 'Topics' }[g] || 'Words'}</b><div class="chips">${Object.entries(WORDS[g]).map(([k, p]) => chip('pack', k, p.label, o.packs.includes(k))).join('')}</div></div>
+      <div class="row" style="justify-content:flex-start">${btn(open, label(own), { c: 'flat' })}</div>`;
   }
 
   const clockEl = () => (S.timer ? `<div class="secs" id="secs">${Math.ceil(S.timer.left / 1000)}</div>` : '');
@@ -467,14 +483,6 @@
       return frame(title, `<div class="row">${steal ? '<span class="say">Steal it,</span>' : ''}${who(steal ? thief : me)}</div>${word(g.word)}${judge ? '<div class="say">Time’s up! Did they sing it?</div>' : clockEl()}${heldEl()}`,
         btn('no', steal || !S.opts.song.steal ? 'No points' : 'Missed it', { k: '←', c: 'no' }) + btn('yes', 'They sang it', { k: '→', c: 'yes' }));
     },
-    ynm() {
-      const g = S.g, me = team(g.turn), n = S.teams.length, title = `Turn ${Math.floor(g.turn / n) + 1} of ${g.total / n}`;
-      if (g.phase === 'ready') return frame(title, `${lead('ynm', 'You’re up,')}${upNow(me)}<div class="say">${solo() ? 'Turn your back to the screen.' : 'Pick a guesser and turn their back to the screen.'} Everyone else can look.</div>`, btn('next', 'Backs are turned', { k: 'Space', c: 'go' }));
-      if (g.phase === 'done') return frame(title, `<div class="huge big ${g.got.length ? '' : 'words'}">${g.got.length ? `<span class="pts">+${g.got.length * POINTS.ynm}</span>` : 'No points'}</div>${who(me)}<div class="say">${g.got.length ? `${g.got.length} ${g.got.length === 1 ? 'word' : 'words'} guessed. You can turn around now.` : 'Tough words. You can turn around now.'}</div><div class="got">${g.got.map((w) => `<span>${esc(w)}</span>`).join('')}</div>`, btn('undo', 'Undo', { k: 'U' }) + btn('next', g.turn + 1 >= g.total ? 'See the scores' : BOARD.words().next, { k: 'Space', c: 'go' }));
-      const judge = g.phase === 'judge';
-      return frame(title, `<div class="row">${who(me)}<span class="say">${g.word.cat === 'Your word' ? '' : `Say the clue: ${esc(g.word.cat)}`}</span></div>${word(g.word.w)}${judge ? '<div class="say">Time’s up! Did they get this last one?</div>' : clockEl()}${heldEl()}`,
-        (judge ? btn('no', 'No', { k: '←', c: 'no' }) : btn('no', `Skip (${g.skips} left)`, { k: '←', c: 'no', off: !g.skips })) + btn('yes', 'Got it', { k: '→', c: 'yes' }));
-    },
     bring() {
       const g = S.g, title = `Round ${g.turn + 1} of ${g.total}`;
       if (g.phase === 'ready') return frame(title, `<div class="lead solo">${ART.picture('bring', S.xmas)}</div><div class="wordbox"><div class="word fit">Runners ready?</div></div><div class="say">${solo() ? 'Everybody runs. Be the first back.' : 'One runner per team. New runner every round.'}</div>`, btn('next', 'Count us down', { k: 'Space', c: 'go' }));
@@ -487,15 +495,19 @@
   };
 
   const MODAL = {
-    help: () => `<h2>Host keys</h2><div class="keys">${[['Space', 'Next, start or call a number'], ['→', 'Correct'], ['←', 'Missed, skip or nobody'], ['1 to 9, 0', 'Pick a game, a cup, or who brought it'], ['U', 'Undo the last move'], ['P', 'Pause and hide the screen'], ['S', 'Fix the scores'], ['M', 'Sound on or off'], ['T', 'Background music on or off'], ['B, R, A', 'Bingo: check a card, repeat the number, auto-call'], ['F', 'Full screen'], ['Esc', 'Go back in the Party Box'], ['?', 'Show these keys']].map(([k, d]) => `<kbd>${k}</kbd><span>${d}</span>`).join('')}</div><p class="hint">The host’s voice is made with AI. The music and sounds are made with code.</p><div class="row">${btn('close', 'Got it', { c: 'go' })}</div>`,
+    help: () => `<h2>Host keys</h2><div class="keys">${[['Space', 'Next, start or call a number. In Bingo, hold it to shake the balls'], ['→', 'Correct'], ['←', 'Missed, skip or nobody'], ['1 to 9, 0', 'Pick a game, a cup, or who gets the points'], ['B', 'Open the Party Box from the menu'], ['U', 'Undo the last move'], ['P', 'Pause and hide the screen'], ['S', 'Fix the scores'], ['M', 'Sound on or off'], ['T', 'Background music on or off'], ['B, R, A', 'Bingo: check a card, repeat the number, auto-call'], ['F', 'Full screen'], ['Esc', 'Go back in the Party Box'], ['?', 'Show these keys']].map(([k, d]) => `<kbd>${k}</kbd><span>${d}</span>`).join('')}</div><p class="hint">The host’s voice is made with AI. The music and sounds are made with code.</p><div class="row">${btn('close', 'Got it', { c: 'go' })}</div>`,
     scores: BOARD.scores, reset: BOARD.reset, wipe: BOARD.wipe, photo: PHOTO.modal,
-    words: () => { const g = S.cur.game; return `<h2>Your own words</h2><p>One per line, in any language: ${{ song: 'words to sing', ynm: 'names, places and inside jokes to guess', bring: 'things to find, such as “Grandpa’s glasses”' }[g]}.</p><textarea id="mywords" aria-label="Your own words, one per line" placeholder="${{ song: 'corazón&#10;tahanan&#10;summer', ynm: 'Uncle Ben&#10;our old car&#10;Boracay', bring: 'Grandpa’s glasses&#10;the TV remote' }[g]}">${esc(S.custom[g])}</textarea><div class="chips">${chip('only', '', 'Mix with the built-in words', !S.only[g])}${chip('only', '1', 'Use only my words', S.only[g])}</div><p class="hint">Saved on this computer only.</p><div class="row">${btn('close', 'Save', { c: 'go' })}</div>`; },
+    words: () => {
+      const g = S.cur.game, own = OWN[g];
+      return `<h2>Add your own</h2><p>One per line, in any language: ${esc(own.hint)}.${own.format ? ` ${own.format}` : ''}</p><textarea id="mywords" aria-label="Your own, one per line" placeholder="${esc(own.example)}">${esc(S.custom[g])}</textarea><div class="chips">${chip('only', '', 'Mix with the built-in ones', !S.only[g])}${chip('only', '1', 'Use only mine', S.only[g])}</div><p class="hint">Saved on this computer only.</p><div class="row">${btn('close', 'Save', { c: 'go' })}</div>`;
+    },
+    snaps: () => GAMES.of('reveal').modal(),
     print: () => `<h2>Print bingo cards</h2><p>Each card has its own number. Card 12 is always the same card, so you can keep these and use them again.</p>
       <div class="two"><div class="field"><b><label for="pcount">How many cards?</label></b><input type="number" id="pcount" min="1" max="200" value="${Math.min(200, S.night.people)}"></div><div class="field"><b><label for="pfrom">Start at card number</label></b><input type="number" id="pfrom" min="1" max="${L.MAX_CARD}" value="1"></div></div>
       <div class="field"><b>Size</b><div class="chips">${chip('psize', '4', '4 per page', ui.psize !== 2)}${chip('psize', '2', '2 per page, large print', ui.psize === 2)}</div></div>
       <div class="row">${btn('close', 'Cancel')}${btn('doprint', 'Print', { c: 'go' })}</div>`,
     check: () => BINGO.modal(ui.check),
-    end: () => `<h2>End this game?</h2><p>${S.g.type === 'bingo' ? 'You’ll see who won so far.' : 'Points so far are kept, and you’ll see the scores.'}</p><div class="row">${btn('close', 'Keep playing')}${btn('finish', 'End it', { c: 'go' })}</div>`,
+    end: () => `<h2>End this game?</h2><p>${S.g.type === 'bingo' ? 'You’ll see who won so far.' : more() && more().noBar ? 'There are no points in this one.' : 'Points so far are kept, and you’ll see the scores.'}</p><div class="row">${btn('close', 'Keep playing')}${btn('finish', 'End it', { c: 'go' })}</div>`,
   };
 
   /* ================= Render ================= */
@@ -525,10 +537,11 @@
     const g = S.g;
     if (S.view === 'shout' || ui.paused) return null;
     if (S.view === 'tool') return BOX.tune();
-    if (S.view === 'game') return { song: null, bingo: 'lounge', ynm: 'think', bring: g.phase === 'play' ? 'chase' : g.phase === 'count' ? null : 'think' }[g.type];
+    if (S.view === 'game' && more()) return more().tune(g);
+    if (S.view === 'game') return { song: null, bingo: 'lounge', bring: g.phase === 'play' ? 'chase' : g.phase === 'count' ? null : 'think' }[g.type];
     return S.xmas ? 'sleigh' : 'lobby';
   }
-  const hasBar = () => S.view === 'hub' || (S.view === 'game' && S.g.type !== 'bingo'); // bingo is for everybody, not for teams
+  const hasBar = () => S.view === 'hub' || (S.view === 'game' && S.g.type !== 'bingo' && !(more() && more().noBar)); // some games are for everybody, not for teams
   function render() {
     const g = S.g, inGame = S.view === 'game';
     document.documentElement.dataset.xmas = S.xmas ? '1' : '';
@@ -551,12 +564,14 @@
     if (inGame && stage.className && wordWas && word() === wordWas) stage.classList.add('same-word'); // a word that stays does not land again
     stage.querySelectorAll('.sheet').forEach((s, i) => { s.scrollTop = scroll[i] || 0; });
     let active = -1;
-    if (inGame && g.phase !== 'done' && (g.type === 'song' || g.type === 'ynm')) active = order(g.turn + (g.type === 'song' && g.phase.startsWith('steal') ? 1 : 0));
+    const d = inGame ? more() : undefined;
+    if (inGame && g.phase !== 'done' && g.type === 'song') active = order(g.turn + (g.phase.startsWith('steal') ? 1 : 0));
+    if (d && d.active) active = d.active(g);
     const bar = $('#bar');
-    const picking = inGame && g.type === 'bring' && ['play', 'judge'].includes(g.phase);
+    const everyone = S.teams.map((_, i) => i), picking = d ? (d.picking ? d.picking(g) : null) : inGame && g.type === 'bring' && ['play', 'judge'].includes(g.phase) ? everyone : null;
     bar.className = BOARD.barClass(active);
     bar.style.setProperty('--cols', Math.ceil(S.teams.length / 2));
-    bar.innerHTML = hasBar() ? BOARD.bar(active, picking) : '';
+    bar.innerHTML = hasBar() ? BOARD.bar({ active, picking, out: d && d.out ? d.out(g) : [], marked: d && d.marked ? d.marked(g) : [] }) : '';
     MOTION.scores(S.teams);
     if (hadFocus) { const el = [...frame.querySelectorAll('[data-a]')].find((e) => e.dataset.a === hadFocus[0] && (e.dataset.v || '') === (hadFocus[1] || '')); if (el) el.focus({ preventScroll: true }); }
     if (S.view === 'results' && stage.className) countUp();
@@ -603,6 +618,8 @@
       }
       el.style.fontSize = Math.floor(lo) + 'px';
     });
+    const even = [...document.querySelectorAll('.fit.even')], least = Math.min(...even.map((el) => parseFloat(el.style.fontSize))); // four answers, one size
+    even.forEach((el) => { el.style.fontSize = `${least}px`; });
   }
   let toastTimer = 0;
   function toast(msg) {
@@ -615,6 +632,7 @@
 
   /* ================= Pausing and overlays ================= */
   function pause() {
+    CAGE.stop(); // the balls go back, and auto-call has a clock to stop again
     if (ui.modal) return;
     if (S.view === 'tool' && BOX.pauses()) return;
     if (BOX.stopsInPlace() && S.timer) { if (running()) { hold(); ui.held = true; } else resume(); save(); render(); return; }
@@ -631,10 +649,15 @@
     if (name === 'check') ui.check = null;
     renderModal();
   }
+  /* Questions and pairs have a shape. Say it when a line doesn't have it, or it would just never come up. */
+  function notRead(game) {
+    const parse = (GAMES.of(game) || {}).parse, bad = parse ? typed(game).filter((x) => !parse(x)) : [];
+    if (bad.length) toast(`${bad.length} ${bad.length === 1 ? 'line' : 'lines'} can’t be used yet: “${bad[0].slice(0, 30)}”`);
+  }
   function closeModal() {
     if (!ui.modal) return;
     const w = $('#mywords');
-    if (w) S.custom[S.cur.game] = w.value;
+    if (w) { S.custom[S.cur.game] = w.value; notRead(S.cur.game); }
     ui.modal = null;
     if (ui.resumeOnClose) resume();
     ui.resumeOnClose = false;
@@ -657,8 +680,8 @@
   const curOpts = () => S.opts[S.cur.game];
   const A = {
     box: BOX.menu, bx: BOX.command,
-    next, yes, no, undo, pause, close: closeModal, ...BINGO.actions, ...BOARD.actions, ...PHOTO.actions, doprint: printCards,
-    help: () => openModal('help'), scores: () => openModal('scores'), words: () => openModal('words'), print: () => openModal('print'),
+    next, yes, no, undo, pause, close: closeModal, ...BINGO.actions, ...BOARD.actions, ...PHOTO.actions, ...Object.assign({}, ...Object.values(GAMES.all).map((d) => d.actions)), doprint: printCards,
+    help: () => openModal('help'), scores: () => openModal('scores'), words: () => openModal('words'), snaps: () => openModal('snaps'), print: () => openModal('print'),
     exit: () => openModal('end'), ask: (v) => openModal(v),
     mute: () => change(() => { S.mute = !S.mute; }),
     full: () => { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => toast('Full screen isn’t available here')); },
@@ -676,9 +699,10 @@
     minutes: (v) => change(() => { S.night.minutes = +v; }),
     move: (v) => change(() => { S.night.move = !!v; }),
     kids: (v) => change(() => { S.night.kids = !!v; }),
-    rounds: (v) => change(() => { const max = { song: 12, ynm: 5, bring: 20 }[S.cur.game]; curOpts().rounds = Math.min(max, Math.max(1, curOpts().rounds + +v)); }),
+    rounds: (v) => change(() => { const { max } = SETUP[S.cur.game]; curOpts().rounds = Math.min(max, Math.max(1, curOpts().rounds + +v)); }),
     secs: (v) => change(() => { curOpts().secs = +v; }),
     pack: (v) => change(() => { curOpts().packs = toggleIn(curOpts().packs, v); }),
+    opt: (v) => change(() => { const [k, x] = v.split(':'); curOpts()[k] = Number(x) || x; }),
     steal: (v) => change(() => { curOpts().steal = !!v; }),
     pattern: (v) => change(() => { S.opts.bingo.pattern = v; }),
     music: () => change(() => { S.music = !S.music; toast(S.music ? 'Music on' : 'Music off'); }),
@@ -686,7 +710,7 @@
     only: (v) => { S.custom[S.cur.game] = $('#mywords').value; S.only[S.cur.game] = !!v; renderModal(); },
     psize: (v) => { const keep = [$('#pcount').value, $('#pfrom').value]; ui.psize = +v; renderModal(); [$('#pcount').value, $('#pfrom').value] = keep; },
     adj: (v) => { const [i, d] = v.split(',').map(Number); act(() => { S.teams[i].score += d; }); },
-    brought: (v) => brought(+v),
+    pick: (v) => choose(+v),
   };
   document.addEventListener('click', (e) => {
     FX.wake();
@@ -703,6 +727,12 @@
     if (e.target.dataset.box) BOX.input(e.target);
     if (e.target.dataset.bingo) BINGO.input(e.target);
   });
+  /* Bingo's next number can be held, with a finger or the mouse too. The click that follows finds the balls already rolling. */
+  const holds = (e) => S.view === 'game' && S.g.type === 'bingo' && !ui.paused && !!e.target.closest('#stage [data-a="next"]:not(:disabled)');
+  document.addEventListener('pointerdown', (e) => { if (e.button || !holds(e)) return; FX.wake(); BINGO.call(true); });
+  document.addEventListener('contextmenu', (e) => { if (CAGE.rolling || holds(e)) e.preventDefault(); });
+  ['pointerup', 'pointercancel'].forEach((x) => addEventListener(x, () => BINGO.keyUp(' ')));
+  document.addEventListener('keyup', (e) => BINGO.keyUp(e.key.toLowerCase()));
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     FX.wake();
@@ -715,7 +745,7 @@
       return;
     }
     const k = e.key.toLowerCase();
-    if ((k === ' ' || k === 'enter') && t.matches('button, a')) return; // a focused button works as normal
+    if ((k === ' ' || k === 'enter') && t.matches('button, a') && !holds(e)) return; // a focused button works as normal
     if (e.repeat) { if (k === ' ') e.preventDefault(); return; }
     if (k === 'm') return A.mute();
     if (k === 't') return A.music();
@@ -733,12 +763,12 @@
     else if (k === 'u') undo();
     else if (k === '?') openModal('help');
     else if (k === 's' && (hasBar() || S.view === 'tool')) openModal('scores');
-    else if (n >= 1 && n <= 4 && S.view === 'hub') A.open(L.GAMES[n - 1]);
-    else if (n === 5 && S.view === 'hub') BOX.menu();
-    else if (/^\d$/.test(k) && inGame) brought((n + 9) % 10);
+    else if (/^\d$/.test(k) && S.view === 'hub') A.open(L.GAMES[(n + 9) % 10]);
+    else if (k === 'b' && S.view === 'hub') BOX.menu();
+    else if (/^\d$/.test(k) && inGame) choose((n + 9) % 10);
   });
   addEventListener('resize', fit);
-  addEventListener('pagehide', () => { if (!ui.wiped) save(); });
+  addEventListener('pagehide', () => { if (!ui.wiped) { CAGE.stop(); save(); } });
   addEventListener('storage', (e) => { if (e.key === WIPED && e.newValue) { ui.wiped = true; try { sessionStorage.removeItem(KEY + ':undo'); } catch { /* nothing kept */ } location.reload(); } }); // wiped in another tab: this one must not bring it back
   if (document.fonts) { document.fonts.ready.then(fit); document.fonts.addEventListener('loadingdone', fit); } // big words fit again once the real letters arrive
 

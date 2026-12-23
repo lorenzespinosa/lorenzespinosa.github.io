@@ -49,3 +49,16 @@ button.ball, .callcard, .board button { font: inherit; padding: 0; cursor: point
 .wincards { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4vh 1.2vw; }
 .wincards li { display: flex; align-items: center; gap: .5em; background: var(--paper); color: var(--ink); border: var(--line) solid var(--ink); border-radius: .45em; padding: .25em .8em .25em .35em; font-weight: 800; font-size: clamp(18px, min(2.6vw, 4.6vh), 48px); line-height: 1.1; } .lots li { font-size: clamp(16px, min(2vw, 3.6vh), 38px); }
 .wincards b { width: 1.6em; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--gold); border: var(--line) solid var(--ink); font: 400 .85em/1 var(--display); }
+
+/* ---- The ball cage, over everything but the bulbs ---- */
+#cage { position: fixed; inset: var(--band); z-index: 12; border-radius: clamp(12px, 2.4vmin, 26px); overflow: hidden; background: radial-gradient(ellipse 58% 62% at 50% 42%, #4457ea 0 63%, #1d2c9e 63.2%); animation: cage-in .14s ease-out; }
+[data-xmas='1'] #cage { background: radial-gradient(ellipse 58% 62% at 50% 42%, #17795a 0 63%, #073a29 63.2%); }
+@keyframes cage-in { from { opacity: 0; } }
+#cage canvas { width: 100%; height: 100%; display: block; }
+#cage p { position: absolute; left: 0; right: 0; bottom: 3.5vh; text-align: center; font: 400 clamp(24px, 6.4vmin, 78px)/1 var(--display); color: var(--gold); text-shadow: var(--outline); opacity: 0; translate: 0 40%; transition: opacity .2s, translate .2s; }
+#cage.ready p { opacity: 1; translate: 0 0; }
+.rolling #bulbs[data-mode='chase'] i { animation-duration: .9s; animation-delay: calc(var(--n) * -.225s); }
+#stage:has(.bingo) [data-a='next'] { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+@media (max-width: 760px) { #cage { bottom: 0; border-radius: 12px 12px 0 0; } #cage p { bottom: 22vh; } }
+.bingo .lasts b { font-weight: 800; color: var(--say); white-space: normal; text-align: center; }
+.bingo :is(.ball, .callcard) { position: relative; }

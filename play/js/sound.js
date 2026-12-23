@@ -37,16 +37,33 @@
   }
 
   /* ---- Effects ---- */
-  function play(id) {
+  function play(id, { rate = 1, level = 1 } = {}) {
     if (!ctx || muted || !packs.effects[id]) return;
     const go = (b) => {
       if (!b || muted) return;
       const s = ctx.createBufferSource();
       s.buffer = b;
-      s.connect(fxOut);
+      s.playbackRate.value = rate;
+      s.connect(level === 1 ? fxOut : gain(level, fxOut));
       s.start();
     };
     if (buffers[id]) go(buffers[id]); else decode(id, packs.effects[id]).then(go);
+  }
+
+  /* An effect that goes on until it is stopped. Silent when the sound is off, and stopped by M. */
+  let looping = null;
+  function loop(id, from, to) {
+    if (looping) looping.stop();
+    if (!ctx || muted || !buffers[id]) return null;
+    const s = ctx.createBufferSource(), vol = gain(0, fxOut);
+    Object.assign(s, { buffer: buffers[id], loop: true, loopStart: from, loopEnd: to });
+    s.connect(vol);
+    s.start(0, from);
+    looping = {
+      level: (x) => vol.gain.setTargetAtTime(x, ctx.currentTime, 0.08),
+      stop: () => { vol.gain.setTargetAtTime(0, ctx.currentTime, 0.015); s.stop(ctx.currentTime + 0.1); looping = null; },
+    };
+    return looping;
   }
 
   /* ---- Music: one loop at a time, faded in and out. Each file is fetched the first time it is needed. ---- */
@@ -174,7 +191,7 @@
   function setMuted(m) {
     if (m === muted) return;
     muted = m;
-    if (m) hush();
+    if (m) { hush(); if (looping) looping.stop(); }
     music(wanted);
   }
   function setMusic(on) {
@@ -182,5 +199,5 @@
     musicOn = on;
     music(wanted);
   }
-  root.SOUND = { wake, play, music, ready, tempo, dip, setMusic, say, speak, call, bringMe, setMuted, slug, hush, fetchPack, get tune() { return current && current.id; }, get speaking() { return speaking; } };
+  root.SOUND = { wake, play, loop, quiet: duck, music, ready, tempo, dip, setMusic, say, speak, call, bringMe, setMuted, slug, hush, fetchPack, get tune() { return current && current.id; }, get speaking() { return speaking; } };
 })(window);

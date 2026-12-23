@@ -40,11 +40,14 @@
       if (old.length) await work('readwrite', (s) => { old.forEach((id) => s.delete(id)); });
     } catch { /* no storage here: pictures still work until the page closes */ }
   }
+  let wipes = 0; // photos still being opened when everything is wiped must not come back
   async function clear() {
+    wipes++;
     [...urls.keys()].forEach(forget);
     if (!root.indexedDB) return; // then nothing was ever kept
     await work('readwrite', (s) => { s.clear(); });
   }
+  const src = (id) => urls.get(id);
   const has = (t) => !!t.pic && urls.has(t.pic);
   const face = (t) => (has(t) ? `<img class="face" src="${urls.get(t.pic)}" alt="" decoding="sync" draggable="false">` : `<span class="face" aria-hidden="true">${esc(([...t.name.trim()][0] || '?').toUpperCase())}</span>`);
 
@@ -111,8 +114,8 @@
     }, 1000);
   }
 
-  function shrink(from, w, h) {
-    const k = Math.min(1, WORK / Math.max(w, h)), c = document.createElement('canvas');
+  function shrink(from, w, h, most = WORK) {
+    const k = Math.min(1, most / Math.max(w, h)), c = document.createElement('canvas');
     c.width = Math.max(1, Math.round(w * k));
     c.height = Math.max(1, Math.round(h * k));
     c.getContext('2d').drawImage(from, 0, 0, c.width, c.height);
@@ -124,15 +127,42 @@
     const my = ++turn, heic = HEIC.test(file.type) || HEIC.test(file.name);
     stopCamera();
     if (file.type && !file.type.startsWith('image/')) return set({ step: 'choose', error: 'That is not a picture. Try a JPG or PNG.' });
+    try {
+      const pic = await opened(file, WORK);
+      if (my === turn) place(pic);
+    } catch {
+      if (my === turn) set({ step: 'choose', error: heic ? 'This browser can’t open iPhone HEIC photos. Save it as a JPG first.' : 'That picture can’t be opened. Try a JPG or PNG.' });
+    }
+  }
+  async function opened(file, most) {
     const url = URL.createObjectURL(file), img = new Image();
     try {
       await new Promise((done, fail) => { img.onload = done; img.onerror = fail; img.src = url; });
-      if (my !== turn) return;
       if (!img.naturalWidth) throw new Error('empty');
-      place(shrink(img, img.naturalWidth, img.naturalHeight));
-    } catch {
-      if (my === turn) set({ step: 'choose', error: heic ? 'This browser can’t open iPhone HEIC photos. Save it as a JPG first.' : 'That picture can’t be opened. Try a JPG or PNG.' });
+      return shrink(img, img.naturalWidth, img.naturalHeight, most);
     } finally { URL.revokeObjectURL(url); }
+  }
+  const jpeg = async (canvas) => { const blob = await new Promise((r) => { canvas.toBlob(r, 'image/jpeg', QUALITY); }); return blob && blob.arrayBuffer(); };
+  async function store(bytes) {
+    const id = `p${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    show(id, bytes);
+    try { await work('readwrite', (s) => { s.put(bytes, id); }); } catch { H.toast('This browser can’t keep pictures. It’s here until you close the page.'); }
+    return id;
+  }
+  /* A whole photo, not cut to a square. Gives back its id and shape, or nothing if it can't be opened. */
+  async function keep(file, most) {
+    const was = wipes;
+    try {
+      const pic = await opened(file, most), paper = document.createElement('canvas');
+      paper.width = pic.width;
+      paper.height = pic.height;
+      const g = paper.getContext('2d');
+      g.fillStyle = '#fff8f1'; // see-through pictures get a paper background
+      g.fillRect(0, 0, paper.width, paper.height);
+      g.drawImage(pic, 0, 0);
+      const bytes = await jpeg(paper);
+      return bytes && was === wipes ? { id: await store(bytes), r: Math.round((pic.width / pic.height) * 1000) / 1000 } : null;
+    } catch { return null; }
   }
   /* Faces sit in the upper half of tall photos, so those start a little higher. */
   function place(pic) {
@@ -190,16 +220,12 @@
     const { save: done, size } = job, out = document.createElement('canvas'), my = turn;
     out.width = out.height = size;
     paint(out);
-    const blob = await new Promise((r) => { out.toBlob(r, 'image/jpeg', QUALITY); });
-    const bytes = blob && await blob.arrayBuffer();
+    const bytes = await jpeg(out);
     if (my !== turn || !job) return; // closed in the meantime
     if (!bytes) return set({ saving: false, step: 'choose', error: 'That picture can’t be saved. Try another one.' });
-    const id = `p${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
-    show(id, bytes);
     H.close();
-    done(id);
+    done(await store(bytes));
     root.FX.play('good');
-    try { await work('readwrite', (s) => { s.put(bytes, id); }); } catch { H.toast('This browser can’t keep pictures. It’s here until you close the page.'); }
   }
 
   /* ---- Drawing ---- */
@@ -239,6 +265,7 @@
     const file = e.dataTransfer.files[0], row = e.target.closest && e.target.closest('.team');
     if (job) take(file);
     else if (row) H.dropped(Number(row.dataset.row), file);
+    else H.many(e.dataTransfer.files);
   });
   document.addEventListener('change', (e) => { if (e.target.id === 'photofile') take(e.target.files[0]); });
   root.addEventListener('pagehide', () => { if (job) H.close(); }); // coming back with the Back button finds no half-open camera
@@ -247,5 +274,5 @@
     photocam: camera, photosnap: snap, photosave: save, photopick: () => document.getElementById('photofile').click(),
     photoagain: () => { turn++; set({ step: 'choose', pic: null, saving: false }); }, photoremove: () => { const { remove } = job; H.close(); remove(); },
   };
-  root.PHOTO = { connect, load, clear, has, face, start, stop, modal, mount, actions, input: (el) => { if (job && job.pic) zoom(Number(el.value)); } };
+  root.PHOTO = { get wipes() { return wipes; }, connect, load, clear, has, src, keep, face, start, stop, modal, mount, actions, input: (el) => { if (job && job.pic) zoom(Number(el.value)); } };
 })(window);

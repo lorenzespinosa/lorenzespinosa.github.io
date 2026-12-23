@@ -6,7 +6,7 @@
     ['Pink', '#ff9edb'], ['Teal', '#35d3cd'], ['Lime', '#c3ea3f'], ['Sand', '#dcb88e'], ['Silver', '#cfd6e2'], ['Lilac', '#95a3ff'],
   ];
   const HEXES = COLORS.map((c) => c[1]);
-  const LIMIT = { teams: 6, players: 12 }, LEAST = 2, NAME_MAX = 24;
+  const LIMIT = { teams: 6, players: 12 }, LEAST = 2, NAME_MAX = 24, SNAPS_MAX = 40;
   const PIC = /^p[a-z0-9-]+$/;
 
   const WORDS = {
@@ -38,8 +38,10 @@
   const list = (x, mode) => (Array.isArray(x) && x.length >= LEAST && x.every((t) => t && typeof t === 'object') ? x.slice(0, LIMIT[mode]).map(entry) : starters(mode));
   function tidy(s) {
     const mode = s.mode === 'players' ? 'players' : 'teams';
-    return { ...s, mode, teams: list(s.teams, mode), bench: list(s.bench, other(mode)) };
+    return { ...s, mode, teams: list(s.teams, mode), bench: list(s.bench, other(mode)), snaps: snaps(s.snaps) };
   }
+  /* Your own photos for Slow Reveal, each with what it shows. */
+  const snaps = (x) => (Array.isArray(x) ? x : []).filter((p) => p && PIC.test(p.pic)).slice(0, SNAPS_MAX).map((p) => ({ pic: p.pic, r: p.r > 0.2 && p.r < 5 ? p.r : 1, answer: String(p.answer || '').slice(0, 40) }));
   const swap = (s) => ({ ...s, mode: other(s.mode), teams: s.bench, bench: s.teams });
 
   function recolor(all, i) {
@@ -60,7 +62,7 @@
   }
   const pics = (...saves) => new Set(saves.flatMap((s) => [...s.matchAll(/"pic":"(p[a-z0-9-]+)"/g)].map((m) => m[1])));
 
-  const api = { COLORS, LIMIT, LEAST, NAME_MAX, words, add, starters, tidy, swap, recolor, clean, newRound, pics };
+  const api = { COLORS, LIMIT, LEAST, NAME_MAX, SNAPS_MAX, words, add, starters, tidy, swap, recolor, clean, newRound, pics };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ROSTER = api;
 })(typeof window !== 'undefined' ? window : globalThis);

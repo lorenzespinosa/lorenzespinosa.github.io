@@ -35,6 +35,16 @@
     bulbs.forEach((b, i) => { b.classList.toggle('off', i < bulbs.length - n); b.classList.toggle('edge', n > 0 && i === bulbs.length - n); });
   }
 
+  /* Hot Potato: single bulbs go on and off by chance. A few at a time, so the screen as a whole never flashes. */
+  const CHANGE = 0.07;
+  function flicker(dark) {
+    const box = document.getElementById('bulbs');
+    box.dataset.mode = 'clock';
+    box.classList.remove('hot');
+    lit = -1;
+    bulbs.forEach((b) => { b.classList.remove('edge'); if (calm.matches) b.classList.remove('off'); else if (Math.random() < CHANGE) b.classList.toggle('off', Math.random() < dark); });
+  }
+
   /* ---- Confetti and snow share one canvas ---- */
   let cv, c2, bits = [], flakes = [], snowing = false, raf = 0, last = 0;
   function size() {
@@ -106,11 +116,11 @@
 
   /* The bulbs answer together with the sound, and a win brings the crowd in. */
   const APPLAUSE_MS = 700, WIN_SECS = 1.8;
-  function play(name) {
-    root.SOUND.play(name);
+  function play(name, how) {
+    root.SOUND.play(name, how);
     if (['good', 'bad', 'win'].includes(name)) root.MOTION.mood(name);
     if (name === 'win') root.SOUND.dip(WIN_SECS);
     if (name === 'win') setTimeout(root.SOUND.play, APPLAUSE_MS, 'applause');
   }
-  root.FX = { ...root.SOUND, init, play, clock, confetti, snow };
+  root.FX = { ...root.SOUND, init, play, clock, flicker, confetti, snow };
 })(window);

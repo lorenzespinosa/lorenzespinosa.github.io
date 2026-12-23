@@ -30,11 +30,12 @@
   }
 
   /* ---- The score bar ---- */
-  function bar(active, picking) {
+  function bar({ active, picking, out, marked }) {
     const all = H.S.teams, faces = all.some(PHOTO.has);
     return all.map((t, i) => {
-      const key = picking && i < KEYED ? `<kbd>${(i + 1) % KEYED}</kbd>` : '';
-      return `<button class="score ${i === active ? 'up' : ''}" style="--c:${t.color}" ${picking ? `data-a="brought" data-v="${i}" title="${esc(t.name)} brought it"` : 'data-a="scores" title="Fix the scores (S)"'}>${key}${faces ? PHOTO.face(t) : ''}<span class="name">${esc(t.name)}</span><b>${t.score}</b></button>`;
+      const can = !!picking && picking.includes(i), key = can && i < KEYED ? `<kbd>${(i + 1) % KEYED}</kbd>` : '', state = `${i === active ? 'up' : ''} ${out.includes(i) ? 'out' : ''} ${marked.includes(i) ? 'got-it' : ''}`;
+      const does = can ? `data-a="pick" data-v="${i}" title="${esc(t.name)}" ${marked.length ? `aria-pressed="${marked.includes(i)}"` : ''}` : picking ? 'disabled' : 'data-a="scores" title="Fix the scores (S)"';
+      return `<button class="score ${state}" style="--c:${t.color}" ${does}>${key}${faces ? PHOTO.face(t) : ''}<span class="name">${esc(t.name)}${out.includes(i) ? ' <small>out</small>' : ''}</span><b>${t.score}</b></button>`;
     }).join('');
   }
   /* Each name takes the biggest size at which every word stays whole. */
@@ -80,7 +81,7 @@
     <button class="choice gone" data-a="ask" data-v="wipe"><b>Wipe everything</b><span>Like the very first time. Names, pictures and your own words are deleted too.</span></button>
     <div class="row">${H.btn('close', 'Cancel')}</div>`;
   const wipe = () => {
-    const own = [...H.S.teams, ...H.S.bench].filter((t) => t.pic).length;
+    const own = [...H.S.teams, ...H.S.bench].filter((t) => t.pic).length + H.S.snaps.length;
     return `<h2>Delete everything?</h2><p>All names, scores${own ? `, ${own} ${own === 1 ? 'picture' : 'pictures'}` : ''} and your own words will be gone. This can’t be undone.</p>
       <div class="row">${H.btn('close', 'No, keep it')}${H.btn('wipe', 'Yes, delete it all', { c: 'danger' })}</div>`;
   };

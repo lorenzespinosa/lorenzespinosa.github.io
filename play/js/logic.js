@@ -115,14 +115,37 @@
   }
 
   /* ---- Game Night Builder ---- */
-  const GAMES = ['song', 'bingo', 'bring', 'ynm'];
+  const GAMES = ['song', 'bingo', 'bring', 'ynm', 'act', 'hot', 'reveal', 'quiz', 'likely', 'that'];
+  const guessing = (o, teams) => o.rounds * teams * (o.secs / 60 + 0.6) + 1;
   const MINUTES = {
     song: (o, teams) => o.rounds * teams * 0.55 + 1,
-    ynm: (o, teams) => o.rounds * teams * (o.secs / 60 + 0.6) + 1,
+    ynm: guessing,
+    act: guessing,
     bring: (o) => o.rounds * 1.1 + 1,
     bingo: (o) => ({ line: 10, corners: 12, x: 18, blackout: 28 }[o.pattern]),
+    hot: (o, teams) => (teams * o.lives - 1) * 0.8 + 1,
+    reveal: (o) => o.rounds * 0.8 + 1,
+    quiz: (o) => o.rounds * 0.7 + 1,
+    likely: (o) => o.rounds * 0.5 + 1,
+    that: () => 6,
   };
   const estimate = (game, opts, teams) => Math.max(1, Math.round(MINUTES[game](opts, teams)));
+
+  const CROWD = 20, ENOUGH_TO_POINT = 6;
+  /* Which games suit which room, the best ones first. */
+  const SUITS = {
+    friends: ['bring', 'song', 'likely', 'act', 'quiz', 'hot', 'reveal', 'bingo', 'ynm', 'that'],
+    crowd: ['that', 'quiz', 'bingo', 'song', 'bring', 'likely', 'reveal', 'act'],
+    kids: ['act', 'bring', 'reveal', 'hot', 'quiz', 'bingo', 'song', 'ynm', 'that'],
+  };
+  const RUNNING = ['that', 'bring', 'song', 'likely', 'reveal', 'hot', 'bingo', 'quiz', 'ynm', 'act']; // up on your feet first, a tense finish last
+  const HOW_MANY = [[20, 2], [30, 3], [45, 4], [60, 5], [90, 6], [Infinity, 8]];
+  const WHY = {
+    bring: 'Gets everyone moving and laughing first', song: 'Loud, quick, and nobody can stay shy', bingo: 'A sit-down breather, good with food', ynm: 'A tense finish that can flip the scores',
+    act: 'The whole room acts at once, so nobody just watches', hot: 'Quick answers and a big scare', reveal: 'A calm one that everybody can shout at', quiz: 'Everyone answers at the same time',
+    likely: 'Warms up the room and gets people talking', that: 'Everyone stands up and picks a side',
+  };
+  const CROWD_WHY = { song: 'Everyone can sing along, even in a big group', bingo: 'Works for any crowd size', bring: 'One runner per team, and everyone else shouts' };
 
   function buildNight({ people, minutes, teams, move, kids }) {
     const budget = minutes * 0.9; // leave air for snacks and arguing
@@ -130,16 +153,21 @@
       bring: [5, 8, 10, 12, 15].map((rounds) => ({ rounds })),
       song: [2, 3, 4, 5, 6, 8].map((rounds) => ({ rounds, secs: kids ? 15 : 10 })),
       ynm: [1, 2, 3].map((rounds) => ({ rounds, secs: 90 })),
+      act: [1, 2, 3].map((rounds) => ({ rounds, secs: 60 })),
       bingo: ['line', 'x', 'blackout'].map((pattern) => ({ pattern })),
+      hot: [1, 2, 3].map((lives) => ({ lives })),
+      reveal: [5, 8, 10, 12].map((rounds) => ({ rounds })),
+      quiz: [5, 8, 10, 15, 20].map((rounds) => ({ rounds })),
+      likely: [5, 8, 10, 12].map((rounds) => ({ rounds })),
+      that: [{}],
     };
-    let order = [move && 'bring', 'song', 'bingo', 'ynm'].filter(Boolean);
-    const dropFirst = people > 20 ? ['ynm', 'song', 'bring', 'bingo'] : ['bingo', 'ynm', 'bring', 'song'];
+    const crowd = people > CROWD, few = people < ENOUGH_TO_POINT;
+    const fits = (g) => (move || !['bring', 'that'].includes(g)) && !(few && ['likely', 'that'].includes(g)) && !(crowd && ['hot', 'ynm'].includes(g));
+    const wanted = SUITS[kids ? 'kids' : crowd ? 'crowd' : 'friends'].filter(fits).slice(0, HOW_MANY.find(([up]) => minutes <= up)[1]);
     const cost = (g, i) => estimate(g, ways[g][i], teams);
     const total = (gs, lv) => gs.reduce((n, g) => n + cost(g, lv[g] || 0), 0);
-    for (const g of dropFirst) {
-      if (order.length < 2 || total(order, {}) <= budget) break;
-      order = order.filter((x) => x !== g);
-    }
+    while (wanted.length > 1 && total(wanted, {}) > budget) wanted.pop();
+    const order = RUNNING.filter((g) => wanted.includes(g));
     const level = {};
     for (let grew = true; grew; ) {
       grew = false;
@@ -148,16 +176,11 @@
         if (next < ways[g].length && total(order, { ...level, [g]: next }) <= budget) { level[g] = next; grew = true; }
       }
     }
-    const why = {
-      bring: 'Gets everyone moving and laughing first',
-      song: people > 20 ? 'Everyone can sing along, even in a big group' : 'Loud, quick, and nobody can stay shy',
-      bingo: people > 20 ? 'Works for any crowd size' : 'A sit-down breather, good with food',
-      ynm: 'A tense finish that can flip the scores',
-    };
+    const why = crowd ? { ...WHY, ...CROWD_WHY } : WHY;
     const lineup = order.map((game) => ({ game, opts: ways[game][level[game] || 0], mins: cost(game, level[game] || 0), why: why[game] }));
     let used = lineup.reduce((n, x) => n + x.mins, 0);
     // A long night with few teams runs out of rounds, so bring games back for an encore.
-    const again = ['song', 'ynm', 'bingo', 'song', 'ynm'].filter((g) => order.includes(g));
+    const again = ['quiz', 'song', 'act', 'bingo', 'reveal', 'quiz', 'song'].filter((g) => order.includes(g));
     for (const game of again) {
       if (used >= budget * 0.75) break;
       let i = ways[game].length - 1;

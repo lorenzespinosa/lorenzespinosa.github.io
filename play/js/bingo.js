@@ -1,8 +1,9 @@
 /* Bingo: calling, the number board, and checking cards, printed here or bought somewhere else. */
 (function (root) {
   'use strict';
-  const L = root.LOGIC, esc = L.esc;
+  const { LOGIC: L, CAGE } = root, esc = L.esc;
   const AUTO_SECS = 8, SHOWN = 3, BIG_LIST = 48, RECENT = 12;
+  const calm = root.matchMedia('(prefers-reduced-motion: reduce)'), finger = root.matchMedia('(pointer: coarse)');
   let H = null, typed = '', heard = null; // heard: numbers that were all called, waiting for the host to look at the card
   const connect = (host) => { H = host; };
 
@@ -27,7 +28,7 @@
   }
 
   /* ---- Calling ---- */
-  const ROLL_MS = 750; // the ball rolls in before the host reads it
+  const ROLL_MS = 750, LANDED_MS = 250, CAGE_SECS = 1.3; // a ball marked by hand rolls in before the host reads it; one from the cage is already there
   let saying = 0;
   function say(intro, wait = 0) {
     const g = H.S.g, n = g.order[g.n - 1];
@@ -35,16 +36,31 @@
     if (!g.n || !opts().voice) return;
     saying = setTimeout(() => { if (H.S.g === g && g.order[g.n - 1] === n) root.FX.call(kind(g), n, name(n, g), intro); }, wait);
   }
-  function call() {
+  /* The next number. held: the balls keep shaking until letGo(). A tap, a click and auto-call give a short roll. */
+  function call(held = false) {
     const g = H.S.g;
+    if (CAGE.rolling) return;
     if (byHand(g)) return H.toast('Draw a ball, then tap its number here');
     if (g.n >= total(g)) { H.S.timer = null; if (opts().voice) root.FX.say('all'); return H.toast('Everything has been called'); }
+    if (document.hidden || (calm.matches && !held)) return show(0);
+    H.S.timer = null; // auto-call counts again from the next number
+    clearTimeout(saying); // the last number isn't read over the new roll
+    CAGE.start({
+      held, left: total(g) - g.n, done: show, word: kind(g) === 'list' ? 'Let go to see it!' : 'Let go to see the number!',
+      alive: () => H.S.g === g && H.S.view === 'game' && document.getElementById('modal').hidden,
+      off: () => { if (H.S.g === g && H.S.view === 'game' && opts().auto && !H.S.timer) H.wait(opts().auto); },
+    });
+  }
+  function show(big) {
+    const g = H.S.g;
+    if (opts().auto) H.wait(opts().auto); // undo brings this clock back
     H.act(() => {
       g.n++;
-      root.FX.play('ball');
-      say(g.n === 1 ? 'first' : '', ROLL_MS);
-      if (opts().auto && g.n < total(g)) H.start(opts().auto); else H.S.timer = null;
+      if (!big) root.FX.play('ball');
+      say(g.n === 1 ? 'first' : '', big ? LANDED_MS : ROLL_MS);
+      if (opts().auto && g.n < total(g)) H.start(opts().auto - (big ? CAGE_SECS : 0)); else H.S.timer = null;
     });
+    if (big) CAGE.land(document.querySelector('#stage :is(.ball, .callcard)'), big);
   }
   function mark(v) { // real balls: the host tells the screen what came out
     const g = H.S.g, n = Number(v);
@@ -61,21 +77,26 @@
       if (H.S.view === 'game' && g.type === 'bingo') { if (v && g.n < total(g)) H.start(v); else H.S.timer = null; }
     });
   }
+  const NEXT = [' ', 'enter', 'pagedown']; // the keys that call a number, for as long as they are down
+  function keyUp(k) { if (NEXT.includes(k)) CAGE.letGo(); }
   function key(k) {
     const g = H.S.g;
     if (!/^(\d|backspace|enter| )$/.test(k)) typed = ''; // half a number never waits for later
+    if (CAGE.rolling) { if (k === 'u') CAGE.stop(); else if (k === 'b') openCheck(); else if (k === 'a') auto(opts().auto ? 0 : AUTO_SECS); return true; } // U puts the balls back, and the last number stays
     if (k === 'b') openCheck();
     else if (k === 'r') say('again');
     else if (k === 'a' && !byHand(g)) auto(opts().auto ? 0 : AUTO_SECS);
     else if (byHand(g) && /^\d$/.test(k)) { typed = (typed + k).slice(-2); H.render(); }
     else if (byHand(g) && typed && k === 'backspace') { typed = typed.slice(0, -1); H.render(); }
     else if (byHand(g) && typed && (k === 'enter' || k === ' ')) mark(typed);
+    else if (!byHand(g) && NEXT.includes(k)) call(true);
     else return false;
     return true;
   }
 
   /* ---- Checking a winner ---- */
   function openCheck() {
+    CAGE.stop();
     heard = null;
     typed = '';
     H.modal('check');
@@ -131,7 +152,7 @@
   }
   function play() {
     const g = H.S.g, o = opts(), k = kind(g), done = g.n >= total(g), long = k === 'list' && g.items.length > BIG_LIST, lasts = long ? [] : called(g).slice(0, -1).slice(-SHOWN).reverse();
-    const mid = `<div class="bingo k-${k}"><div>${ball(g)}<div class="lasts" aria-label="Before that">${lasts.map((n) => `<span>${esc(name(n))}</span>`).join('')}</div></div>${long ? recent(g) : board(g)}</div>`;
+    const mid = `<div class="bingo k-${k}"><div>${ball(g)}<div class="lasts" aria-label="Before that">${lasts.map((n) => `<span>${esc(name(n))}</span>`).join('')}${g.n || byHand(g) ? '' : `<b>Hold ${finger.matches ? 'the button' : 'Space'} to shake the balls</b>`}</div></div>${long ? recent(g) : board(g)}</div>`;
     const ctl = (byHand(g) ? '' : H.btn('auto', o.auto ? `Stop auto-call (${o.auto}s)` : 'Auto-call', { k: 'A', v: o.auto ? 0 : AUTO_SECS }))
       + H.btn('check', 'Someone shouted Bingo!', { k: 'B', c: 'yes' })
       + (byHand(g) ? '<span class="say">Tap the number you drew, or type it.</span>' : H.btn('next', k === 'list' ? 'Next one' : 'Next number', { k: 'Space', c: 'go', off: done }))
@@ -140,7 +161,7 @@
   }
   function rules() {
     const o = opts(), k = L.kindOf(o);
-    if (k === 'ours') return ['Print cards first. Every card has its own number.', 'The screen calls the numbers and keeps track of them.', 'Someone shouts Bingo? Type in their card number to check it.'];
+    if (k === 'ours') return ['Print cards first. Every card has its own number.', 'Press Space for the next number, or hold it to shake the balls.', 'Someone shouts Bingo? Type in their card number to check it.'];
     return ['Hand out the cards you already have.', o.by === 'hand' && k !== 'list' ? 'Draw your own balls and tap each number. The screen shows and says it.' : `The screen calls the ${k === 'list' ? 'words' : 'numbers'} and keeps track of them.`,
       k === 'list' ? 'Someone shouts Bingo? Check their card against the board.' : 'Someone shouts Bingo? Type the numbers they read out to check them.'];
   }
@@ -193,5 +214,5 @@
     bcards: (v) => H.change(() => { opts().cards = v; opts().pattern = L.ruleOf(opts()); }), bby: (v) => H.change(() => { opts().by = v; }),
     check: openCheck, bmark: mark, bagain: () => say('again'), btrust: trust, auto: (v) => auto(+v), docheck: check,
   };
-  root.BINGO = { DEFAULTS: { pattern: 'line', auto: 0, voice: true, cards: 'ours', by: 'screen', list: '' }, connect, fresh, ready, call, key, play, rules, options, modal, results, input, actions, screenKey: () => typed, forget: () => { typed = ''; } };
+  root.BINGO = { DEFAULTS: { pattern: 'line', auto: 0, voice: true, cards: 'ours', by: 'screen', list: '' }, connect, fresh, ready, call, key, keyUp, play, rules, options, modal, results, input, actions, screenKey: () => typed, forget: () => { typed = ''; } };
 })(window);
