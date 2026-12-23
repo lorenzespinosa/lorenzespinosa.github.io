@@ -284,7 +284,7 @@ textarea { min-height: 34vh; resize: vertical; line-height: 1.5; }
 .verdict { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 26px; align-items: center; }
 .box p, .box input { font-size: 1.1em; }
 /* A real Bingo takes over the whole screen. */
-.bingo-win #stage { visibility: hidden; } .bingo-win #bar { display: none; }
+.bingo-win #stage { visibility: hidden; }
 #modal.win { background: none; padding: calc(var(--band) + 2vmin) calc(var(--band) + 2vw); }
 .win .box { background: none; color: var(--paper); width: 100%; padding: 0; }
 .win .verdict { gap: 5vw; justify-content: center; grid-template-columns: auto minmax(0, 1fr); }
@@ -294,8 +294,6 @@ textarea { min-height: 34vh; resize: vertical; line-height: 1.5; }
 .win p, .winner .say { background: var(--ink); color: var(--paper); padding: .35em .7em; border-radius: .4em; justify-self: start; }
 .winner .say { justify-self: center; }
 .win p { text-wrap: balance; font-size: clamp(18px, 3.6vmin, 44px); font-weight: 700; line-height: 1.2; }
-.pickteam { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4vh 1vw; }
-.pickteam .btn { justify-content: flex-start; text-align: left; white-space: normal; line-height: 1.05; font-size: clamp(16px, min(1.7vw, 3.1vh), 36px); padding: .4em .7em; }
 #toast { position: fixed; left: 50%; top: calc(var(--band) + 14px); translate: -50% -220%; z-index: 30; background: var(--ink); color: var(--paper); border: 3px solid var(--gold); font-weight: 800; padding: .55em 1.1em; border-radius: 14px; opacity: 0; transition: translate .25s, opacity .25s; }
 #toast.on { translate: -50% 0; opacity: 1; }
 #print { display: none; }
@@ -351,7 +349,6 @@ textarea { min-height: 34vh; resize: vertical; line-height: 1.5; }
   .ranks { grid-auto-rows: minmax(58px, auto); } .ranks li { gap: .4em; }
   .card, .win .card { width: 100%; font-size: 17px; }
   #modal { overflow: auto; } #modal.win { place-items: start center; }
-  .pickteam { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 

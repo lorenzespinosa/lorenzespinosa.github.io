@@ -132,7 +132,7 @@
     ends() { K.setRun({ phase: 'done' }); FX.play('win'); K.H.party(90); },
     next(r) { if (r.phase === 'done') K.H.act(() => { K.H.S.box.run = deal(); }); },
     play(r) {
-      const n = r.groups.length, teams = K.H.S.teams, named = K.H.S.box.src !== 'teams' && n === teams.length;
+      const n = r.groups.length, teams = K.H.S.teams, named = K.H.S.mode === 'teams' && K.H.S.box.src !== 'teams' && n === teams.length; // a group is never named after one player
       const cols = n <= 4 ? n : Math.ceil(n / 2), rows = Math.ceil(n / cols), most = Math.max(...r.groups.map((g) => g.length));
       return {
         title: r.phase === 'done' ? 'Find your group' : 'Making groups',

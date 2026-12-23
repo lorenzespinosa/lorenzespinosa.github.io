@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const L = root.LOGIC, esc = L.esc;
-  const POINTS = 30, AUTO_SECS = 8, SHOWN = 3, BIG_LIST = 48, RECENT = 12;
+  const AUTO_SECS = 8, SHOWN = 3, BIG_LIST = 48, RECENT = 12;
   let H = null, typed = '', heard = null; // heard: numbers that were all called, waiting for the host to look at the card
   const connect = (host) => { H = host; };
 
@@ -99,17 +99,16 @@
     }
     result(c);
   }
+  /* Bingo is for everybody in the room: a win is remembered and celebrated, and never touches the scores. */
   function result(c) {
-    root.FX.play(c.win ? 'win' : 'bad');
-    if (opts().voice) root.FX.say(c.win ? 'win' : 'nope');
-    if (c.win) H.party(140);
+    const won = c.win && !c.again;
+    if (won) H.act(() => { H.S.g.winners = [...H.S.g.winners, { no: c.no || null }]; }); // auto-call waits behind the pop-up and carries on after it
+    root.FX.play(won ? 'win' : 'bad');
+    if (opts().voice) root.FX.say(won ? 'win' : 'nope');
+    if (won) H.party(140);
     H.checked(c);
   }
   const trust = () => result(heard || { win: true, read: [], trusted: true });
-  function award(i, c) {
-    H.closeAfter(() => { H.S.teams[i].score += POINTS; H.S.g.winners.push({ no: c.no || null, i }); H.S.timer = null; });
-    H.toast(`+${POINTS} ${H.S.teams[i].name}`);
-  }
 
   /* ---- Screens ---- */
   function recent(g) { // a long list is too small to read from the couch, so the last calls get the room
@@ -161,7 +160,6 @@
   }
   function modal(c) {
     const g = H.S.g, k = kind(g), ours = k === 'ours', keep = H.btn('close', 'Keep calling');
-    const teams = () => `<div class="pickteam">${H.S.teams.map((t, i) => H.btn('bingowin', esc(t.name), { k: i + 1, v: i, c: 'tm', style: `--c:${t.color}` })).join('')}</div>`;
     if (k === 'list' && !(c && c.win)) return `<h2>Is it really Bingo?</h2><p>Check their card. Everything called so far is lit.</p>${board(g)}<div class="row">${keep}${H.btn('btrust', 'It’s a real Bingo', { c: 'go' })}</div>`;
     const field = ours ? `<input type="number" id="cardno" min="1" max="${L.MAX_CARD}" inputmode="numeric" placeholder="Card number" aria-label="Card number" value="${c && c.no ? c.no : ''}">`
       : `<input type="text" id="cardno" class="long" inputmode="text" autocomplete="off" placeholder="7 22 31 52 70" aria-label="Numbers they read out" value="${esc((c && c.text) || '')}">`;
@@ -173,11 +171,18 @@
     const left = ours ? `<div class="card">${L.LETTERS.map((l) => `<b>${l}</b>`).join('')}${c.cells.map((n, i) => `<span class="${c.win && c.set.includes(i) ? 'w' : c.marked[i] ? 'm' : ''} ${n ? '' : 'f'}">${n || 'Free'}</span>`).join('')}</div>`
       : `<div class="readback">${c.read.map((x) => `<span class="${x.called ? 'ok' : 'no'}">${esc(x.name)}<small>${x.called ? 'called' : x.real ? 'not called' : 'no such number'}</small></span>`).join('')}</div>`;
     const wrong = ours ? '' : c.read.filter((x) => !x.called).map((x) => x.name);
-    const text = won ? `${ours ? `Card ${c.no} is a real winner.` : c.trusted ? 'You checked it.' : 'Every number was called.'} Which team gets ${POINTS} points?`
+    const text = won ? `${ours ? `Card ${c.no} is a real winner.` : c.trusted ? 'You checked it.' : 'Every number was called.'}`
       : ours ? (c.again ? `Card ${c.no} has already won this game.` : `Card ${c.no} still needs ${c.need.map((n) => `${L.letterOf(n)} ${n}`).slice(0, 4).join(', ')}${c.need.length > 4 ? ` and ${c.need.length - 4} more` : ''}.`)
         : wrong.length ? `Not called: ${wrong.slice(0, 4).map(esc).join(', ')}.` : `That’s ${c.read.length} ${c.read.length === 1 ? 'number' : 'numbers'}. ${L.RULES[rule(g)].label} needs at least ${c.least}.`;
-    return `<div class="verdict ${c.trusted ? 'solo' : ''}">${c.trusted ? '' : left}<div class="field" style="gap:16px"><h2 class="${won ? 'huge' : ''}">${c.win ? 'BINGO!' : 'Not yet!'}</h2><p>${text}</p>
-      ${won ? teams() : form}<div>${keep}</div></div></div>`;
+    return `<div class="verdict ${c.trusted ? 'solo' : ''}">${c.trusted ? '' : left}<div class="field" style="gap:16px"><h2 class="${won ? 'huge' : ''}">${won ? 'BINGO!' : c.win ? 'Already won!' : 'Not yet!'}</h2><p>${text}</p>
+      ${won ? `<p class="nth">Winner number ${g.winners.length}</p><div class="row">${keep}${H.btn('finish', 'Finish the game', { c: 'go' })}</div>` : `${form}<div>${keep}</div>`}</div></div>`;
+  }
+  function results() {
+    const won = H.S.g.winners, n = won.length;
+    return `<div class="play"><div class="top"><h1>After Bingo</h1>${H.sys()}</div>
+      <div class="mid winners ${n > 6 ? 'lots' : ''}"><div class="huge big ${n ? 'pts' : 'words'}">${n ? 'BINGO!' : 'No winner'}</div><div class="say">${n ? `${n} ${n === 1 ? 'winner' : 'winners'}. Give them a hand!` : 'Nobody filled a card this time.'}</div>
+        <ol class="wincards">${won.map((w, i) => `<li style="--i:${i}"><b>${i + 1}</b>${w.no ? `Card ${w.no}` : 'Winner'}</li>`).join('')}</ol></div>
+      <div class="ctl">${H.btn('undo', 'Undo', { k: 'U' })}${H.btn('next', 'Back to games', { k: 'Space', c: 'go' })}</div></div>`;
   }
   function input(el) {
     opts().list = el.value;
@@ -188,5 +193,5 @@
     bcards: (v) => H.change(() => { opts().cards = v; opts().pattern = L.ruleOf(opts()); }), bby: (v) => H.change(() => { opts().by = v; }),
     check: openCheck, bmark: mark, bagain: () => say('again'), btrust: trust, auto: (v) => auto(+v), docheck: check,
   };
-  root.BINGO = { DEFAULTS: { pattern: 'line', auto: 0, voice: true, cards: 'ours', by: 'screen', list: '' }, connect, fresh, ready, call, key, play, rules, options, modal, award, input, actions, screenKey: () => typed, forget: () => { typed = ''; } };
+  root.BINGO = { DEFAULTS: { pattern: 'line', auto: 0, voice: true, cards: 'ours', by: 'screen', list: '' }, connect, fresh, ready, call, key, play, rules, options, modal, results, input, actions, screenKey: () => typed, forget: () => { typed = ''; } };
 })(window);

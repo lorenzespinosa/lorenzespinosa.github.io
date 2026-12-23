@@ -41,3 +41,11 @@ button.ball, .callcard, .board button { font: inherit; padding: 0; cursor: point
   .box .words-board { height: auto; } .callcard { height: 24vh; }
   .readback, .win .readback { width: 100%; font-size: 15px; } .checkrow { flex-wrap: wrap; }
 }
+
+/* ---- Winners: called out one by one, and listed at the end ---- */
+.win .field .row { justify-content: flex-start; } .win .solo .field .row { justify-content: center; }
+.win .field .row .btn { font-size: clamp(17px, 2.8vmin, 34px); }
+.winners .huge { font-size: min(14vw, 28vh); } .winners.lots .huge { font-size: min(9vw, 16vh); }
+.wincards { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4vh 1.2vw; }
+.wincards li { display: flex; align-items: center; gap: .5em; background: var(--paper); color: var(--ink); border: var(--line) solid var(--ink); border-radius: .45em; padding: .25em .8em .25em .35em; font-weight: 800; font-size: clamp(18px, min(2.6vw, 4.6vh), 48px); line-height: 1.1; } .lots li { font-size: clamp(16px, min(2vw, 3.6vh), 38px); }
+.wincards b { width: 1.6em; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--gold); border: var(--line) solid var(--ink); font: 400 .85em/1 var(--display); }

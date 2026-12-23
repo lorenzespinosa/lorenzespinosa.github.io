@@ -112,8 +112,8 @@
     const s = state(), who = tool().people;
     const body = s.src === 'names' ? `<textarea id="boxnames" data-box="names" aria-label="Names, one per line" placeholder="Ana&#10;Ben&#10;Carmen">${esc(s.names)}</textarea><span class="hint" id="namecount">${countLine(B.names(s.names).length)}</span>`
       : s.src === 'count' ? field('How many?', stepper('count', s.count, 'How many') + `<div class="chips">${[10, 25, 50, 100].map((n) => H.chip('bx', `count:${n - s.count}`, n, s.count === n)).join('')}</div>`)
-         : `${tool().lineup ? '' : `<div class="crew">${H.S.teams.map(H.who).join('')}</div>`}<span class="hint">All ${H.S.teams.length} are in. Change them from Teams on the game menu.</span>`;
-    return `<div class="sheet people"><h2>${who}</h2><div class="chips">${[['teams', 'Our teams'], ['names', 'A list of names'], ['count', 'Numbers']].map(([v, l]) => H.chip('bx', `src:${v}`, l, s.src === v)).join('')}</div>${body}${tool().lineup ? `<div class="lineup" id="lineup">${tool().lineup(people(), opts())}</div>` : ''}</div>`;
+         : `${tool().lineup ? '' : `<div class="crew">${H.S.teams.map(H.who).join('')}</div>`}<span class="hint">All ${H.S.teams.length} are in. Change them from ${root.ROSTER.words(H.S.mode).Many} on the game menu.</span>`;
+    return `<div class="sheet people"><h2>${who}</h2><div class="chips">${[['teams', root.ROSTER.words(H.S.mode).ours], ['names', 'A list of names'], ['count', 'Numbers']].map(([v, l]) => H.chip('bx', `src:${v}`, l, s.src === v)).join('')}</div>${body}${tool().lineup ? `<div class="lineup" id="lineup">${tool().lineup(people(), opts())}</div>` : ''}</div>`;
   }
   const icons = (inner = '') => `<div class="icons">${inner}${H.sys()}</div>`;
   const backIcon = (label) => `<button class="icon" data-a="bx" data-v="back" title="${label}" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>`;

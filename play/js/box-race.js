@@ -42,7 +42,7 @@
     lineup(people, o) {
       const more = people.length - SHOWN;
       return `<div class="row lineup-top"><b>${o.dress ? 'Random looks' : 'Plain racers'}</b>${o.dress ? K.bx('shuffle', 'Shuffle', { c: 'shuffle' }) : ''}${K.bx('dress', o.dress ? 'Plain' : 'Dress them up', { c: 'chip-btn' })}</div>
-      <div class="cast ${people.length <= 6 ? 'few' : ''}">${dressed(people, o).slice(0, SHOWN).map((p) => `<div style="--c:${p.color}">${LOOKS.racer(o.kind, p)}<span>${esc(p.name)}</span></div>`).join('')}${more > 0 ? `<div class="more">and ${more} more</div>` : ''}</div>`;
+      <div class="cast ${people.length <= 6 ? 'few' : people.length <= 12 ? 'dozen' : ''}">${dressed(people, o).slice(0, SHOWN).map((p) => `<div style="--c:${p.color}">${LOOKS.racer(o.kind, p)}<span>${esc(p.name)}</span></div>`).join('')}${more > 0 ? `<div class="more">and ${more} more</div>` : ''}</div>`;
     },
     setup: (o) => `${K.field('What’s racing?', `<div class="racers">${Object.entries(RACERS).map(([k, x]) => `<button class="chip" data-a="bx" data-v='set:kind:"${k}"' aria-pressed="${o.kind === k}">${racer(k, '#ffd84a')}${x.name}</button>`).join('')}</div>`)}
       ${K.field('How long?', K.chips('secs', LENGTHS), 'The bulbs count it down, so a long race is also a timer.')}`,

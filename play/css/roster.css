@@ -1,0 +1,93 @@
+/* The people: names and pictures on the setup screen, up to twelve on the scoreboard, and starting over. */
+.face { width: 1.7em; aspect-ratio: 1; flex: none; display: grid; place-items: center; object-fit: cover; border-radius: .28em; border: var(--line) solid var(--ink); background: var(--c); color: var(--ink); overflow: hidden; }
+span.face { font-family: var(--display); font-weight: 400; line-height: 1; }
+
+/* ---- Setup ---- */
+.mode { align-items: center; } .mode .hint { margin-left: .4em; }
+.people-list { display: grid; gap: .4em; align-content: start; }
+.team input.long { font-size: .84em; letter-spacing: -.01em; align-self: stretch; } .sheet.roster { align-content: start; gap: .7em; }
+.roster:not(.many) .people-list { gap: .8em; } .roster:not(.many) .facebtn { width: max(52px, 3.3em); } .roster:not(.many) .team input { min-height: 3em; } .sheet.roster.many { gap: .4em; } .many .facebtn { width: max(44px, 2.3em); }
+.team { grid-template-columns: auto minmax(0, 1fr) auto auto; border-radius: .7em; }
+.facebtn { position: relative; padding: 0; width: max(48px, 2.7em); aspect-ratio: 1; }
+.facebtn .face { width: 100%; height: 100%; font-size: 1em; } .facebtn span.face { font-size: 1.35em; }
+.facebtn i { position: absolute; right: -.35em; bottom: -.3em; width: 1.35em; aspect-ratio: 1; display: grid; place-items: center; background: var(--ink); border-radius: 50%; }
+.facebtn svg { width: 74%; fill: none; stroke: var(--paper); stroke-width: 2.4; stroke-linejoin: round; }
+.facebtn:hover i { background: var(--gold); } .facebtn:hover svg { stroke: var(--ink); }
+.team.over { outline: 4px dashed var(--ink); outline-offset: 2px; background: var(--gold); }
+@media (min-width: 761px) {
+  .two:has(.roster.crowd) { grid-template-columns: minmax(0, .5fr) minmax(0, 1.5fr); }
+  .crowd .people-list { grid-template-columns: 1fr 1fr; gap: .5em 1.1em; }
+  .crowd .team { gap: .45em; } .crowd .facebtn { width: max(44px, 2.3em); }
+  .two:has(.crowd) .pick { font-size: .86em; padding-inline: .3em; } .two:has(.crowd) .pick b { font-size: 1em; }
+}
+
+/* ---- The score bar: a picture fills the left end of its tile ---- */
+.faces .score { padding: 0 .6em 0 0; gap: .5em; overflow: hidden; position: relative; height: clamp(46px, 7.4vmin, 86px); }
+.score .face { width: auto; height: 100%; border: 0; border-right: var(--line) solid var(--ink); border-radius: 0; font-size: 1.3em; }
+.score .face + span { padding-block: .15em; }
+.faces .score kbd { position: absolute; right: .5em; top: .3em; font-size: .72em; line-height: 1; padding: .2em .35em; min-width: 1.5em; } /* the key sits over the points, never on a picture */
+.faces .score:has(kbd) b { align-self: end; line-height: 1; padding-bottom: .16em; }
+#bar:is(.crowd, .many.faces) { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 7px; padding-top: 10px; }
+#bar:is(.crowd, .many.faces) .score { min-height: clamp(46px, 7.4vmin, 86px); height: clamp(46px, 7.4vmin, 86px); border-radius: 10px; }
+#bar.many.faces .score { font-size: clamp(16px, min(1.7vw, 2.8vh), 36px); display: flex; } #bar.many.faces kbd { width: auto; }
+.crowd .score { font-size: clamp(14px, min(1.42vw, 2.5vh), 32px); padding: .1em .5em; gap: .35em; }
+.crowd .score b { font-size: 1.12em; } .crowd .score kbd { padding: .2em .3em; min-width: 1.4em; }
+.score .name { overflow-wrap: normal; line-height: 1.02; } .score .name.split { overflow-wrap: anywhere; }
+.turns:is(.crowd, .many.faces) .score.up { translate: 0; box-shadow: 0 0 0 3px var(--ink), 0 0 0 7px var(--gold); outline: 0; z-index: 1; }
+
+/* ---- After a game ---- */
+.ranks.faces li { grid-template-columns: auto auto minmax(0, 1fr) auto auto; }
+.ranks.faces em { grid-column: 4; } .ranks.faces strong { grid-column: 5; }
+.ranks .face { width: auto; height: min(9.6vh, 2em); font-size: 1em; }
+.enter .ranks li { animation-delay: calc((var(--last) - var(--i)) * var(--step, .35s)); }
+.ranks.crowd { width: 100%; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: repeat(var(--rows), minmax(0, 11vh)); grid-auto-rows: auto; gap: 1.2vh 1.2vw; }
+.ranks.crowd li { font-size: clamp(16px, min(2.1vw, 4vh), 44px); gap: .45em; padding: 0 .55em 0 .4em; }
+.ranks.crowd .first { font-size: clamp(16px, min(2.25vw, 4.3vh), 48px); }
+.ranks.crowd .face { height: min(7.6vh, 2em); } .ranks.crowd strong { min-width: 2.1em; } .ranks em { min-width: 2.6em; text-align: center; } .ranks.crowd b { font-size: .74em; width: 1.9em; }
+
+/* ---- The champion ---- */
+.podium { position: relative; display: flex; justify-content: center; gap: 1.6vw; height: 38vh; padding-right: 4vh; }
+.podium div { height: 100%; aspect-ratio: 1; } .podium .face { width: 100%; height: 100%; font-size: 17vh; border-width: calc(var(--line) * 1.6); border-radius: 3vmin; box-shadow: 0 1vh 0 var(--ink); }
+.podium .art { position: absolute; height: 19vh; right: -6vh; bottom: -2.4vh; }
+.podium:is(.n3, .n4) { height: 26vh; } .podium:is(.n3, .n4) .face { font-size: 11vh; } .podium:is(.n3, .n4) .art { height: 14vh; }
+.winner.named { grid-template-rows: auto auto auto auto; align-content: space-evenly; }
+.named .podium { height: auto; gap: 1.6vw; padding: 0; align-items: start; --w: 26vw; --b: 2.7vw; } .named .podium.n2 { --w: 38vw; --b: 3.6vw; } .named .podium.n4 { --w: 20vw; --b: 2vw; }
+.named .podium div { position: relative; width: var(--w); height: auto; aspect-ratio: auto; display: grid; justify-items: center; gap: 1.8vh; } .named .podium .face { width: min(34vh, 100%); height: auto; aspect-ratio: 1; }
+.named .podium b { font: 400 clamp(18px, min(var(--b), 5.6vh), 68px)/1.04 var(--display); color: var(--paper); text-shadow: var(--outline); text-wrap: balance; }
+.named .podium .art { height: 14vh; bottom: auto; top: calc(min(34vh, var(--w)) - 13vh); right: calc((var(--w) - min(34vh, var(--w))) / 2 - 5vh); }
+.podium.all { height: auto; padding: 0; gap: .8vw; } .podium.all div { width: min(15vh, calc(84vw / var(--n) - .8vw)); height: auto; } .podium.all .face { font-size: min(7vh, 4vw); } .podium.all .art { display: none; }
+.winner.crowd .podium.n1 { height: 34vh; }
+.rest span:has(.face) { display: inline-flex; align-items: center; gap: .4em; padding: .15em .7em .15em .2em; } .rest .face { width: 1.7em; font-size: .9em; padding: 0; border-width: 2px; }
+
+/* ---- Pop-ups: scores, pictures and reset ---- */
+.adjs { display: grid; gap: clamp(8px, 1.4vmin, 14px); } .adjs.crowd { grid-template-columns: 1fr 1fr; }
+.box:has(.adjs.crowd) { width: min(100%, 54em); } .adjs.crowd .adj { font-size: 1em; padding: 3px 6px 3px 14px; gap: 6px; } .adjs.crowd output { min-width: 1.8em; font-size: 1.25em; }
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(11em, 1fr)); gap: 12px; } .ways .btn { min-height: 5em; justify-content: center; font-size: 1.1em; }
+#photofile { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.lens { position: relative; width: min(100%, 52vh); aspect-ratio: 1; margin: 0 auto; display: grid; place-items: center; overflow: hidden; background: var(--ink); color: var(--paper); border: var(--line) solid var(--ink); border-radius: 18px; font-weight: 800; }
+.lens canvas, .lens video { width: 100%; height: 100%; display: block; object-fit: cover; } .lens canvas { cursor: grab; touch-action: none; } .lens canvas:active { cursor: grabbing; }
+.lens video { scale: -1 1; } .lens canvas:focus-visible { outline-offset: -6px; }
+.lens b { position: absolute; font: 400 min(34vh, 60vw)/1 var(--display); color: var(--gold); text-shadow: var(--outline); }
+.box:has(.lens) .hint { font-size: 1em; } .zoom { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; font-weight: 800; } .zoom input { appearance: none; width: 100%; height: 44px; padding: 0; background: linear-gradient(var(--ink), var(--ink)) center / 100% 6px no-repeat; cursor: pointer; }
+.zoom input::-webkit-slider-thumb { appearance: none; width: 40px; height: 40px; border-radius: 50%; background: var(--gold); border: 4px solid var(--ink); } .zoom input::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: var(--gold); border: 4px solid var(--ink); }
+.choice { display: grid; gap: .25em; text-align: left; padding: .8em 1em; border-radius: 16px; background: var(--blush); border: var(--line) solid var(--ink); }
+.choice b { font: 400 1.35em/1.1 var(--display); } .choice span { font-weight: 600; line-height: 1.25; } .choice:is(:hover, :focus-visible) { background: var(--gold); }
+.choice.gone { margin-top: .5em; background: #ffb3b0; border-color: #a50f38; } .choice.gone b { color: #8a0b2d; } .choice.gone:is(:hover, :focus-visible) { background: #ff9a94; }
+.box .btn.danger { background: #c71747; color: var(--paper); } .box .btn.danger:hover { background: #a50f38; }
+
+@media (min-width: 1101px) and (max-height: 700px) { /* short laptops: names in two columns, so nobody has to scroll */
+  .two:has(.roster.many) { grid-template-columns: minmax(0, .5fr) minmax(0, 1.5fr); } .two:has(.many) .pick { font-size: .86em; }
+  .many .people-list { grid-template-columns: 1fr 1fr; gap: .4em 1em; } .many .team { gap: .4em; }
+  .sheet.roster.many { gap: .3em; } .roster.crowd > .hint { display: none; }
+}
+@media (max-width: 1100px) { #bar.crowd:is(.crowd) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .page .top h1 { font-size: 21px; } .hub .row > [data-v='reset']:nth-child(4) { grid-column: 1 / -1; }
+  #bar:is(.crowd, .many.faces) { grid-template-columns: 1fr 1fr; } #bar:is(.crowd, .many.faces) .score { font-size: 15px; height: 54px; }
+  #bar.faces .score, #bar.many.faces .score { display: grid; grid-template: minmax(0, 1fr) auto / auto minmax(0, 1fr); gap: 0 .5em; height: 68px; padding-right: .4em; } #bar.faces .face { grid-row: 1 / 3; width: 50px; } #bar.faces .score b { justify-self: end; font-size: 1.1em; line-height: 1.1; } #bar.faces .name { align-self: center; max-height: 100%; }
+  .ranks.crowd { grid-auto-flow: row; grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: minmax(50px, auto); }
+  .ranks .face, .ranks.crowd .face { height: 42px; }
+  .podium.n1, .winner.crowd .podium.n1 { height: 48vw; } .podium.n1 .face { font-size: 22vw; } .podium.n1 .art { height: 24vw; right: -12vw; }
+  .podium:not(.n1) { height: auto; flex-wrap: wrap; padding: 0; gap: 8px; } .podium:not(.n1) div { width: 21vw; height: auto; } .podium:not(.n1) .face { font-size: 12vw; } .named .podium:not(.n1) div { width: 38vw; } .named .podium:not(.n1) .face { width: 30vw; } .named .podium b { font-size: 17px; } .podium:not(.n1) .art { display: none; }
+  .adjs.crowd { grid-template-columns: 1fr; } .lens { width: 100%; }
+}
