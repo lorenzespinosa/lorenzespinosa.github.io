@@ -1,4 +1,4 @@
-/* Pickers: the wheel, Last Light On, numbers and groups. */
+/* Pickers: the wheel, Last Light On, numbers, groups and Who Goes First. */
 (function (root) {
   'use strict';
   const K = root.BOX.kit, { B, L, FX, ART, esc } = K, T = root.BOX.TOOLS;
@@ -153,6 +153,49 @@
         if (r.phase !== 'done') { li.style.setProperty('--dx', `${deck.left + deck.width / 2 - to.left - to.width / 2}px`); li.style.setProperty('--dy', `${deck.top + deck.height / 2 - to.top - to.height / 2}px`); }
         li.classList.add('in');
       });
+    },
+  };
+
+  /* ---- Who Goes First: everybody draws a number, then the list keeps track of the turns ---- */
+  const ROLL_MS = 90, TWICE = 350; // ms: a double press moves on one turn, not two
+  const drawOrder = () => {
+    const order = L.shuffle(K.people());
+    K.H.start(Math.min(18, Math.max(3, order.length * 1.5)));
+    return { phase: 'draw', order, n: 0 };
+  };
+  let rolled = {}, moved = 0;
+  T.order = {
+    name: 'Who Goes First', line: 'A fair order', tone: 'bingo', people: 'Who’s in?', go: 'Draw the order', opts: {},
+    setup: () => `<div class="poster-in">${ART.picture('order')}<p>Everybody gets a number, from first to last. Then the list stays up and shows whose turn it is.</p><p>Good for gifts, karaoke, games or anything with turns.</p></div>`,
+    start: drawOrder, keeps: (r) => r.phase === 'turns', // U never throws a finished draw away
+    ends() { K.setRun({ phase: 'turns', n: 0 }); FX.play('win'); K.H.party(130); },
+    next(r) { if (r.phase === 'turns' && r.n < r.order.length && performance.now() - moved > TWICE) K.H.act(() => { moved = performance.now(); K.setRun({ n: r.n + 1 }); FX.play(r.n + 1 < r.order.length ? 'flip' : 'win'); }); },
+    does: { redraw(r) { if (r.phase === 'turns') K.H.act(() => { K.H.S.box.run = drawOrder(); }); } },
+    rings: () => true,
+    tune: (r) => (r.phase === 'draw' ? 'think' : K.xmas() ? 'sleigh' : 'lobby'),
+    play(r) {
+      const { cols, rows } = B.places(r.order.length), len = Math.max(...r.order.map((p) => p.name.length)), turns = r.phase === 'turns', now = turns && r.order[r.n], after = r.order[r.n + 1], redraw = K.bx('redraw', 'Draw a new order');
+      const mark = (i) => (!turns ? '' : !now || i > r.n ? 'in' : i < r.n ? 'in past' : 'in now');
+      return {
+        title: !turns ? 'Drawing the order' : now ? (r.n ? `Turn ${r.n + 1} of ${r.order.length}` : 'The order is set') : 'Everybody had a turn',
+        mid: `${turns && !now ? '' : `<div class="turn-now" style="--len:${Math.max(6, len)}"><div class="say" id="placeno">${!turns ? 'Number 1' : r.n ? `Number ${r.n + 1}, your turn` : 'Number 1 goes first'}</div><div class="word jersey" id="rolling" style="--c:${(now || r.order[0]).color}">${now ? esc(now.name) : '?'}</div></div>`}
+          <ol class="places" style="--cols:${cols};--rows:${rows};--len:${Math.max(6, Math.min(14, len))}">${r.order.map((p, i) => `<li class="${mark(i)}" style="--c:${p.color}"><b>${i + 1}</b><span class="${p.name.length > 14 ? 'long' : ''}">${esc(p.name)}</span></li>`).join('')}</ol>`,
+        ctl: !turns ? '' : now ? (r.n ? '' : redraw) + K.H.btn('next', after ? `Next: ${esc(after.name)}` : 'That’s everybody', next) : redraw,
+      };
+    },
+    mount() { rolled = {}; },
+    draw(el, r, p, left) {
+      if (r.phase !== 'draw') return;
+      const { at, shown } = B.drawn(p, r.order.length), big = el.querySelector('#rolling'), landed = shown > at, tick = landed ? 'landed' : Math.floor(left / ROLL_MS);
+      if (rolled.at === at && rolled.tick === tick) return;
+      if (rolled.at !== at) el.querySelector('#placeno').textContent = `Number ${at + 1}`;
+      el.querySelectorAll('.places li').forEach((li, i) => li.classList.toggle('in', i < shown));
+      const rest = r.order.slice(at), pool = rest.filter((q) => q.name !== big.textContent), one = landed ? rest[0] : pool[Math.floor(Math.random() * pool.length)] || rest[0];
+      const secret = !landed && K.calmMotion.matches;
+      big.textContent = secret ? '?' : one.name;
+      big.style.setProperty('--c', one.color);
+      if (landed) { FX.play('lamp'); root.MOTION.knock(big, -3); } else if (!secret) FX.play('click');
+      rolled = { at, tick };
     },
   };
 })(window);

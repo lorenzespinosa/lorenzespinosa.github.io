@@ -17,9 +17,8 @@
 .tool[data-game='exam'] { --f: var(--green); --say: var(--paper); }
 .tool .art { order: -1; height: 100%; width: 100%; min-height: 0; transition: rotate .2s; }
 .tool b { display: block; font: 400 1.24em/1.05 var(--display); margin-bottom: .12em; }
-.tool.id-race { grid-column: span 2; background: var(--coral); color: var(--ink); grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; text-align: left; padding: 0 1vmin 0 2.4vmin; font-size: min(1.6vw, 3vh); }
+.tool.id-race { background: var(--coral); color: var(--ink); }
 [data-xmas='1'] .tool.id-race { color: var(--paper); }
-.tool.id-race .art { order: 0; height: 92%; } .tool.id-race b { font-size: 2.5em; line-height: .98; }
 .tool:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 5px var(--paper); }
 .tool:is(:hover, :focus-visible) .art { rotate: -5deg; }
 .tool:focus-visible { outline: 0; box-shadow: inset 0 0 0 5px var(--gold), inset 0 0 0 9px var(--ink); }
@@ -176,7 +175,7 @@ input[type='date'] { width: 100%; min-height: max(44px, 2.1em); padding: .2em .6
   .racers .chip { font-size: 1em; }
   .cast.dozen { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .boxbar { font-size: 15px; padding: 10px 14px; } .boxbar i { display: none; } .boxbar b { font-size: 1.4em; }
-  .tools { grid-template: none / 1fr 1fr; grid-auto-rows: 168px; gap: 6px; } .tool { font-size: 14px; padding: 10px; border-radius: 12px; } .tool.id-race { font-size: 15px; padding-left: 16px; }
+  .tools { grid-template: none / 1fr 1fr; grid-auto-rows: 168px; gap: 6px; } .tool { font-size: 14px; padding: 10px; border-radius: 12px; }
   .poster .art { height: 150px; } .racers { grid-template-columns: repeat(3, 1fr); } .racers svg { height: 44px; } .toolset .people textarea { min-height: 220px; } .cast { max-height: 46vh; } .t-race .lead-chip > span { max-width: 5.5em; } .lead-chip .racer-art { display: none; } .t-race:has(.crowd) .top h1 { gap: .3em; } .t-race:has(.crowd) .top h1 > span:first-child { display: none; } .t-race:has(.crowd) .top h1 { font-size: 20px; }
   .track { min-height: 56vh; grid-template-columns: 27% minmax(0, 1fr); gap: 6px; } .docks div { font-size: 12px; padding: 0 .3em; }
   .spinner { grid-template-columns: minmax(0, 1fr); } .wheel { width: 100%; height: auto; max-width: none; } .result { height: 24vh; width: 100%; } .result .wordbox { height: 100%; }

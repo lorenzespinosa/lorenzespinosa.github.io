@@ -778,7 +778,7 @@
   const asked = location.hash.slice(1); // index.html#race opens the duck race, once: a reload carries on where you were
   if (Object.hasOwn(BOX.TOOLS, asked)) {
     history.replaceState(null, '', location.href.split('#')[0]);
-    if (S.timer || S.g) { hold(); past.push(JSON.stringify(S)); } // whatever was running can still be brought back with U
+    if (S.timer || S.g || (S.box && S.box.run)) { hold(); past.push(JSON.stringify(S)); } // whatever was running can still be brought back with U
     BOX.open(asked);
   } else if (S.timer) { S.timer.end = null; if (BOX.stopsInPlace()) ui.held = true; else ui.paused = true; } // reloaded mid-turn: wait for the host
   render();

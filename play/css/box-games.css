@@ -31,7 +31,20 @@
 .burst i { position: absolute; left: 50%; top: 50%; width: 7vh; height: 5vh; margin: -2.5vh -3.5vh; background: var(--c); border: var(--line) solid var(--ink); border-radius: 60% 20% 60% 30%; transform: translate(var(--x), var(--y)) rotate(var(--a)); animation: shards .5s cubic-bezier(.1, .8, .3, 1); }
 @keyframes shards { from { transform: scale(.4); } }
 
+/* Who Goes First */
+.turn-now { margin-bottom: 1.4vh; display: grid; justify-items: center; gap: 1.2vh; } .turn-now .say { font-weight: 800; font-size: clamp(20px, 5vmin, 58px); }
+.turn-now .word { font-size: min(15vh, 80vw / (var(--len) * .72 + .7)); white-space: nowrap; }
+.places { list-style: none; margin: 0; padding: 0; width: 100%; height: 46vh; display: grid; grid-template: repeat(var(--rows), minmax(0, 1fr)) / repeat(var(--cols), minmax(0, 1fr)); grid-auto-flow: column; --g: min(1vmin, 9vh / var(--rows)); gap: var(--g); --fs: min((46vh / var(--rows) - var(--g) - var(--line) * 2) * .53, 86vw / var(--cols) / (var(--len) * .58 + 2.6)); }
+.mid > .places:first-child { height: 60vh; }
+.places li { display: grid; grid-template-columns: 2.1em minmax(0, 1fr); align-items: center; background: var(--f3); color: var(--paper); border: var(--line) solid var(--ink); border-radius: .4em; overflow: hidden; font-weight: 800; font-size: max(9px, var(--fs)); line-height: 1; }
+.places b { align-self: stretch; display: grid; place-items: center; background: var(--ink); color: var(--paper); font: 400 1.05em/1 var(--display); }
+.places span { padding: 0 .4em; overflow-wrap: anywhere; text-align: left; visibility: hidden; } .places .long { font-size: .84em; }
+.places .in { background: var(--paper); color: var(--ink); } .places .in b { background: var(--c); color: var(--ink); } .places .in span { visibility: visible; }
+.places .now { background: var(--gold); box-shadow: 0 0 0 .6vmin var(--paper); z-index: 1; } .places .now b, .places .past b { background: var(--ink); color: var(--paper); } .places .past { background: color-mix(in srgb, var(--paper) 22%, var(--ink)); color: var(--paper); }
+.p-draw .places .in { animation: pop .3s var(--spring); }
+
 @media (max-width: 760px) {
+  .places, .mid > .places:first-child { height: auto; grid-template: none / 1fr 1fr; grid-auto-flow: row; grid-auto-rows: minmax(44px, auto); gap: 6px; } .places li { font-size: 16px; } .turn-now .word { font-size: min(60px, 76vw / (var(--len) * .72 + .7)); }
   .drop { --s: 19vw; gap: 6vw; width: 100%; height: 72vw; } .colors { width: 100%; grid-template-columns: repeat(3, 1fr); } .colors div { height: 19vw; } .colors b { font-size: 9vw; }
   .sign3 svg { height: 56vw; } .pairs { grid-template: repeat(6, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); width: 100%; height: 62vh; } .pairs button { font-size: 11vw; }
   .balloon { height: 86vw; } .burst { height: 86vw; } .burst i { translate: calc(var(--x) * -.5) 0; }

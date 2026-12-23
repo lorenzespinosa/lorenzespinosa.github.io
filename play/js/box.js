@@ -3,7 +3,7 @@
   'use strict';
   const L = root.LOGIC, B = root.BOXLOGIC, ART = root.ART, FX = root.FX, esc = L.esc;
   const TOOLS = {}, PALETTE = ['#ff7468', '#62b6ff', '#ffd84a', '#5fe08c', '#c09bff', '#ffa64d'];
-  const ORDER = ['race', 'color', 'redlight', 'rps', 'pairs', 'balloon', 'ten', 'dice', 'coin', 'cups', 'cards', 'ask', 'wheel', 'lights', 'number', 'groups', 'countdown', 'calm', 'speech', 'exam', 'stopwatch', 'clock', 'days'];
+  const ORDER = ['race', 'color', 'redlight', 'rps', 'pairs', 'balloon', 'ten', 'dice', 'coin', 'cups', 'cards', 'ask', 'order', 'wheel', 'lights', 'number', 'groups', 'countdown', 'calm', 'speech', 'exam', 'stopwatch', 'clock', 'days'];
   const AWARD = 10, VIEWS = ['box', 'toolset', 'tool'];
   const calmMotion = root.matchMedia('(prefers-reduced-motion: reduce)');
   let H = null; // what app.js lends us: the state, undo, the clock and the button helpers
@@ -50,7 +50,7 @@
     move(() => { clear(); H.S.view = 'box'; state().run = null; });
   }
   /* Undo stays inside the tool that is open, and never takes back typed names or settings. */
-  const canUndo = (old) => !!old.box && VIEWS.includes(old.view) && old.box.tool === state().tool;
+  const canUndo = (old) => !!old.box && VIEWS.includes(old.view) && old.box.tool === state().tool && !(!old.box.run && run() && tool().keeps && tool().keeps(run()));
   const keep = (old) => ({ ...old, box: { ...old.box, names: state().names, src: state().src, count: state().count, opts: state().opts } });
   function next() {
     if (H.S.view === 'toolset') return begin();

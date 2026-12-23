@@ -89,6 +89,13 @@
     L.shuffle([...people], rand).forEach((p, i) => out[i % count].push(p));
     return out;
   }
+  /* Who Goes First. The list reads down, then across. A name rolls first, then lands on its number. */
+  const places = (n) => { const cols = Math.ceil(Math.sqrt(n * 0.55)); return { cols: Math.ceil(n / Math.ceil(n / cols)), rows: Math.ceil(n / cols) }; };
+  const ROLLS = 0.6; // the part of each turn that a name keeps rolling
+  function drawn(p, n) {
+    const at = Math.min(n - 1, Math.floor(p * n));
+    return { at, shown: p * n - at >= ROLLS ? at + 1 : at };
+  }
   function number(a, b, used, unique, rand = Math.random) {
     const from = Math.min(a, b), size = Math.abs(b - a) + 1, taken = new Set(unique ? used.filter((x) => x >= from && x < from + size) : []);
     if (taken.size >= size) return null;
@@ -160,7 +167,7 @@
   }
   const light = (left, amber, red) => (left <= red * 1000 ? 'red' : left <= amber * 1000 ? 'amber' : 'green');
 
-  const api = { cube, MOST, deal, tally, burstsAt, wait, MAX_NAMES, names, race, at, crowdSize, grid, pack, ground, lastStretch, effort, dodge, looks, wheelAt, wheelStop, lightsOut, groups, number, deck, cupMoves, follow, easter, thanksgiving, holidays, daysTo, time, lap, light };
+  const api = { cube, MOST, deal, tally, burstsAt, wait, MAX_NAMES, names, race, at, crowdSize, grid, pack, ground, lastStretch, effort, dodge, looks, wheelAt, wheelStop, lightsOut, groups, places, drawn, number, deck, cupMoves, follow, easter, thanksgiving, holidays, daysTo, time, lap, light };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.BOXLOGIC = api;
 })(typeof window !== 'undefined' ? window : globalThis);
