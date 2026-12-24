@@ -588,6 +588,7 @@
     if (ui.modal !== 'photo') PHOTO.stop();
     const m = $('#modal');
     m.hidden = !(ui.modal || ui.paused);
+    $('#about').inert = !m.hidden; // Tab must not reach the text behind an open box
     const won = ui.modal === 'check' && ui.check && ui.check.win && !ui.check.again;
     m.className = (won ? 'win' : ui.paused && !ui.modal ? 'solid' : '') + (ui.modal && !modalOpen ? ' modal-in' : '');
     modalOpen = !!ui.modal;
