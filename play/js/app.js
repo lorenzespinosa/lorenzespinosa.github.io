@@ -740,7 +740,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (S.view === 'title' && scrollY > innerHeight / 2 && !ui.modal && !/^[mtf]$/i.test(e.key)) return; // reading the text: Space scrolls, like on any page
-    FX.wake();
+    if (S.view !== 'title' || !(/^(Tab|Shift)$/.test(e.key) || (/^( |Enter)$/.test(e.key) && e.target.closest('.more')))) FX.wake(); // no music on the way to the text
     const t = e.target, typing = t.matches('input, textarea');
     if (e.key === 'Escape') { if (ui.modal) { e.preventDefault(); closeModal(); } else if (typing) t.blur(); else if (BOX_VIEWS.includes(S.view) && !ui.paused) BOX.key('escape'); return; }
     if (typing) {
