@@ -2,15 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Oh, It's On!</title>
+<title>Oh, It's On! Free Party Games for Your TV, No Phones Needed</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free party games for one shared screen. Song Association, Bingo, Quiz Night, Hot Potato and six more, hosted from a laptop or TV. No signup and no phones needed.">
+<meta name="description" content="Ten free party games for one big screen: Bingo, Song Association, Quiz Night, Act It Out and more. No phones, no signup. For family nights and office parties.">
+<link rel="canonical" href="https://lorenzespinosa.com/play/">
 <meta name="theme-color" content="#2a0b1c">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Oh, It's On!">
-<meta property="og:description" content="Free party games for one shared screen. No signup and no phones needed.">
+<meta property="og:title" content="Oh, It's On! Free Party Games for Your TV, No Phones Needed">
+<meta property="og:description" content="Ten free party games for one big screen. No phones, no signup.">
 <meta property="og:url" content="https://lorenzespinosa.com/play/">
 <meta property="og:image" content="https://lorenzespinosa.com/play/assets/share-1200x630.png">
 <meta property="og:image:width" content="1200">
@@ -25,18 +26,55 @@
 <link rel="stylesheet" href="css/games.css">
 <link rel="stylesheet" href="css/motion.css">
 </head>
-<body>
+<body data-view="title">
 <div id="frame">
   <div id="bulbs" aria-hidden="true" data-mode="chase"></div>
   <div id="set" aria-hidden="true"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
-  <main id="stage"></main>
+  <main id="stage"><h1 class="sr">Oh, It’s On! Free party games for one big screen</h1><noscript><p>The games need JavaScript. Scroll down to read how they work.</p></noscript></main>
   <footer id="bar" aria-label="Scores"></footer>
 </div>
+<section id="about" aria-labelledby="what">
+  <h2 id="what">What is Oh, It’s On?</h2>
+  <p>Ten free party games for one shared screen. One person hosts from a laptop or TV, and everyone else plays out loud, right there in the room. No phones, no signup.</p>
+  <p>It’s for families, friends and coworkers of all ages: a game night at home, an office party, or Christmas. Play in teams or every player for themselves.</p>
+  <h2>The ten games and how to play them</h2>
+  <ul class="ten">
+    <li data-game="song"><h3>Song Association</h3><p>A word fills the screen. Sing a line that has it before the lights go out. Miss it, and the next team gets 5 seconds to steal.</p></li>
+    <li data-game="bingo"><h3>Bingo</h3><p>Print cards here or use cards you bought. The screen calls the numbers and helps the host check a win.</p></li>
+    <li data-game="bring"><h3>Bring It!</h3><p>The screen names something to find. The first one to put it in the host’s hands wins the round.</p></li>
+    <li data-game="ynm"><h3>Yes, No, Maybe</h3><p>The guesser turns their back to the screen and asks questions. Everyone who answers can only say yes, no or maybe.</p></li>
+    <li data-game="act"><h3>Act It Out</h3><p>The guesser turns their back to the screen. The others act out the word all at once. No talking, no sounds.</p></li>
+    <li data-game="hot"><h3>Hot Potato</h3><p>Say one thing that fits the topic, then pass on something soft. Don’t be the one holding it when the lights die.</p></li>
+    <li data-game="reveal"><h3>Slow Reveal</h3><p>A picture opens square by square. Shout what it is. Early is worth more points, and you can add your own photos.</p></li>
+    <li data-game="quiz"><h3>Quiz Night</h3><p>One question, four answers. On 3, 2, 1, hold up one, two, three or four fingers. Everyone who is right scores.</p></li>
+    <li data-game="likely"><h3>Most Likely To</h3><p>“Who is most likely to miss their flight?” On 3, 2, 1, everyone points at one person. The most fingers wins.</p></li>
+    <li data-game="that"><h3>This or That</h3><p>Two choices. Walk to the left or the right before the lights go out. The smaller side sits down. Last one standing wins.</p></li>
+  </ul>
+  <h2>The Party Box: 24 more small games and tools</h2>
+  <ul>
+    <li><b>Race:</b> Duck Race, with 2 to 100 racers</li>
+    <li><b>Party games:</b> Color Game, Red Light Green Light, Rock Paper Scissors, Memory Match, Don’t Pop It, Stop at Ten</li>
+    <li><b>Pick:</b> Name Wheel, Last Light On, Pick a Number, Make Groups, Who Goes First</li>
+    <li><b>Chance:</b> Dice, Flip a Coin, Find the Ball, Higher or Lower, Ask the Sign</li>
+    <li><b>Time:</b> Countdown, Calm Timer, Speech Timer, Exam Timer, Stopwatch, Clock, Days Until</li>
+  </ul>
+  <h2>Good questions</h2>
+  <h3>Is it really free?</h3>
+  <p>Yes. There is nothing to pay and no account to make. Open the page and play.</p>
+  <h3>Do players need their phones?</h3>
+  <p>No. Everyone looks at the same screen and plays out loud in the room. One host runs it from the computer.</p>
+  <h3>How do I play it on a TV?</h3>
+  <p>Open this page on a laptop and connect the laptop to your TV or projector. Press F for full screen, then Space to start.</p>
+  <h3>How many people can play?</h3>
+  <p>2 to 6 teams, or 2 to 12 single players. Bingo and This or That are for the whole room, with no teams and no points.</p>
+  <h3>Are our names and photos uploaded?</h3>
+  <p>No. Names, scores, photos and your own words are saved only in the browser on the computer you use.</p>
+  <button class="btn go" data-a="next">Let’s play</button>
+</section>
 <div id="modal" hidden></div>
 <div id="toast" role="status"></div>
 <section id="print" aria-hidden="true"></section>
-<noscript>Oh, It's On! needs JavaScript to run the games.</noscript>
 <script src="js/content.js"></script>
 <script src="js/content-more.js"></script>
 <script src="js/logic.js"></script>

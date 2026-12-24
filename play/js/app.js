@@ -370,11 +370,12 @@
   });
 
   /* ================= Views ================= */
+  const HEADING = $('#stage h1').outerHTML; // the page's own heading, for search engines and screen readers. The sign is only its picture
   const V = {
-    title: () => `<div class="title"><div class="in"><h1 class="logo" aria-label="Oh, It's On!">${ART.sign()}${S.xmas ? HAT : ''}</h1>
+    title: () => `<div class="title"><div class="in">${HEADING}<div class="logo" aria-hidden="true" data-nosnippet>${ART.sign()}${S.xmas ? HAT : ''}</div>
         <p>Party games for one big screen. No phones, no signup, just volume.</p>
         <div class="row">${btn('next', 'Let’s play', { k: 'Space', c: 'go' })}${S.teams.some((t) => t.score) ? btn('hub', 'Back to our game') : ''}${btn('box', 'Party Box')}</div></div>
-      <div class="lights">${L.GAMES.map((g) => ART.picture(g, S.xmas)).join('')}</div><a class="credit" href="https://lorenzespinosa.com/">Made by Lorenz</a></div>`,
+      <div class="lights">${L.GAMES.map((g) => ART.picture(g, S.xmas)).join('')}</div><a class="credit more" href="#about">How it works ↓</a><a class="credit" href="https://lorenzespinosa.com/">Made by Lorenz</a></div>`,
 
     setup: () => `<div class="page"><div class="top"><h1>Who’s playing?</h1>${sys()}</div>
       <div class="two">
@@ -556,6 +557,8 @@
     const newView = S.view !== lastView;
     const word = () => (stage.querySelector('.word') || {}).textContent, wordWas = word();
     stage.className = key !== lastKey ? (newView ? 'enter new-view' : 'enter') : '';
+    document.body.dataset.view = S.view; // the text below the start screen is only there on the start screen
+    if (newView && lastView === 'title') scrollTo(0, 0);
     if (newView && lastView && !['shout', 'game', 'tool', 'results', 'winner'].includes(S.view)) FX.play('whoosh');
     lastView = S.view;
     lastKey = key;
@@ -713,8 +716,8 @@
     pick: (v) => choose(+v),
   };
   document.addEventListener('click', (e) => {
-    FX.wake();
     const el = e.target.closest('[data-a]');
+    if (el || !e.target.closest('#about, .more')) FX.wake(); // no music for somebody who is only reading
     if (!el || el.disabled) return;
     if (e.detail > 1 && el.matches('.score')) return; // the second half of a double-click lands on the redrawn tile
     if (e.detail) el.blur(); // after a mouse click, Space goes back to being the host key
@@ -735,6 +738,7 @@
   document.addEventListener('keyup', (e) => BINGO.keyUp(e.key.toLowerCase()));
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (S.view === 'title' && scrollY > innerHeight / 2 && !ui.modal && !/^[mtf]$/i.test(e.key)) return; // reading the text: Space scrolls, like on any page
     FX.wake();
     const t = e.target, typing = t.matches('input, textarea');
     if (e.key === 'Escape') { if (ui.modal) { e.preventDefault(); closeModal(); } else if (typing) t.blur(); else if (BOX_VIEWS.includes(S.view) && !ui.paused) BOX.key('escape'); return; }

@@ -105,7 +105,26 @@ kbd { font: 800 .78em/1 var(--body); padding: .36em .52em; border-radius: .35em;
 .title .btn { border-color: transparent; }
 .lights { width: 100%; background: var(--ink); display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; justify-items: center; padding: 2.2vh 8vw; --prop-dark: #6d2f50; }
 .lights .art { height: 18vh; }
+.title .logo { font-size: 2em; line-height: 1.02; letter-spacing: .012em; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .credit { position: absolute; right: 18px; bottom: 12px; z-index: 2; font-weight: 700; font-size: 15px; background: var(--ink); color: var(--paper); padding: 6px 12px; border-radius: 9px; text-decoration: none; }
+.credit.more { left: 18px; right: auto; }
+
+/* ---- The text below the start screen, for people and search engines. Gone as soon as the show starts, and in full screen. ---- */
+#about { display: none; position: relative; z-index: 1; background: var(--frame); color: var(--paper); padding: 2.5em max(var(--band), 50vw - 27em) 3.5em; font-size: clamp(17px, 2vmin, 26px); line-height: 1.5; }
+[data-view='title'] #about { display: block; }
+:fullscreen #about, :fullscreen .more { display: none !important; }
+#about h2 { color: var(--gold); font-size: clamp(24px, 1.7em, 44px); line-height: 1.15; margin: 1.6em 0 .6em; } #about h2:first-child { margin-top: 0; }
+#about > h3 { font: 800 1.1em/1.3 var(--body); margin-top: 1.1em; }
+#about > p { max-width: 38em; } #about > p + p { margin-top: .7em; }
+#about ul { list-style: none; padding: 0; display: grid; gap: .5em; } #about li b { color: var(--gold); }
+#about .ten { grid-template-columns: 1fr 1fr; gap: 1.5em 2em; }
+#about .ten h3 { width: fit-content; background: var(--f); color: var(--say); border-radius: .4em; padding: .35em .6em; margin-bottom: .45em; }
+#about .btn { margin-top: 2em; }
+noscript p { padding: 2em; font-weight: 700; color: var(--say); }
+@media (min-width: 761px) { body[data-view='title'] { overflow: hidden auto; } [data-view='title'] #frame { position: relative; height: 100%; isolation: isolate; } html:has([data-view='title']) { scrollbar-width: none; } }
+@media (max-width: 760px) { #about .ten { grid-template-columns: 1fr; } }
+body[data-view='title']:has(#modal:not([hidden])) { overflow: hidden; }
 
 /* ---- Setup pages. Everything is measured in the page's own text size, which follows the screen. ---- */
 .page { --t: clamp(16px, min(1.5vw, 2.7vh), 40px); font-size: var(--t); line-height: 1.3; padding: 1.1em 1.4em; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: .9em; }
@@ -364,7 +383,7 @@ textarea { min-height: 34vh; resize: vertical; line-height: 1.5; }
 @media print {
   @page { margin: 10mm; }
   html, body { height: auto; overflow: visible; background: #fff; }
-  #frame, #modal, #fx, #toast { display: none !important; }
+  #frame, #about, #modal, #fx, #toast { display: none !important; }
   #print { display: block; color: #000; }
   .paper { height: 252mm; padding: 0 .5mm; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8mm; break-after: page; break-inside: avoid; }
   .paper:last-child { break-after: auto; }
