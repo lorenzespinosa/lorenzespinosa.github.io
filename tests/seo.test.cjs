@@ -366,7 +366,7 @@ test('every page in the sitemap has its own title, description, canonical and he
   const urls = [...read('sitemap.xml').matchAll(/<loc>(https:[^<]+?)<\/loc>/g)].map(m => m[1]);
   const seen = { title: new Map(), description: new Map(), headline: new Map() };
   for (const url of urls) {
-    if (url === `${SITE}/missed-call-rescue/`) continue; // a separate Pages project
+    if (SEPARATE_REPOS.includes(url.slice(SITE.length))) continue; // separate Pages projects
     const rel = url.slice(SITE.length + 1);
     const file = rel === '' || rel.endsWith('/') ? `${rel}index.html` : rel;
     const html = read(file);
