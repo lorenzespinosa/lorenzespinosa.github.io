@@ -395,3 +395,31 @@ test('every blog post is listed and links to a service or the assessment', () =>
     if (post !== 'geo-not-schema.html') assert.match(article, /href="\/(?:n8n-consultant|small-business-ai-consultant|automation-assessment|law-firm-automation|clio-integrations)\/"/, `${post} links on`);
   }
 });
+
+test('every page in the sitemap has an update date, and says what it is and where it sits', () => {
+  const entries = [...read('sitemap.xml').matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => m[1]);
+  for (const entry of entries) {
+    const url = /<loc>([^<]+)</.exec(entry)[1];
+    assert.match(entry, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/, `${url}: lastmod`);
+    const route = url.slice(SITE.length);
+    if (route === '/' || route === '/blog/' || SEPARATE_REPOS.includes(route)) continue;
+    const file = route.endsWith('/') ? `${route.slice(1)}index.html` : route.slice(1);
+    const nodes = graphNodes(read(file));
+    assert.ok(nodes.some(n => n.url === url || n.mainEntityOfPage), `${file}: structured data names the page`);
+    if (route !== '/play/') assert.strictEqual(byType(nodes, 'BreadcrumbList')?.itemListElement.at(-1).item, url, `${file}: breadcrumb`);
+  }
+});
+
+test('every project is on the projects page, in its list and in every footer', () => {
+  const projects = [...SEPARATE_REPOS, '/shift-desk/'];
+  const page = read('projects/index.html');
+  const list = byType(graphNodes(page), 'CollectionPage').mainEntity.itemListElement.map(i => i.url);
+  assert.deepEqual([...list].sort(), projects.map(p => SITE + p).sort());
+  const urls = [...read('sitemap.xml').matchAll(/<loc>https:\/\/lorenzespinosa\.com\/([^<]*)<\/loc>/g)].map(m => m[1]);
+  for (const url of urls) {
+    if (url.startsWith('play/') || SEPARATE_REPOS.includes(`/${url}`)) continue;
+    const file = url === '' || url.endsWith('/') ? `${url}index.html` : url;
+    const footer = read(file).split('<footer').at(-1);
+    for (const project of projects) assert.ok(footer.includes(`href="${project}"`), `${file}: footer links ${project}`);
+  }
+});
