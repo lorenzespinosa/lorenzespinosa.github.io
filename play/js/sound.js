@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const LEVEL = { effects: 0.9, music: 0.42, ducked: 0.07, voice: 1 };
-  const FADE = 0.5, FADE_IN = 0.06, DIP = 0.3, DUCK = 0.12, GAP = 0.05;
+  const FADE = 0.5, FADE_IN = 0.06, DIP = 0.3, DUCK = 0.12, GAP = -0.02; // the voice clips carry 0.07 s of silence, so they overlap a little
   const packs = (root.SOUND_PACKS = root.SOUND_PACKS || { effects: {}, music: {}, voice: {} });
   let ctx = null, fxOut = null, musicOut = null, duckOut = null, voiceOut = null, muted = false, musicOn = true;
 
