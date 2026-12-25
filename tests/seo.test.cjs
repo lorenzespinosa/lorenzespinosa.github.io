@@ -8,7 +8,7 @@ const root = path.join(__dirname, '..');
 const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
 
 const SITE = 'https://lorenzespinosa.com';
-const SEPARATE_REPOS = ['/missed-call-rescue/', '/intake-reader/', '/n8n-checkup/'];
+const SEPARATE_REPOS = ['/missed-call-rescue/', '/intake-reader/', '/n8n-checkup/', '/bad-day-test/'];
 const NEW_PATH = '/small-business-ai-consultant/';
 const NEW_URL = SITE + NEW_PATH;
 const NEW_FILE = 'small-business-ai-consultant/index.html';
