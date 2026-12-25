@@ -9,7 +9,7 @@
   const svg = (art, box = '0 0 300 300') => `<svg viewBox="${box}" aria-hidden="true"><g stroke="var(--ink)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">${art}</g></svg>`;
 
   /* ---- Color Game: three color dice slide off a shelf ---- */
-  const COLORS = [['Yellow', '#ffd84a'], ['White', '#fff8f1'], ['Pink', '#ff86cf'], ['Blue', '#3a7bff'], ['Red', '#ee2f3c'], ['Green', '#35c768']];
+  const COLORS = [['Green', '#35c768'], ['Purple', '#a35cf0'], ['Yellow', '#ffd84a'], ['Red', '#ee2f3c'], ['Blue', '#3a7bff'], ['Orange', '#ff8a1f']];
   const DROP_SECS = 3.4, STOPS = [0.66, 0.82, 1], HITS = [0.3, 0.6, 0.82], TIMES = ['', '', 'Two', 'Three'];
   const drop = (r) => { K.H.start(DROP_SECS); FX.play('roll'); return { phase: 'roll', n: (r.n || 0) + 1, dice: [0, 1, 2].map(() => Math.floor(Math.random() * 6)) }; };
   const said = (dice) => { const [[c, many], ...rest] = B.tally(dice), name = (x) => COLORS[x][0].toLowerCase(); return many === 3 ? `Three ${name(c)}!` : many === 2 ? `Two ${name(c)} and ${name(rest[0][0])}` : dice.map((x, i) => (i ? name(x) : COLORS[x][0])).join(', ').replace(/, (\w+)$/, ' and $1'); };
@@ -23,7 +23,7 @@
   let heard = [0, 0, 0, 0]; // landings per die, and dice lying still
   T.color = {
     name: 'Color Game', line: 'Three color dice', tone: 'ynm', direct: true, opts: {}, rings: () => true,
-    start: () => ({ phase: 'ready', n: 0, dice: [0, 4, 3] }),
+    start: () => ({ phase: 'ready', n: 0, dice: [2, 3, 4] }),
     next(r) { if (r.phase !== 'roll') fresh(drop); },
     ends(r) { const three = B.tally(r.dice)[0][1] === 3; K.setRun({ phase: 'done' }); FX.play(three ? 'win' : 'good'); if (three) K.H.party(200); },
     play: (r) => ({
