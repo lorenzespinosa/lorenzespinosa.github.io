@@ -6,12 +6,19 @@
     <atom:link href="https://lorenzespinosa.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Notes on dependable systems, practical automation, responsible AI use, and workflows built for real operations.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
     <image>
       <url>https://lorenzespinosa.com/icon-192.png</url>
       <title>Lorenz Espinosa · Blog</title>
       <link>https://lorenzespinosa.com/blog/</link>
     </image>
+    <item>
+      <title>How to connect Quo (OpenPhone) to n8n</title>
+      <link>https://lorenzespinosa.com/blog/quo-n8n-integration.html</link>
+      <guid isPermaLink="true">https://lorenzespinosa.com/blog/quo-n8n-integration.html</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Connect Quo, formerly OpenPhone, to n8n with a free community node or the HTTP Request node. Setup, a missed-call text-back example and the limits to know.</description>
+    </item>
     <item>
       <title>When AI belongs in a workflow</title>
       <link>https://lorenzespinosa.com/blog/token-tax.html</link>
