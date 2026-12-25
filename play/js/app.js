@@ -746,7 +746,7 @@
     if (typing) {
       if (e.key === 'Enter' && t.id === 'cardno') { e.preventDefault(); BINGO.actions.docheck(); }
       else if (e.key === 'Enter' && t.dataset.team !== undefined) { e.preventDefault(); BOARD.enter(+t.dataset.team); }
-      else if (e.key === 'Enter' && t.dataset.box && t.matches('input')) t.blur();
+      else if (e.key === 'Enter' && t.dataset.box && t.matches('input')) { t.blur(); if (t.id === 'giftin') { e.preventDefault(); next(); } }
       return;
     }
     const k = e.key.toLowerCase();

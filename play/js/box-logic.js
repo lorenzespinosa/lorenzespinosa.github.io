@@ -130,6 +130,30 @@
   const burstsAt = (rand = Math.random) => FEWEST + Math.floor(rand() * (MOST - FEWEST + 1));
   const wait = (from, to, rand = Math.random) => from + rand() * (to - from);
 
+  /* ---- Gift Exchange. Everybody opens one gift. Instead of opening, you may take somebody's; whoever is robbed goes next.
+     up: whose move it is. moved: gifts already taken this turn, they can't be taken again until the next one. ---- */
+  const gifts = {
+    fresh: (n) => ({ phase: 'turn', n, turn: 0, up: 0, gifts: [], moved: [], robbed: false }),
+    giftOf: (s, who) => s.gifts.findIndex((g) => g.at === who),
+    isSafe: (g, limit) => limit > 0 && g.steals >= limit,
+    canSteal(s, who, limit) {
+      const i = gifts.giftOf(s, who);
+      return (s.phase === 'turn' || s.phase === 'last') && who !== s.up && i >= 0 && !s.moved.includes(i) && !gifts.isSafe(s.gifts[i], limit);
+    },
+    open: (s) => (s.phase === 'turn' ? { ...s, phase: 'opened', gifts: [...s.gifts, { at: s.up, steals: 0, name: '' }] } : s),
+    steal(s, who, limit) {
+      if (!gifts.canSteal(s, who, limit)) return s;
+      const i = gifts.giftOf(s, who), swap = s.phase === 'last';
+      const after = s.gifts.map((g, k) => (k === i ? { ...g, at: s.up, steals: g.steals + 1 } : swap && g.at === s.up ? { ...g, at: who } : g));
+      return swap ? { ...s, phase: 'done', gifts: after } : { ...s, gifts: after, up: who, moved: [...s.moved, i], robbed: true };
+    },
+    /* On to the next person. After the last one, number 1 may get one swap. */
+    next(s, lastSwap) {
+      if (s.phase === 'opened' && s.turn + 1 < s.n) return { ...s, phase: 'turn', turn: s.turn + 1, up: s.turn + 1, moved: [], robbed: false };
+      return { ...s, phase: s.phase === 'opened' && lastSwap ? 'last' : 'done', up: 0, moved: [], robbed: false };
+    },
+  };
+
   /* ---- Dates ---- */
   function easter(y) { // Gregorian computus
     const a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - (b >> 2) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
@@ -167,7 +191,7 @@
   }
   const light = (left, amber, red) => (left <= red * 1000 ? 'red' : left <= amber * 1000 ? 'amber' : 'green');
 
-  const api = { cube, MOST, deal, tally, burstsAt, wait, MAX_NAMES, names, race, at, crowdSize, grid, pack, ground, lastStretch, effort, dodge, looks, wheelAt, wheelStop, lightsOut, groups, places, drawn, number, deck, cupMoves, follow, easter, thanksgiving, holidays, daysTo, time, lap, light };
+  const api = { cube, MOST, deal, tally, burstsAt, wait, gifts, MAX_NAMES, names, race, at, crowdSize, grid, pack, ground, lastStretch, effort, dodge, looks, wheelAt, wheelStop, lightsOut, groups, places, drawn, number, deck, cupMoves, follow, easter, thanksgiving, holidays, daysTo, time, lap, light };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.BOXLOGIC = api;
 })(typeof window !== 'undefined' ? window : globalThis);
