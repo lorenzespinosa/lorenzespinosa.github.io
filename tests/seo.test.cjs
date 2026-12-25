@@ -423,3 +423,25 @@ test('every project is on the projects page, in its list and in every footer', (
     for (const project of projects) assert.ok(footer.includes(`href="${project}"`), `${file}: footer links ${project}`);
   }
 });
+
+test('the homepage shows the Bad Day Test with a picture for each theme', () => {
+  const html = read('index.html');
+  const section = /<section [^>]*id="bad-day"[^>]*>[\s\S]*?<\/section>/.exec(html)?.[0];
+  assert.ok(section, 'homepage has the Bad Day Test section');
+  assert.match(section, /data-snap/);
+  assert.match(section, /href="\/bad-day-test\/"/);
+  assert.match(section, /made-up leads/);
+  const pictures = [...section.matchAll(/<img [^>]*src="\/([^"]+)"[^>]*>/g)];
+  assert.strictEqual(pictures.length, 2);
+  for (const [tag, file] of pictures) {
+    assert.ok(fs.existsSync(path.join(root, file)), `${file} exists`);
+    assert.match(tag, /width="\d+" height="\d+"/);
+    assert.match(tag, /loading="lazy"/);
+  }
+});
+
+test('demo pages are offered to try, not as code to copy', () => {
+  for (const file of ['index.html', 'projects/index.html', 'llms.txt', 'llms-full.txt']) {
+    assert.doesNotMatch(read(file), /github\.com\/lorenzespinosa\/(?:missed-call-rescue|intake-reader|n8n-checkup|bad-day-test)\b/, file);
+  }
+});

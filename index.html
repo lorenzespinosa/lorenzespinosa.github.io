@@ -47,7 +47,7 @@
       "primaryImageOfPage": {
         "@id": "https://lorenzespinosa.com/#portrait"
       },
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-25",
       "inLanguage": "en"
     },
     {
@@ -291,6 +291,32 @@ html.snap-on:has(main details[open],.mobile-nav[open]) { scroll-snap-type:none; 
  .snap-on .projects .tools-list a {padding-block:16px}
  .snap-on .library .entry {padding-block:12px}
 }
+/* Bad Day Test: one wide card with the real workflow map. */
+#bad-day {padding-block:0 var(--pad)}
+.solo {position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.95fr);gap:clamp(24px,3vw,48px);align-items:center;padding:clamp(18px,1.8vw,28px);padding-left:clamp(28px,3.2vw,52px);border-radius:clamp(22px,2.3vw,34px);background:var(--color-surface)}
+.solo h2 {font:700 clamp(38px,4vw,60px)/1.04 var(--font-display);letter-spacing:-.047em;margin:0;text-wrap:balance}
+.solo h2 span {color:var(--color-mark)}
+.solo p {color:var(--color-muted);font-size:clamp(17px,1.48vw,21px);line-height:1.4;margin:16px 0 24px;max-width:34ch}
+.solo a {display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 21px;border-radius:100px;background:var(--color-accent);color:#fff;font-size:16px;font-weight:600;line-height:1.35;text-decoration:none}
+.solo a:after {content:'';position:absolute;inset:0;border-radius:clamp(22px,2.3vw,34px)}
+.solo a:focus-visible {outline:3px solid var(--color-focus);outline-offset:5px}
+.solo a svg {width:14px;height:14px;transition:transform .55s cubic-bezier(.2,.72,.22,1)}
+.solo:is(:hover,:focus-within) a svg {transform:translateX(3px)}
+.solo .map {overflow:hidden;border-radius:clamp(12px,1.3vw,20px)}
+.solo img {display:block;width:100%;height:auto}
+.solo .for-dark,[data-theme=dark] .solo .for-light {display:none}
+[data-theme=dark] .solo .for-dark {display:block}
+.snap-on main>#bad-day {padding-block:clamp(12px,2.2vh,32px)}
+@media (max-width:900px) {
+  .solo {grid-template-columns:minmax(0,1fr);gap:24px;padding:28px 14px 14px;text-align:center}
+  .solo p {margin:12px auto 18px}
+}
+@media (max-width:600px) {
+  #bad-day {padding-inline:14px}
+  .solo h2 {font-size:clamp(32px,9.4vw,40px)}
+  .solo p {font-size:16px;max-width:30ch}
+  .solo img {width:185%;max-width:none}
+}
 </style></head><body><a href="#main" class="skip">Skip to content</a>
 <div id="progress" class="progress-x" aria-hidden="true"></div>
 
@@ -401,6 +427,7 @@ html.snap-on:has(main details[open],.mobile-nav[open]) { scroll-snap-type:none; 
 <g font-family="Hanken Grotesk,Arial"><text x="207" y="322" fill="#14181b" font-weight="600" font-size="21">Call back for a repair quote</text><text x="207" y="348" fill="#535c63" font-size="18">Assigned to the front desk</text></g></g>
 </svg></article></div>
 </section>
+<section data-snap aria-labelledby="bad-day-h" id="bad-day" class="wrap"><article class="solo"><div><h2 id="bad-day-h">Built for a bad day<span>.</span></h2><p>40 made-up leads come in, then the CRM, the texts and the server fail. Watch my n8n workflow handle it without losing anyone.</p><a href="/bad-day-test/" aria-label="Watch the Bad Day Test">Watch it happen <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12m-6-6 6 6-6 6"/></svg></a></div><div class="map"><img class="for-light" src="/art/bad-day-light.webp" width="1680" height="1071" alt="" loading="lazy" decoding="async"><img class="for-dark" src="/art/bad-day-dark.webp" width="1680" height="1071" alt="" loading="lazy" decoding="async"></div></article></section>
 <section id="services" data-snap class="paper"><div class="wrap block">
 <div id="flow" class="chapter"><div><div class="role">How it works</div><h2 class="display" data-build="how"><span data-build-op="type">Where does the work go next?</span></h2></div><p>Play the sample or drag a step. See how a request gets checked, delivered and logged, and where it goes if something fails.</p></div>
 <div class="pair"><div id="proof">    <div class="editor-slot" data-build="editor">
@@ -667,7 +694,7 @@ html.snap-on:has(main details[open],.mobile-nav[open]) { scroll-snap-type:none; 
   // hosts would let two workers reveal the same piece independently.
   document.querySelectorAll('#flow h2,#contact h2').forEach(el=>delete el.dataset.build);
   const targets = {
-    '.intro': 'hero', '.show-head': 'work-head', '.duo,.projects .pair': 'demos',
+    '.intro': 'hero', '.show-head': 'work-head', '.duo,.projects .pair': 'demos', '.solo': 'bad-day',
     '#flow': 'how', '#who': 'services', '#roi .chapter': 'roi-head',
     '.calc': 'calculator', '.profile': 'about',
     '#opensource': 'opensource', '#blog': 'blog', '.questions': 'faq',
@@ -682,9 +709,9 @@ html.snap-on:has(main details[open],.mobile-nav[open]) { scroll-snap-type:none; 
   }
   const scenarios=document.querySelector('#scnBox');
   if(scenarios) scenarios.parentElement.dataset.build='scenarios';
-  document.querySelectorAll('.titleblock h1,.titleblock p,.show-head h2,.demo h3,.demo h2,.directory h1,.study h2,.tools-list h2,.questions h2,.chapter #roi-h,.profile h2').forEach(el=>el.dataset.buildOp='type');
-  document.querySelectorAll('.demo,.repo-art,.entry,.index-grid>a,.tools-list>a').forEach(el=>el.dataset.buildOp='draw');
-  document.querySelectorAll('.illustration,.portrait,.demo .plate,.index-grid img,.calc-field,.calc-result,.calc-contact,#scnBox,#who details,.faq-list details,#contact .block>svg').forEach(el=>{
+  document.querySelectorAll('.titleblock h1,.titleblock p,.show-head h2,.solo h2,.demo h3,.demo h2,.directory h1,.study h2,.tools-list h2,.questions h2,.chapter #roi-h,.profile h2').forEach(el=>el.dataset.buildOp='type');
+  document.querySelectorAll('.demo,.solo,.repo-art,.entry,.index-grid>a,.tools-list>a').forEach(el=>el.dataset.buildOp='draw');
+  document.querySelectorAll('.illustration,.portrait,.solo .map,.demo .plate,.index-grid img,.calc-field,.calc-result,.calc-contact,#scnBox,#who details,.faq-list details,#contact .block>svg').forEach(el=>{
     el.dataset.buildOp='place';
     el.dataset.buildWhole='';
   });
