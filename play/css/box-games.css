@@ -49,3 +49,17 @@
   .sign3 svg { height: 56vw; } .pairs { grid-template: repeat(6, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); width: 100%; height: 62vh; } .pairs button { font-size: 11vw; }
   .balloon { height: 86vw; } .burst { height: 86vw; } .burst i { translate: calc(var(--x) * -.5) 0; }
 }
+
+/* Gift Exchange: the places from Who Goes First, with a gift under each name. A name you can take from is a button. */
+.swap { --fs: min((46vh / var(--rows) - var(--g) - var(--line) * 2) * .375, 86vw / var(--cols) / (var(--len) * .58 + 7.4)); }
+.places.swap { gap: min(1.7vmin, 9vh / var(--rows)); } .turn-now:has(+ .swap) .word { font-size: min(11vh, 80vw / (var(--len) * .72 + .7)); }
+.mid > .swap:first-child { --fs: min((60vh / var(--rows) - var(--g) - var(--line) * 2) * .38, 86vw / var(--cols) / (var(--len) * .58 + 3.2)); }
+.swap li { display: block; } .swap li > * { width: 100%; height: 100%; display: grid; grid-template-columns: 2.1em minmax(0, 1fr) auto; align-items: center; font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; }
+.places.swap span { visibility: visible; display: grid; gap: .12em; } .swap small { padding-bottom: .16em; font-size: .72em; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.swap em { font-style: normal; font-size: .72em; padding-right: .6em; white-space: nowrap; }
+.swap .free { box-shadow: 0 0 0 .4vmin var(--gold); } .swap .free > button:hover { background: var(--blush); } .ctl:has(.giftname:focus) kbd { font-size: 0; } .ctl:has(.giftname:focus) kbd::after { content: 'Enter'; font-size: max(13px, min(1.2vw, 2.1vh)); }
+.swap .free > button:focus-visible { outline: .5vmin solid var(--coral); outline-offset: -.7vmin; }
+.tool-play .hint-line { font-weight: 800; font-size: clamp(16px, 3.6vmin, 40px); }
+.brief { display: flex; align-items: center; gap: 1em; font-weight: 700; } .brief .art { height: 10.5vh; width: 10.5vh; flex: none; }
+.giftname { min-height: 52px; width: min(17em, 80vw); padding: .4em .8em; border: var(--line) solid var(--ink); border-radius: .6em; background: #fff; color: var(--ink); font-weight: 700; font-size: inherit; }
+@media (max-width: 760px) { .places.swap { gap: 9px; } .places.swap li { font-size: 14px; min-height: 58px; } .places.swap small { font-size: 12px; white-space: normal; } .swap em { font-size: 11px; } .turn-now:has(+ .swap) .word { font-size: clamp(28px, 76vw / (var(--len) * .72 + .7), 60px); white-space: normal; } }

@@ -313,7 +313,8 @@ test('client language: every page sharing the social card uses one alt text that
     }
   };
   walk(root);
-  const expected = [...ROLE_LABEL_PAGES, 'jelly-workspace/index.html', 'jelly-workspace/privacy.html']
+  const expected = [...ROLE_LABEL_PAGES, 'jelly-workspace/index.html', 'jelly-workspace/privacy.html',
+    'shift-desk/index.html', 'shift-desk/routing/index.html', 'shift-desk/onboarding-checklist/index.html', 'shift-desk/failure-recovery/index.html']
     .filter(rel => rel !== '404.html' && rel !== 'llms.txt' && rel !== 'llms-full.txt' && rel !== 'site.webmanifest');
   assert.deepEqual(users.sort(), expected.sort(), 'the pages using og/home.jpg are exactly the reviewed list');
   for (const rel of users) {
@@ -359,4 +360,38 @@ test('client language: the social card stays a 1200x630 JPEG', () => {
     i += 2 + buf.readUInt16BE(i + 2);
   }
   assert.fail('no JPEG frame marker found');
+});
+
+test('every page in the sitemap has its own title, description, canonical and headline', () => {
+  const urls = [...read('sitemap.xml').matchAll(/<loc>(https:[^<]+?)<\/loc>/g)].map(m => m[1]);
+  const seen = { title: new Map(), description: new Map(), headline: new Map() };
+  for (const url of urls) {
+    if (url === `${SITE}/missed-call-rescue/`) continue; // a separate Pages project
+    const rel = url.slice(SITE.length + 1);
+    const file = rel === '' || rel.endsWith('/') ? `${rel}index.html` : rel;
+    const html = read(file);
+    assert.ok(html.includes(`rel="canonical" href="${url}"`), `${file}: canonical matches the sitemap`);
+    assert.doesNotMatch(html, /name="robots" content="[^"]*noindex/, `${file}: may be indexed`);
+    assert.strictEqual((html.match(/<h1[\s>]/g) || []).length, 1, `${file}: one h1`);
+    assert.strictEqual(metaContent(html, 'property', 'og:url'), url, `${file}: og:url`);
+    const now = { title: /<title>([^<]+)</.exec(html)[1], description: metaContent(html, 'name', 'description'),
+      headline: stripTags(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)[1]) };
+    assert.ok(now.description.length >= 70 && now.description.length <= 160, `${file}: description ${now.description.length}`);
+    for (const key of ['title', 'description', 'headline']) {
+      assert.ok(!seen[key].has(now[key]), `${file}: same ${key} as ${seen[key].get(now[key])}`);
+      seen[key].set(now[key], file);
+    }
+    jsonLdBlocks(html).forEach(b => assert.doesNotThrow(() => JSON.parse(b), `${file}: JSON-LD parses`));
+  }
+  for (const [, link] of read('blog/feed.xml').matchAll(/<item>[\s\S]*?<link>([^<]+)</g)) assert.ok(urls.includes(link), `${link} is in the sitemap`);
+});
+
+test('every blog post is listed and links to a service or the assessment', () => {
+  const posts = fs.readdirSync(path.join(root, 'blog')).filter(f => f.endsWith('.html') && f !== 'index.html');
+  const list = read('blog/index.html');
+  for (const post of posts) {
+    assert.ok(list.includes(`href="/blog/${post}"`), `${post} is on the blog page`);
+    const article = /<article[\s\S]*?<\/article>/.exec(read(`blog/${post}`))[0];
+    if (post !== 'geo-not-schema.html') assert.match(article, /href="\/(?:n8n-consultant|small-business-ai-consultant|automation-assessment|law-firm-automation|clio-integrations)\/"/, `${post} links on`);
+  }
 });

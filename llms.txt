@@ -29,6 +29,10 @@ I work on IT systems and connect tools teams already use. Projects are scoped ar
 - [Pawpad](https://github.com/lorenzespinosa/pawpad): a free, open-source Mac menu bar app. Slide a trackpad edge for volume or brightness, double-tap a spot to run an action, or press with three fingers to middle-click. A personal project, not client work.
 - Also public, as code examples only: [n8n-audit](https://github.com/lorenzespinosa/n8n-audit), [n8n-antipatterns](https://github.com/lorenzespinosa/n8n-antipatterns), [n8n-error-handling-pattern](https://github.com/lorenzespinosa/n8n-error-handling-pattern).
 
+## Guides and personal projects
+- [How to connect Quo (OpenPhone) to n8n](https://lorenzespinosa.com/blog/quo-n8n-integration.html): two ways to set it up, a missed-call text-back example and the limits to know.
+- [Oh, It's On!](https://lorenzespinosa.com/play/): free party games for one shared screen, including a [white elephant gift exchange](https://lorenzespinosa.com/play/gift-exchange/). A personal project, not client work.
+
 ## Contact
 - [Portfolio](https://lorenzespinosa.com/)
 - [GitHub](https://github.com/lorenzespinosa)

@@ -3,7 +3,7 @@
   'use strict';
   const L = root.LOGIC, B = root.BOXLOGIC, ART = root.ART, FX = root.FX, esc = L.esc;
   const TOOLS = {}, PALETTE = ['#ff7468', '#62b6ff', '#ffd84a', '#5fe08c', '#c09bff', '#ffa64d'];
-  const ORDER = ['race', 'color', 'redlight', 'rps', 'pairs', 'balloon', 'ten', 'dice', 'coin', 'cups', 'cards', 'ask', 'order', 'wheel', 'lights', 'number', 'groups', 'countdown', 'calm', 'speech', 'exam', 'stopwatch', 'clock', 'days'];
+  const ORDER = ['race', 'color', 'redlight', 'rps', 'pairs', 'balloon', 'ten', 'dice', 'coin', 'cups', 'cards', 'ask', 'order', 'gifts', 'wheel', 'lights', 'number', 'groups', 'countdown', 'calm', 'speech', 'exam', 'stopwatch', 'clock', 'days'];
   const AWARD = 10, VIEWS = ['box', 'toolset', 'tool'];
   const calmMotion = root.matchMedia('(prefers-reduced-motion: reduce)');
   let H = null; // what app.js lends us: the state, undo, the clock and the button helpers
@@ -34,7 +34,8 @@
     if (TOOLS[id].direct) state().run = TOOLS[id].start(opts(id));
   });
   const clear = () => { H.S.timer = null; H.S.g = null; H.S.cur = null; };
-  function begin() {
+  function begin(anew) {
+    if (tool().held && tool().held() && !anew) return tool().carryOn();
     const t = tool(), n = t.people ? people().length : 0;
     if (t.people && n < 2) return H.toast(state().src === 'names' ? 'Type at least two names, one per line' : 'Pick at least two');
     const problem = t.check && t.check(opts());
@@ -44,7 +45,7 @@
   const menu = () => H.change(() => { clear(); H.S.view = 'box'; state().run = null; });
   function back() { // leaving a tool is a host move, so U brings back a timer closed by mistake
     const move = H.S.view === 'tool' ? H.act : H.change;
-    if (H.S.timer) H.toast('Closed. Press U to get it back.');
+    if (H.S.timer || (H.S.view === 'tool' && tool().keeps && tool().keeps(run()))) H.toast('Closed. Press U to get it back.');
     if (H.S.view === 'box') return H.change(() => { clear(); H.S.view = 'hub'; });
     if (H.S.view === 'tool' && !tool().direct) return move(() => { clear(); H.S.view = 'toolset'; state().run = null; });
     move(() => { clear(); H.S.view = 'box'; state().run = null; });
@@ -74,10 +75,12 @@
     else if (cmd === 'set') H.change(() => setOpt(key, JSON.parse(value)));
     else if (cmd === 'step') H.change(() => { const [lo, hi] = tool().limits[key]; setOpt(key, Math.min(hi, Math.max(lo, opts()[key] + Number(value)))); });
     else if (cmd === 'award') award();
+    else if (cmd === 'begin') begin(true);
     else if (tool().does && tool().does[cmd]) tool().does[cmd](run(), opts(), key);
   }
   function input(el) {
     const k = el.dataset.box;
+    if (H.S.view === 'tool') { tool().typed(run(), el); return H.save(); }
     if (k === 'names') {
       state().names = el.value;
       const n = B.names(el.value).length, out = document.querySelector('#namecount');
@@ -124,7 +127,7 @@
       const t = tool();
       return `<div class="page toolset"><div class="top"><h1>${t.name}</h1><div class="icons">${backIcon('Back to the Party Box')}</div></div>
       <div class="two ${t.people ? '' : 'solo'}">${t.people ? peoplePicker() : `<div class="poster">${ART.picture(state().tool)}<p class="say">${t.about}</p></div>`}<div class="sheet"><h2>Set it up</h2>${t.setup(opts())}</div></div>
-      <div class="ctl">${H.btn('next', t.go || 'Start', { k: 'Space', c: 'go' })}</div></div>`;
+      <div class="ctl">${t.held && t.held() ? bx('begin', 'Start a new one') + H.btn('next', t.held(), { k: 'Space', c: 'go' }) : H.btn('next', t.go || 'Start', { k: 'Space', c: 'go' })}</div></div>`;
     },
     tool: () => {
       const t = tool(), p = t.play(run(), opts());

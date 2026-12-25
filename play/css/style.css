@@ -117,7 +117,7 @@ kbd { font: 800 .78em/1 var(--body); padding: .36em .52em; border-radius: .35em;
 #about h2 { color: var(--gold); font-size: clamp(24px, 1.7em, 44px); line-height: 1.15; margin: 1.6em 0 .6em; } #about h2:first-child { margin-top: 0; }
 #about > h3 { font: 800 1.1em/1.3 var(--body); margin-top: 1.1em; }
 #about > p { max-width: 38em; } #about > p + p { margin-top: .7em; }
-#about ul { list-style: none; padding: 0; display: grid; gap: .5em; } #about li b { color: var(--gold); }
+#about ul { list-style: none; padding: 0; display: grid; gap: .5em; } #about li :is(b, a) { color: var(--gold); }
 #about .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em 2em; margin-top: 1.8em; }
 #about .screens img { display: block; width: 100%; height: auto; border-radius: .6em; } #about figcaption { margin-top: .5em; font-weight: 700; }
 #about .ten { grid-template-columns: 1fr 1fr; gap: 1.5em 2em; }
