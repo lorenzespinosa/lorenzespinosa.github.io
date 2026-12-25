@@ -8,56 +8,59 @@
   const intro = (id, big, small) => `<div class="lead solo">${ART.picture(id)}</div><div class="wordbox"><div class="word fit">${big}</div></div><div class="say">${small}</div>`;
   const svg = (art, box = '0 0 300 300') => `<svg viewBox="${box}" aria-hidden="true"><g stroke="var(--ink)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">${art}</g></svg>`;
 
-  /* ---- Color Game: three color dice slide off a shelf ---- */
-  const COLORS = [['Green', '#35c768'], ['Purple', '#a35cf0'], ['Yellow', '#ffd84a'], ['Red', '#ee2f3c'], ['Blue', '#3a7bff'], ['Orange', '#ff8a1f']];
-  const DROP_SECS = 3.4, STOPS = [0.66, 0.82, 1], HITS = [0.3, 0.6, 0.82], TIMES = ['', '', 'Two', 'Three'];
-  const drop = (r) => { K.H.start(DROP_SECS); FX.play('roll'); return { phase: 'roll', n: (r.n || 0) + 1, dice: [0, 1, 2].map(() => Math.floor(Math.random() * 6)) }; };
-  const said = (dice) => { const [[c, many], ...rest] = B.tally(dice), name = (x) => COLORS[x][0].toLowerCase(); return many === 3 ? `Three ${name(c)}!` : many === 2 ? `Two ${name(c)} and ${name(rest[0][0])}` : dice.map((x, i) => (i ? name(x) : COLORS[x][0])).join(', ').replace(/, (\w+)$/, ' and $1'); };
-  /* Where a die is at moment q of its own fall, 0 to 1: off the shelf, three bounces, and still. */
-  function fall(q, side) {
-    const arc = (a, b, high) => (q > a && q < b ? (4 * high * (q - a) * (b - q)) / (b - a) ** 2 : 0), rest = 1 - Math.min(1, q);
-    const down = q < HITS[0] ? (q / HITS[0]) ** 2 : 1, up = arc(HITS[0], HITS[1], 0.3) + arc(HITS[1], HITS[2], 0.13) + arc(HITS[2], 1, 0.04);
-    return { x: side * rest ** 2 * -0.25, y: down - up, size: 0.57 + 0.43 * down, turn: rest ** 1.7 };
+  /* ---- Color Game: three color dice in a box. One press drops one die, a long press rolls all three until you let go. ---- */
+  const { DICE, DICELOGIC } = root, COLORS = [['Green', '#35c768'], ['Purple', '#a35cf0'], ['Yellow', '#ffd84a'], ['Red', '#ee2f3c'], ['Blue', '#3a7bff'], ['Orange', '#ff8a1f']];
+  DICE.paint(COLORS.map(([, c]) => c));
+  const said = (dice) => { const [[c, many], ...rest] = B.tally(dice), name = (x) => COLORS[x][0].toLowerCase(); return dice.length === 1 ? COLORS[c][0] : many === 3 ? `Three ${name(c)}!` : many === 2 && dice.length === 2 ? `Two ${name(c)}` : many === 2 ? `Two ${name(c)} and ${name(rest[0][0])}` : dice.map((x, i) => (i ? name(x) : COLORS[x][0])).join(', ').replace(/, (\w+)$/, ' and $1'); };
+  const TOGO = ['', ', two to go', ', one to go'], NEXT = ['Drop a die', 'Drop the next one', 'Drop the last one', 'Start again'];
+  const ready = (r) => r.phase === 'ready', down = (r) => (ready(r) ? 0 : r.dice.length), lying = (r) => r.rest || (ready(r) ? DICELOGIC.shelf() : DICELOGIC.laid(r.dice)); // a save from before the box only has the colors
+  function board(dice) { // the board under the box
+    document.querySelectorAll('.colors div').forEach((c, id) => {
+      const many = dice.filter((x) => x === id).length;
+      if (c.dataset.n === String(many)) return;
+      c.dataset.n = many;
+      c.firstElementChild.textContent = many ? `×${many}` : '';
+    });
   }
-  const SHELF = 0.96, FLOOR = 0.09; // from the top and from the bottom, in dice
-  let heard = [0, 0, 0, 0]; // landings per die, and dice lying still
+  const tell = (html) => { const el = document.querySelector('.called'); if (el) K.show(el, html); };
+  function roll(held) { // one press, one die
+    const r = K.run();
+    if (!r.rest) K.setRun({ rest: lying(r) });
+    const now = K.run();
+    DICE.press({
+      held, dice: now.rest, down: down(now), light: (dice) => { board(dice); document.querySelector('.colors').classList.remove('over'); },
+      alive: () => K.H.S.view === 'tool' && K.run() === now && document.getElementById('modal').hidden,
+      hint: (on) => tell(on ? 'Let go to see the colors!' : '&nbsp;'),
+      off: () => { if (K.H.S.view === 'tool') K.H.render(); },
+      done({ dice, rest }) {
+        const all = dice.length === 3, three = all && B.tally(dice)[0][1] === 3;
+        K.H.act(() => { K.H.S.timer = null; K.setRun({ phase: all ? 'done' : 'part', n: (now.n || 0) + (all ? 1 : 0), dice, rest }); if (all) FX.play(three ? 'win' : 'good'); if (three) K.H.party(200); });
+      },
+    });
+  }
   T.color = {
     name: 'Color Game', line: 'Three color dice', tone: 'ynm', direct: true, opts: {}, rings: () => true,
-    start: () => ({ phase: 'ready', n: 0, dice: [2, 3, 4] }),
-    next(r) { if (r.phase !== 'roll') fresh(drop); },
-    ends(r) { const three = B.tally(r.dice)[0][1] === 3; K.setRun({ phase: 'done' }); FX.play(three ? 'win' : 'good'); if (three) K.H.party(200); },
+    start: () => ({ phase: 'ready', n: 0, dice: [], rest: DICELOGIC.shelf() }),
+    hold: roll, next: () => roll(false),
+    key(k) {
+      if (k === 'u' && DICE.rolling) { DICE.stop(); return true; } // back to how they lay before this press
+      if (![' ', 'enter', 'pagedown'].includes(k)) return false;
+      roll(true);
+      return true;
+    },
+    pause: () => { DICE.stop(); return false; },
+    ends() { K.setRun({ phase: 'done' }); }, // a save from the middle of an old roll
     play: (r) => ({
-      mid: `<div class="drop"><div class="shelf"></div>${r.dice.map(() => `<div class="die">${COLORS.map(([, c]) => `<i style="--c:${c}"></i>`).join('')}</div>`).join('')}</div>
-        <div class="colors">${COLORS.map(([name, c]) => `<div style="--c:${c}"><b></b><span>${name}</span></div>`).join('')}</div>
-        <div class="say called" role="status">${{ ready: 'Everybody, pick a color!', roll: '&nbsp;', done: said(r.dice) }[r.phase]}</div>`,
-      ctl: K.H.btn('next', r.phase === 'ready' ? 'Drop the dice' : 'Drop them again', { ...next, off: r.phase === 'roll' }),
+      mid: `<div class="drop"><canvas aria-hidden="true"></canvas></div>
+        <div class="colors ${r.phase === 'done' ? 'over' : ''}">${COLORS.map(([name, c]) => `<div style="--c:${c}"><b></b><span>${name}</span></div>`).join('')}</div>
+        <div class="say called" role="status">${ready(r) ? 'Everybody, pick a color!' : said(r.dice) + (TOGO[r.dice.length] || '')}</div>`,
+      ctl: K.H.btn('next', NEXT[down(r)], next) + `<span class="hint-line">Hold it to roll ${['all three', 'the other two', 'it longer', 'all three'][down(r)]}</span>`,
     }),
-    draw(el, r, p) {
-      const still = K.calmMotion.matches, rolling = r.phase === 'roll', box = el.querySelector('.drop'), high = box.clientHeight, size = box.querySelector('.die').offsetWidth;
-      const qs = STOPS.map((end, i) => (r.phase === 'ready' || (rolling && still) ? 0 : rolling ? Math.min(1, Math.max(0, (p - 0.05 - i * 0.025) / (end - 0.05 - i * 0.025))) : 1));
-      if (p < 0.04) heard = [0, 0, 0, 0];
-      box.querySelector('.shelf').style.transform = `scaleY(${r.phase === 'done' ? 0 : rolling && !still ? 1 - Math.min(1, p / 0.08) : 1})`; // it tips away under them
-      box.querySelectorAll('.die').forEach((d, i) => {
-        const at = fall(qs[i], i - 1), way = i % 2 ? -1 : 1, { sides, half } = B.cube(r.dice[i], at.turn * 886, way * at.turn * 364, way * at.turn * 390);
-        const low = SHELF + at.y * (high / size - FLOOR - SHELF); // where its lowest corner touches
-        d.style.transform = `translate(${(at.x * size).toFixed(1)}px,${((low - half * at.size - 0.5) * size).toFixed(1)}px) scale(${at.size.toFixed(3)})`;
-        sides.forEach(({ front, m }, k) => { const st = d.children[k].style; st.visibility = front ? '' : 'hidden'; if (front) st.transform = `matrix(${m.slice(0, 4).map((v) => v.toFixed(4))},${(m[4] * size).toFixed(1)},${(m[5] * size).toFixed(1)})`; });
-        if (!rolling || still) return;
-        const hits = HITS.filter((h) => qs[i] >= h).length;
-        if (hits > heard[i]) FX.play('clack', { rate: 0.6 + i * 0.08, level: 1 / hits });
-        heard[i] = hits;
-      });
-      /* The board lights up as each die comes to rest. */
-      el.querySelectorAll('.colors div').forEach((c, id) => {
-        const many = r.dice.filter((x, i) => x === id && qs[i] === 1).length, text = many ? `×${many}` : '';
-        if (c.dataset.n === String(many)) return;
-        c.dataset.n = many;
-        c.firstElementChild.textContent = text;
-      });
-      const lying = rolling ? qs.filter((q) => q === 1).length : 0;
-      if (lying > heard[3]) FX.play('lamp');
-      heard[3] = lying;
-      el.querySelector('.colors').classList.toggle('over', r.phase === 'done');
+    draw(el, r) {
+      if (DICE.rolling) return;
+      if (!r.rest) K.setRun({ rest: lying(r) });
+      DICE.rest(K.run().rest, down(r));
+      board(ready(r) ? [] : r.dice);
     },
   };
 

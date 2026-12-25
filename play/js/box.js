@@ -174,6 +174,7 @@
 
   root.BOX = {
     TOOLS, VIEWS, fresh, canUndo, keep, connect: (host) => { H = host; }, open, menu, back, next, command, input, key, views: V, tone, mount, tune, bulbs, second, timeUp, stopsInPlace, pauses,
+    hold: () => (H.S.view === 'tool' && tool().hold) || null, // a next button that can be held
     rings: () => H.S.view === 'tool' && !!(tool().rings && tool().rings(run())),
     screenKey: () => [state().tool, run() && run().phase, run() && run().n].join('|'),
     kit: { get H() { return H; }, L, B, ART, FX, esc, PALETTE, people, still, run, setRun, opts, bx, chips, step, field, jersey, awardButton, digits, show, calmMotion, xmas: () => H.S.xmas },

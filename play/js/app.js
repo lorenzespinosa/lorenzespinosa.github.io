@@ -94,6 +94,7 @@
   }
   const change = (fn) => { fn(); save(); render(); };
   function undo() {
+    if (DICE.rolling) return DICE.stop();
     if (!past.length) return toast('Nothing to undo');
     clearTimeout(shoutTimer);
     hush();
@@ -496,7 +497,7 @@
   };
 
   const MODAL = {
-    help: () => `<h2>Host keys</h2><div class="keys">${[['Space', 'Next, start or call a number. In Bingo, hold it to shake the balls'], ['→', 'Correct'], ['←', 'Missed, skip or nobody'], ['1 to 9, 0', 'Pick a game, a cup, or who gets the points'], ['B', 'Open the Party Box from the menu'], ['U', 'Undo the last move'], ['P', 'Pause and hide the screen'], ['S', 'Fix the scores'], ['M', 'Sound on or off'], ['T', 'Background music on or off'], ['B, R, A', 'Bingo: check a card, repeat the number, auto-call'], ['F', 'Full screen'], ['Esc', 'Go back in the Party Box'], ['?', 'Show these keys']].map(([k, d]) => `<kbd>${k}</kbd><span>${d}</span>`).join('')}</div><p class="hint">The host’s voice is made with AI. The music and sounds are made with code.</p><div class="row">${btn('close', 'Got it', { c: 'go' })}</div>`,
+    help: () => `<h2>Host keys</h2><div class="keys">${[['Space', 'Next, start or call a number. In Bingo and Color Game, hold it to keep them rolling'], ['→', 'Correct'], ['←', 'Missed, skip or nobody'], ['1 to 9, 0', 'Pick a game, a cup, or who gets the points'], ['B', 'Open the Party Box from the menu'], ['U', 'Undo the last move'], ['P', 'Pause and hide the screen'], ['S', 'Fix the scores'], ['M', 'Sound on or off'], ['T', 'Background music on or off'], ['B, R, A', 'Bingo: check a card, repeat the number, auto-call'], ['F', 'Full screen'], ['Esc', 'Go back in the Party Box'], ['?', 'Show these keys']].map(([k, d]) => `<kbd>${k}</kbd><span>${d}</span>`).join('')}</div><p class="hint">The host’s voice is made with AI. The music and sounds are made with code.</p><div class="row">${btn('close', 'Got it', { c: 'go' })}</div>`,
     scores: BOARD.scores, reset: BOARD.reset, wipe: BOARD.wipe, photo: PHOTO.modal,
     words: () => {
       const g = S.cur.game, own = OWN[g];
@@ -731,12 +732,13 @@
     if (e.target.dataset.box) BOX.input(e.target);
     if (e.target.dataset.bingo) BINGO.input(e.target);
   });
-  /* Bingo's next number can be held, with a finger or the mouse too. The click that follows finds the balls already rolling. */
-  const holds = (e) => S.view === 'game' && S.g.type === 'bingo' && !ui.paused && !!e.target.closest('#stage [data-a="next"]:not(:disabled)');
-  document.addEventListener('pointerdown', (e) => { if (e.button || !holds(e)) return; FX.wake(); BINGO.call(true); });
-  document.addEventListener('contextmenu', (e) => { if (CAGE.rolling || holds(e)) e.preventDefault(); });
-  ['pointerup', 'pointercancel'].forEach((x) => addEventListener(x, () => BINGO.keyUp(' ')));
-  document.addEventListener('keyup', (e) => BINGO.keyUp(e.key.toLowerCase()));
+  /* Bingo's next number and the color dice can be held, with a finger or the mouse too. The click that follows finds them already rolling. */
+  const hold2 = () => (S.view === 'game' && S.g.type === 'bingo' ? BINGO.call : BOX.hold()), letGo = (k) => { BINGO.keyUp(k); if ([' ', 'enter', 'pagedown'].includes(k)) DICE.letGo(); };
+  const holds = (e) => !!hold2() && !ui.paused && !!e.target.closest('#stage [data-a="next"]:not(:disabled)');
+  document.addEventListener('pointerdown', (e) => { if (e.button || !holds(e)) return; FX.wake(); hold2()(true); });
+  document.addEventListener('contextmenu', (e) => { if (CAGE.rolling || DICE.rolling || holds(e)) e.preventDefault(); });
+  ['pointerup', 'pointercancel'].forEach((x) => addEventListener(x, () => letGo(' ')));
+  document.addEventListener('keyup', (e) => letGo(e.key.toLowerCase()));
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (S.view === 'title' && scrollY > innerHeight / 2 && !ui.modal && !/^[mtf]$/i.test(e.key)) return; // reading the text: Space scrolls, like on any page
@@ -773,7 +775,7 @@
     else if (/^\d$/.test(k) && inGame) choose((n + 9) % 10);
   });
   addEventListener('resize', fit);
-  addEventListener('pagehide', () => { if (!ui.wiped) { CAGE.stop(); save(); } });
+  addEventListener('pagehide', () => { DICE.stop(); if (!ui.wiped) { CAGE.stop(); save(); } });
   addEventListener('storage', (e) => { if (e.key === WIPED && e.newValue) { ui.wiped = true; try { sessionStorage.removeItem(KEY + ':undo'); } catch { /* nothing kept */ } location.reload(); } }); // wiped in another tab: this one must not bring it back
   if (document.fonts) { document.fonts.ready.then(fit); document.fonts.addEventListener('loadingdone', fit); } // big words fit again once the real letters arrive
 
