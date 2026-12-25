@@ -8,6 +8,7 @@ const root = path.join(__dirname, '..');
 const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
 
 const SITE = 'https://lorenzespinosa.com';
+const SEPARATE_REPOS = ['/missed-call-rescue/', '/intake-reader/'];
 const NEW_PATH = '/small-business-ai-consultant/';
 const NEW_URL = SITE + NEW_PATH;
 const NEW_FILE = 'small-business-ai-consultant/index.html';
@@ -190,8 +191,8 @@ test('internal hrefs and fragments on changed pages resolve locally', () => {
     for (const href of hrefs) {
       if (isSkippable(href)) continue;
       // This exact route is served by a separate Pages project, not this tree.
-      if (href === '/missed-call-rescue/') {
-        assert.ok(read('sitemap.xml').includes('<loc>https://lorenzespinosa.com/missed-call-rescue/</loc>'));
+      if (SEPARATE_REPOS.includes(href)) {
+        assert.ok(read('sitemap.xml').includes(`<loc>${SITE}${href}</loc>`));
         continue;
       }
       const { target, frag } = resolveHref(rel, href);
@@ -332,8 +333,8 @@ test('client language: internal hrefs and fragments on the n8n consulting page r
     const href = decode(m[1]);
     if (isSkippable(href)) continue;
     // This exact route is served by a separate Pages project, not this tree.
-    if (href === '/missed-call-rescue/') {
-      assert.ok(read('sitemap.xml').includes('<loc>https://lorenzespinosa.com/missed-call-rescue/</loc>'));
+    if (SEPARATE_REPOS.includes(href)) {
+      assert.ok(read('sitemap.xml').includes(`<loc>${SITE}${href}</loc>`));
       continue;
     }
     const { target, frag } = resolveHref(rel, href);
@@ -365,7 +366,7 @@ test('every page in the sitemap has its own title, description, canonical and he
   const urls = [...read('sitemap.xml').matchAll(/<loc>(https:[^<]+?)<\/loc>/g)].map(m => m[1]);
   const seen = { title: new Map(), description: new Map(), headline: new Map() };
   for (const url of urls) {
-    if (url === `${SITE}/missed-call-rescue/`) continue; // a separate Pages project
+    if (SEPARATE_REPOS.includes(url.slice(SITE.length))) continue; // separate Pages projects
     const rel = url.slice(SITE.length + 1);
     const file = rel === '' || rel.endsWith('/') ? `${rel}index.html` : rel;
     const html = read(file);
