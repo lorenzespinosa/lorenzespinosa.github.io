@@ -47,7 +47,7 @@
       "primaryImageOfPage": {
         "@id": "https://lorenzespinosa.com/#portrait"
       },
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-26",
       "inLanguage": "en"
     },
     {
@@ -317,6 +317,13 @@ html.snap-on:has(main details[open],.mobile-nav[open]) { scroll-snap-type:none; 
   .solo p {font-size:16px;max-width:30ch}
   .solo img {width:185%;max-width:none}
 }
+/* One client quote, set large. */
+#client {padding-block:var(--pad);text-align:center}
+#client .role {font-family:inherit;max-width:none}
+.praise {margin:0 auto;max-width:1040px}
+.praise blockquote {margin:0}
+.praise blockquote p {font:700 clamp(29px,3.7vw,56px)/1.14 var(--font-display);letter-spacing:-.04em;margin:0;text-wrap:balance}
+.praise figcaption {margin-top:clamp(20px,2.4vw,34px);color:var(--color-muted);font-size:clamp(17px,1.48vw,21px)}
 </style></head><body><a href="#main" class="skip">Skip to content</a>
 <div id="progress" class="progress-x" aria-hidden="true"></div>
 
@@ -428,6 +435,7 @@ html.snap-on:has(main details[open],.mobile-nav[open]) { scroll-snap-type:none; 
 </svg></article></div>
 </section>
 <section data-snap aria-labelledby="bad-day-h" id="bad-day" class="wrap"><article class="solo"><div><h2 id="bad-day-h">Built for a bad day<span>.</span></h2><p>40 made-up leads come in, then the CRM, the texts and the server fail. Watch my n8n workflow handle it without losing anyone.</p><a href="/bad-day-test/" aria-label="Watch the Bad Day Test">Watch it happen <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12m-6-6 6 6-6 6"/></svg></a></div><div class="map"><img class="for-light" src="/art/bad-day-light.webp" width="1680" height="1071" alt="" loading="lazy" decoding="async"><img class="for-dark" src="/art/bad-day-dark.webp" width="1680" height="1071" alt="" loading="lazy" decoding="async"></div></article></section>
+<section data-snap aria-labelledby="client-h" id="client" class="wrap"><h2 class="role" id="client-h">What a client says</h2><figure class="praise"><blockquote><p>“Lorenz set up everything that manages my work, and I didn’t have to hire another assistant for my personal life. He’s good.”</p></blockquote><figcaption>Plastic surgeon</figcaption></figure></section>
 <section id="services" data-snap class="paper"><div class="wrap block">
 <div id="flow" class="chapter"><div><div class="role">How it works</div><h2 class="display" data-build="how"><span data-build-op="type">Where does the work go next?</span></h2></div><p>Play the sample or drag a step. See how a request gets checked, delivered and logged, and where it goes if something fails.</p></div>
 <div class="pair"><div id="proof">    <div class="editor-slot" data-build="editor">
@@ -694,7 +702,7 @@ html.snap-on:has(main details[open],.mobile-nav[open]) { scroll-snap-type:none; 
   // hosts would let two workers reveal the same piece independently.
   document.querySelectorAll('#flow h2,#contact h2').forEach(el=>delete el.dataset.build);
   const targets = {
-    '.intro': 'hero', '.show-head': 'work-head', '.duo,.projects .pair': 'demos', '.solo': 'bad-day',
+    '.intro': 'hero', '.show-head': 'work-head', '.duo,.projects .pair': 'demos', '.solo': 'bad-day', '#client .praise': 'client',
     '#flow': 'how', '#who': 'services', '#roi .chapter': 'roi-head',
     '.calc': 'calculator', '.profile': 'about',
     '#opensource': 'opensource', '#blog': 'blog', '.questions': 'faq',
@@ -709,7 +717,7 @@ html.snap-on:has(main details[open],.mobile-nav[open]) { scroll-snap-type:none; 
   }
   const scenarios=document.querySelector('#scnBox');
   if(scenarios) scenarios.parentElement.dataset.build='scenarios';
-  document.querySelectorAll('.titleblock h1,.titleblock p,.show-head h2,.solo h2,.demo h3,.demo h2,.directory h1,.study h2,.tools-list h2,.questions h2,.chapter #roi-h,.profile h2').forEach(el=>el.dataset.buildOp='type');
+  document.querySelectorAll('.titleblock h1,.titleblock p,.show-head h2,.solo h2,.praise blockquote p,.demo h3,.demo h2,.directory h1,.study h2,.tools-list h2,.questions h2,.chapter #roi-h,.profile h2').forEach(el=>el.dataset.buildOp='type');
   document.querySelectorAll('.demo,.solo,.repo-art,.entry,.index-grid>a,.tools-list>a').forEach(el=>el.dataset.buildOp='draw');
   document.querySelectorAll('.illustration,.portrait,.solo .map,.demo .plate,.index-grid img,.calc-field,.calc-result,.calc-contact,#scnBox,#who details,.faq-list details,#contact .block>svg').forEach(el=>{
     el.dataset.buildOp='place';
