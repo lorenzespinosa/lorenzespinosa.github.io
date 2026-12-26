@@ -440,16 +440,17 @@ test('the homepage shows the Bad Day Test with a picture for each theme', () => 
   }
 });
 
-test('the client quote reads the same on the homepage and the n8n page, by role only', () => {
-  const quotes = ['index.html', 'n8n-consultant/index.html'].map(file => {
-    const figures = [...read(file).matchAll(/<figure class="praise">([\s\S]*?)<\/figure>/g)];
-    assert.strictEqual(figures.length, 1, `${file}: one client quote`);
-    const [, quote, by] = /<blockquote><p>([^<]+)<\/p><\/blockquote><figcaption>([^<]+)<\/figcaption>/.exec(figures[0][1]);
-    assert.strictEqual(by, 'Plastic surgeon', `${file}: the client asked to be named by role only`);
-    return quote;
-  });
-  assert.strictEqual(quotes[0], '\u201cLorenz set up everything that manages my work, and I didn\u2019t have to hire another assistant for my personal life. He\u2019s good.\u201d');
-  assert.strictEqual(quotes[1], quotes[0]);
+test('the client quotes read the same on the homepage and the n8n page, by role only', () => {
+  const expected = [
+    ['Plastic surgeon', '\u201cLorenz set up everything that manages my work, and I didn\u2019t have to hire another assistant for my personal life. He\u2019s good.\u201d'],
+    ['Crypto project owner', '\u201cLorenz automated everything happening on our server, the tracker and all the rest. He also made us an awesome website that brings us more buyers.\u201d'],
+  ];
+  for (const file of ['index.html', 'n8n-consultant/index.html']) {
+    const html = read(file);
+    const quotes = [...html.matchAll(/<figure class="praise"><blockquote><p>([^<]+)<\/p><\/blockquote><figcaption>([^<]+)<\/figcaption><\/figure>/g)];
+    assert.deepEqual(quotes.map(([, quote, by]) => [by, quote]), expected, file);
+    assert.match(html, /<h2[^>]*>What clients say<\/h2>/, file);
+  }
   assert.match(read('index.html'), /<section data-snap [^>]*id="client"/);
 });
 
