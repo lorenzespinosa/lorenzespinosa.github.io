@@ -1,0 +1,30 @@
+/* The search pages. They use the game's own style.css, and this file adds what a page of text needs. */
+html { scrollbar-width: auto !important; scroll-behavior: smooth; }
+body { overflow: auto; border-top: 0; }
+body::before { content: ''; display: block; height: 44px; background: radial-gradient(circle, #ffeab5 0 9px, #ffd84a55 10px 13px, transparent 14px) center / 52px 44px repeat-x; }
+#about { padding-top: 1.2em; } #about [hidden] { display: none; }
+#about .path { font-size: .85em; margin-bottom: 1.2em; }
+#about h1 { font: 400 clamp(32px, 2.5em, 66px)/1.08 var(--display); color: var(--paper); margin-bottom: .5em; text-wrap: balance; }
+#about h2 { text-wrap: balance; } #about :is(h1, h2) { overflow-wrap: break-word; }
+#about a:not(.btn) { color: var(--gold); }
+#about .btn { text-decoration: none; margin-top: 1.4em; max-width: 100%; white-space: normal; }
+#about .shot { display: block; width: 100%; height: auto; border-radius: .6em; margin-top: 1.6em; }
+#about ol { padding-left: 1.3em; display: grid; gap: .5em; }
+#about :is(ul, ol, .words) + p { margin-top: .9em; }
+/* A list to use: a button that picks one, a button that copies them all, then every item. */
+#about .use { display: flex; flex-wrap: wrap; align-items: center; gap: .7em; margin-top: 1em; }
+#about .use .btn { margin-top: 0; min-height: 48px; font-size: 1em; }
+#about .picked { flex: 1 1 100%; font: 400 clamp(26px, 1.9em, 52px)/1.15 var(--display); color: var(--paper); overflow-wrap: anywhere; }
+#about .picked:empty { display: none; }
+#about .words { display: block; columns: 12em 3; column-gap: 2em; margin-top: 1.1em; }
+#about .words.wide { columns: 20em 2; }
+#about .words li { break-inside: avoid; padding: .16em 0; }
+#about .words.wide li { padding: .3em 0; }
+#about .games { grid-template-columns: 1fr 1fr; gap: 1.1em 2em; }
+#about p + .games { margin-top: .9em; }
+#about > .foot { margin-top: 4em; font-size: .85em; }
+#about :is(a, button):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 760px) { #about .games { grid-template-columns: 1fr; } #about .words { columns: 9em 2; column-gap: 1.2em; } #about .words.wide { columns: 1; } }
+@media (max-width: 359px) { #about h1 { font-size: 26px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { body::before, #about :is(.btn, .use, .shot, .path, .foot) { display: none; } #about { display: block !important; background: none; padding: 0; font-size: 11pt; } #about, #about :is(h1, h2, h3, a, b) { color: #000 !important; } }

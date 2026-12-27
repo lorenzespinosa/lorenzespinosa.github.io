@@ -417,7 +417,7 @@ test('every project is on the projects page, in its list and in every footer', (
   assert.deepEqual([...list].sort(), projects.map(p => SITE + p).sort());
   const urls = [...read('sitemap.xml').matchAll(/<loc>https:\/\/lorenzespinosa\.com\/([^<]*)<\/loc>/g)].map(m => m[1]);
   for (const url of urls) {
-    if (url.startsWith('play/') || SEPARATE_REPOS.includes(`/${url}`)) continue;
+    if (/^(play|games)\//.test(url) || SEPARATE_REPOS.includes(`/${url}`)) continue;
     const file = url === '' || url.endsWith('/') ? `${url}index.html` : url;
     const footer = read(file).split('<footer').at(-1);
     for (const project of projects) assert.ok(footer.includes(`href="${project}"`), `${file}: footer links ${project}`);

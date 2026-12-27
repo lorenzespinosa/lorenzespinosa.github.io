@@ -33,7 +33,7 @@ I work on IT systems and connect tools teams already use. Projects are scoped ar
 
 ## Guides and personal projects
 - [How to connect Quo (OpenPhone) to n8n](https://lorenzespinosa.com/blog/quo-n8n-integration.html): two ways to set it up, a missed-call text-back example and the limits to know.
-- [Oh, It's On!](https://lorenzespinosa.com/play/): free party games for one shared screen, including a [white elephant gift exchange](https://lorenzespinosa.com/play/gift-exchange/). A personal project, not client work.
+- [Oh, It's On!](https://lorenzespinosa.com/play/): free party games for one shared screen, including a [white elephant gift exchange](https://lorenzespinosa.com/play/gift-exchange/). [Every game has its own page](https://lorenzespinosa.com/games/) with the rules and word lists, such as [Dirty Santa rules](https://lorenzespinosa.com/games/dirty-santa/), [Pinoy Henyo words](https://lorenzespinosa.com/games/pinoy-henyo/) and a [bingo caller](https://lorenzespinosa.com/games/bingo/). A personal project, not client work.
 
 ## Contact
 - [Portfolio](https://lorenzespinosa.com/)
