@@ -4,7 +4,7 @@
 I work on IT systems and connect tools teams already use. Projects are scoped around a practical handoff, with testing for missing data and failures, documentation and human review when decisions matter. I work with small teams and larger organizations from the Philippines and can work remotely with English-speaking teams.
 
 ## Services
-- Workflow review: map the process, connected tools and exceptions. Scope and terms are agreed before work begins.
+- Workflow review: $300 (US dollars), fixed, for one process. The client gets a one-page plan: what to fix first and what it would cost. The fee comes off the price of a build.
 - Scoped systems integration and automation implementation, with pricing quoted for the project.
 - Ongoing systems support when agreed, with scope and terms set for the engagement.
 

@@ -162,7 +162,7 @@ test('new page listed exactly once in sitemap and llms files', () => {
     const n = read(f).split(NEW_URL).length - 1;
     assert.strictEqual(n, 1, `${f} lists the page once`);
   }
-  assert.match(read('sitemap.xml'), new RegExp(`<loc>${NEW_URL}</loc>\\s*<lastmod>2026-12-11</lastmod>`));
+  assert.match(read('sitemap.xml'), new RegExp(`<loc>${NEW_URL}</loc>\\s*<lastmod>2027-01-01</lastmod>`));
 });
 
 test('assessment description is 70-160 chars and identical in all four places', () => {

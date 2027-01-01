@@ -4,8 +4,8 @@
 ## Identity and background
 Lorenz Leslie Espinosa is an AI automation engineer based in the Philippines. His background includes IT support and systems administration, Microsoft Cloud, Windows Server and AWS. He works on practical integrations and documentation for small teams and larger organizations. Remote work with English-speaking teams is possible; specific engagements depend on fit and scope.
 
-## Services (terms set by scope)
-- Workflow review and mapping of systems, ownership and exceptions.
+## Services
+- Workflow review: $300 (US dollars), fixed, for one process. The client gets a one-page plan: what to fix first and what it would cost. The fee comes off the price of a build.
 - Scoped integration and automation implementation.
 - Ongoing systems support by agreement.
 - AI steps where appropriate, with a person responsible for consequential decisions. Scope and terms are agreed before work begins.
