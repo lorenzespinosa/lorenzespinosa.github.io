@@ -1,21 +1,22 @@
-MIT License
+Copyright (c) 2026-2027 Lorenz Leslie Espinosa. All rights reserved.
 
-Copyright (c) 2026 Lorenz Espinosa
+This repository holds the source of https://lorenzespinosa.com. It is public
+so the site can be published and read. It is not open source.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+You may view this repository, and use the features GitHub provides for public
+repositories as its Terms of Service allow. No other permission is given. You
+may not copy, change, publish, distribute, sell or reuse the code, text,
+images, audio or design, in whole or in part, without written permission from
+the copyright holder, except where the law allows it.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Exceptions:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+- Fonts are the work of their own authors and stay under the SIL Open Font
+  License 1.1. See fonts/ and play/fonts/ for the license texts.
+- Any other third-party material stays under its own terms.
+- Copies of earlier versions that were received under the MIT License stay
+  under that license.
+- Projects in other repositories have their own licenses, including those
+  shown under lorenzespinosa.com.
+
+To ask for permission: renzespinosa13@gmail.com

@@ -28,3 +28,9 @@ and internal links and anchors are checked before each change.
 
 Public projects live in separate repositories; the profile README at
 github.com/lorenzespinosa lists what is worth inspecting.
+
+## License
+
+All rights reserved. The code, text, images, audio and design of this site are
+not open source; see [LICENSE](LICENSE). The fonts stay under the SIL Open Font
+License. Projects in other repositories have their own licenses.
