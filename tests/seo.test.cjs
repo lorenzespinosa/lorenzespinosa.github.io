@@ -313,7 +313,7 @@ test('client language: every page sharing the social card uses one alt text that
     }
   };
   walk(root);
-  const expected = [...ROLE_LABEL_PAGES, 'jelly-workspace/index.html', 'jelly-workspace/privacy.html',
+  const expected = [...ROLE_LABEL_PAGES, 'plastic-surgeon-automation/index.html', 'jelly-workspace/index.html', 'jelly-workspace/privacy.html',
     'shift-desk/index.html', 'shift-desk/routing/index.html', 'shift-desk/onboarding-checklist/index.html', 'shift-desk/failure-recovery/index.html']
     .filter(rel => rel !== '404.html' && rel !== 'llms.txt' && rel !== 'llms-full.txt' && rel !== 'site.webmanifest');
   assert.deepEqual(users.sort(), expected.sort(), 'the pages using og/home.jpg are exactly the reviewed list');

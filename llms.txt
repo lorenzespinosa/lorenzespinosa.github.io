@@ -21,6 +21,9 @@ I work on IT systems and connect tools teams already use. Projects are scoped ar
 - [n8n consulting](https://lorenzespinosa.com/n8n-consultant/): n8n builds, audits, fixes, self-hosting and support.
 - [Clio integrations](https://lorenzespinosa.com/clio-integrations/): connecting Clio to intake, phone, Microsoft 365, documents and accounting. Not a Clio Certified Consultant.
 - [Automation assessment](https://lorenzespinosa.com/automation-assessment/): a free 3-minute self-assessment for any small business that scores manual work in intake, follow-up and handoffs and suggests three workflows to automate first. Runs in the browser; answers are not sent unless the visitor emails them.
+## Client story
+- [Plastic surgeon](https://lorenzespinosa.com/plastic-surgeon-automation/): the calendar, email, personal errands and clinic admin were automated. It saves the surgeon more than 10 hours a week, without hiring another assistant. Shared with the client’s agreement, without a name.
+
 ## Public code examples
 - [n8n-lint](https://github.com/lorenzespinosa/n8n-lint): a JavaScript CLI for checking n8n workflow files before import. Findings need human review; this tool is not evidence of client deployments or results.
 - [Intake Reader](https://lorenzespinosa.com/intake-reader/): a demo that uses AI to turn a messy inquiry into an intake record. Each answer shows the words it came from, and a person approves it. The page publishes its score on 100 made-up messages, including the ones it got wrong. Not a client deployment.
