@@ -381,6 +381,61 @@ html.snap-on:has(main details[open],.mobile-nav[open]) { scroll-snap-type:none; 
   .merged li {padding:2px 0}
 }
 @media (min-width:561px) {.merged ul {display:grid;grid-template:repeat(6,auto)/1fr 1fr;grid-auto-flow:column;column-gap:28px}}
+
+/* Homepage introduction */
+@media screen {
+  html:not(.snap-on) #top.hero {display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-height:calc(100vh - var(--bar,0px));min-height:calc(100dvh - var(--bar,0px))}
+}
+#top .intro {grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(12px,3vw,48px);padding-block:clamp(32px,5vh,64px)}
+/* The copy block is .hero-lead, not the site's .titleblock, so the crew shows it whole instead of typing it.
+   The next three rules also repeat the .titleblock rules from the site's own sheet that this block still needs. */
+#top .hero-lead {position:relative;z-index:1;min-width:0}
+#top .hero-lead h1 {font-size:clamp(48px,5.5vw,80px)}
+#top .hero-lead > p:not(.hero-terms) {max-width:46ch;margin:23px 0 0;color:var(--color-muted);letter-spacing:-.018em;font-size:clamp(18px,1.45vw,21px);line-height:1.4;margin-top:20px;text-wrap:pretty}
+#top .actions {margin-top:24px}
+#top .actions a {min-height:48px}
+#top .hero-lead .hero-terms {max-width:49ch;margin:18px 0 0;color:var(--color-muted);font-size:15px;line-height:1.45;letter-spacing:0;text-wrap:pretty}
+#top .handoff {width:100%;margin:0;overflow:visible}
+#top .hero-lead .audience {display:block;margin-top:8px;font-size:15px;letter-spacing:0}
+#top .pill {text-align:center;text-wrap:balance}
+#top .pill svg {flex:none}
+#top .hero-voice {max-width:44ch;margin:20px auto 0;color:var(--color-muted);font-size:15px;line-height:1.45;text-align:center;text-wrap:balance}
+#top .hero-voice figcaption {margin-top:6px;color:var(--color-muted);font-weight:450}
+#top .hero-voice figcaption strong {font-weight:700;color:var(--color-ink)}
+#top .illustration {max-height:none}
+#top .illustration:before {bottom:14%}
+#top .ct-wire {stroke:var(--color-mark);stroke-width:4}
+#top .ct-flash {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  #top .ct-flash {display:inline;stroke:#fff7da;stroke-width:7;stroke-dasharray:2 120;filter:drop-shadow(0 0 4px #ff476b);animation:ct-conduct 5.2s linear var(--delay,0s) infinite both}
+  #top .ct-halo {stroke:#ff7281;stroke-width:16;stroke-opacity:.48}
+  @keyframes ct-conduct {
+    0% {stroke-dashoffset:3;opacity:0}
+    3%,21% {opacity:1}
+    24%,100% {stroke-dashoffset:-101;opacity:0}
+  }
+}
+@media (max-width:750px) {
+  #top .intro {grid-template-columns:minmax(0,1fr);gap:4px;padding-block:20px 24px}
+  #top .hero-lead h1 {font-size:clamp(36px,10vw,56px)}
+  #top .role {margin-bottom:8px}
+  #top .hero-lead > p:not(.hero-terms) {max-width:35ch;margin:12px auto 0;font-size:16px;line-height:1.35}
+  #top .actions {margin-top:14px;gap:4px 16px}
+  #top .hero-lead .hero-terms {max-width:39ch;margin:10px auto 0;font-size:14px;line-height:1.4}
+  #top .illustration {width:100%;max-width:400px;margin:4px auto 0}
+  #top .handoff {display:block;width:min(100%,max(275px,37svh));margin-inline:auto}
+  #top .hero-voice {margin:10px auto 14px;font-size:14px;line-height:1.4}
+  #top .hero-voice figcaption {margin-top:4px}
+  #top .hero-lead .audience {font-size:14px}
+  #top .actions .pill {font-size:15px;padding-inline:14px;gap:6px}
+}
+@media (max-width:360px) {
+  #top .intro {padding-top:16px}
+  #top .hero-lead h1 {font-size:36px}
+  #top .hero-lead > p:not(.hero-terms) {font-size:15px;line-height:1.3;margin-top:9px}
+  #top .actions {margin-top:10px}
+  #top .hero-lead .hero-terms {font-size:13px;line-height:1.35;margin-top:7px}
+}
 </style></head><body><a href="#main" class="skip">Skip to content</a>
 <div id="progress" class="progress-x" aria-hidden="true"></div>
 
@@ -411,36 +466,137 @@ html.snap-on:has(main details[open],.mobile-nav[open]) { scroll-snap-type:none; 
   </div>
 </nav>
 <main id="main" tabindex="-1"><header id="top" data-snap class="hero">
- <div class="wrap intro"><div class="titleblock"><div class="role">AI Automation Engineer</div>
- <h1 id="hero-title">I make your tools <span>work together<em>.</em></span></h1>
- <p>Miss a call? Your front desk gets a reminder to call back, without anyone copying a thing.</p>
- <div class="actions"><a class="pill" href="/missed-call-rescue/">Try a callback <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a><a class="plain" href="/automation-assessment/">Take the 3-minute assessment</a><a class="plain" href="#work">See my work <span aria-hidden="true">↓</span></a></div></div>
- <div class="illustration"><svg viewBox="0 0 620 530" xmlns="http://www.w3.org/2000/svg" fill="none" class="handoff" aria-hidden="true">
+ <div class="wrap intro"><div class="hero-lead" data-build-whole><div class="role">AI Automation Engineer</div>
+ <h1 id="hero-title">I automate <span>the busywork<em>.</em></span></h1>
+ <p>I connect the tools your business already uses and automate the repetitive work that takes up your team’s time. <span class="audience">For small businesses and marketing agencies.</span></p>
+ <div class="actions"><a class="pill" href="mailto:renzespinosa13@gmail.com?subject=%24300%20workflow%20review&body=Hi%20Lorenz%2C%0A%0AThe%20process%20I%27d%20like%20to%20improve%3A%0ASystems%2Ftools%20involved%3A%0ATimeline%3A%0A%0APlease%20keep%20this%20initial%20message%20general%20and%20leave%20out%20client%20names%2C%20matter%20details%2C%20or%20confidential%20information.%0A">Email me about the $300 workflow review <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a><a class="plain" href="#work">See my work <span aria-hidden="true">↓</span></a></div>
+ <p class="hero-terms">I review one process and give you a one-page plan: what to fix first and what it would cost. The $300 comes off if you hire me for the build.</p></div>
+ <div class="illustration"><svg viewBox="0 0 620 440" xmlns="http://www.w3.org/2000/svg" fill="none" class="handoff" aria-hidden="true">
 <defs>
  <linearGradient id="clay" x1=".22" y1="0" x2=".8" y2="1"><stop stop-color="#ffcdc2"/><stop offset=".24" stop-color="#ff8584"/><stop offset=".57" stop-color="#f53962"/><stop offset="1" stop-color="#aa0439"/></linearGradient>
- <linearGradient id="enamel" x1=".15" y1="0" x2=".84" y2="1"><stop stop-color="#ffaca0"/><stop offset=".24" stop-color="#ff6a79"/><stop offset=".66" stop-color="#f63157"/><stop offset="1" stop-color="#c40742"/></linearGradient>
- <linearGradient id="lip2"><stop stop-color="#ed4862"/><stop offset=".14" stop-color="#fff0d6"/><stop offset=".32" stop-color="#ffb8a9"/><stop offset=".71" stop-color="#ff6280"/><stop offset="1" stop-color="#850333"/></linearGradient>
- <linearGradient id="mill" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#fff"/><stop offset=".7" stop-color="#fffafa"/><stop offset="1" stop-color="#ffe0df"/></linearGradient>
- <linearGradient id="vellum" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#faf8fa"/></linearGradient>
- <linearGradient id="fiber"><stop stop-color="#f14469" stop-opacity="0"/><stop offset=".2" stop-color="#fa718c"/><stop offset=".83" stop-color="#fe9f84"/><stop offset="1" stop-color="#da1746"/></linearGradient>
- <radialGradient id="pearl" cx=".28" cy=".17" r=".92"><stop stop-color="#fff7e1"/><stop offset=".26" stop-color="#ff9483"/><stop offset=".59" stop-color="#ff4666"/><stop offset=".89" stop-color="#bd003a"/><stop offset="1" stop-color="#ff567b"/></radialGradient>
- <filter id="dropIcon" x="-65%" y="-50%" width="240%" height="235%"><feDropShadow dx="-6" dy="28" stdDeviation="22" flood-color="#ae103b" flood-opacity=".26"/><feDropShadow dx="-2" dy="6" stdDeviation="4" flood-color="#b70936" flood-opacity=".22"/></filter>
- <filter id="dropNote" x="-40%" y="-90%" width="180%" height="290%"><feDropShadow dx="0" dy="20" stdDeviation="23" flood-color="#43112a" flood-opacity=".2"/><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#4d132e" flood-opacity=".1"/></filter>
- <filter id="emboss" x="-45%" y="-45%" width="190%" height="200%"><feDropShadow dx="-1" dy="6" stdDeviation="4" flood-color="#ab0034" flood-opacity=".32"/></filter>
- <path id="clasp" d="M-46-38Q-39-51-24-50L-9-23Q-7-18-19-9Q-11 11 11 19L23 9Q27 7 48 21Q52 24 49 34Q45 50 25 49C-17 45-57 0-46-38Z"/>
+ <linearGradient id="ct-enamel" x1=".15" y1="0" x2=".84" y2="1"><stop stop-color="#ffaca0"/><stop offset=".24" stop-color="#ff6a79"/><stop offset=".66" stop-color="#f63157"/><stop offset="1" stop-color="#c40742"/></linearGradient>
+ <linearGradient id="ct-lip2"><stop stop-color="#ed4862"/><stop offset=".14" stop-color="#fff0d6"/><stop offset=".32" stop-color="#ffb8a9"/><stop offset=".71" stop-color="#ff6280"/><stop offset="1" stop-color="#850333"/></linearGradient>
+ <linearGradient id="ct-mill" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#fff"/><stop offset=".7" stop-color="#fffafa"/><stop offset="1" stop-color="#ffe0df"/></linearGradient>
+ <radialGradient id="ct-pearl" cx=".28" cy=".17" r=".92"><stop stop-color="#fff7e1"/><stop offset=".26" stop-color="#ff9483"/><stop offset=".59" stop-color="#ff4666"/><stop offset=".89" stop-color="#bd003a"/><stop offset="1" stop-color="#ff567b"/></radialGradient>
+ <filter id="ct-dropIcon" x="-65%" y="-50%" width="240%" height="235%"><feDropShadow dx="-6" dy="28" stdDeviation="22" flood-color="#ae103b" flood-opacity=".26"/><feDropShadow dx="-2" dy="6" stdDeviation="4" flood-color="#b70936" flood-opacity=".22"/></filter>
+ <filter id="ct-dropNote" x="-40%" y="-90%" width="180%" height="290%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#43112a" flood-opacity=".2"/><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#4d132e" flood-opacity=".1"/></filter>
+ <filter id="ct-emboss" x="-45%" y="-45%" width="190%" height="200%"><feDropShadow dx="-1" dy="6" stdDeviation="4" flood-color="#ab0034" flood-opacity=".32"/></filter>
+ <linearGradient id="ct-edge"><stop stop-color="#b7b3cc"/><stop offset=".12" stop-color="#fff6ed"/><stop offset=".6" stop-color="#e6d8df"/><stop offset=".94" stop-color="#c6b6c3"/><stop offset="1" stop-color="#fff"/></linearGradient>
+ <linearGradient id="ct-blue" x2=".55" y2="1"><stop stop-color="#e4eeff"/><stop offset=".4" stop-color="#a5bfff"/><stop offset=".85" stop-color="#887bec"/><stop offset="1" stop-color="#6552c5"/></linearGradient>
+ <linearGradient id="ct-iris" x2=".22" y2="1"><stop stop-color="#dbcfff"/><stop offset=".4" stop-color="#a990ff"/><stop offset="1" stop-color="#7751db"/></linearGradient>
+ <linearGradient id="ct-jade" x2=".85" y2="1"><stop stop-color="#c2ffe4"/><stop offset=".48" stop-color="#60dfaf"/><stop offset="1" stop-color="#129779"/></linearGradient>
+ <linearGradient id="ct-glaze" x2=".32" y2="1"><stop stop-color="#fff" stop-opacity=".64"/><stop offset=".56" stop-color="#ffe2be" stop-opacity="0"/></linearGradient>
+ <path id="ct-in" pathLength="100" d="M148 102C209 4 292 30 287 139"/>
+ <path id="ct-date" pathLength="100" d="M380 176C491 53 391 280 514 202Q548 180 540 136"/>
+ <path id="ct-data" pathLength="100" d="M317 295C331 430 415 431 496 349"/>
+ <path id="ct-done" pathLength="100" d="M227 243C141 308 171 191 90 218Q41 236 89 310"/>
+ <g id="ct-bead"><circle r="10" fill="url(#ct-pearl)"/><ellipse cx="-3" cy="-5" rx="3" ry="2" fill="#fff9ed"/></g>
+ <path id="ct-ring" d="M-72-42H-6a27 27 0 0 1 0 54H-72a27 27 0 0 1 0-54Z"/>
+ <g id="ct-links">
+  <use href="#ct-ring"/><use href="#ct-ring" transform="rotate(180)"/>
+  <path d="M-43 12H-6"/>
+ </g>
+ <g id="ct-loop">
+  <circle cy="7" r="9" fill="#bc1940"/>
+  <path d="M0 6V-16C0-32 17-32 17-18" stroke="#94133b" stroke-width="13"/>
+  <path d="M0 4V-17C0-32 17-32 17-18" stroke="url(#ct-edge)" stroke-width="11"/>
+  <path d="M-2 0V-16Q-2-26 5-28" stroke="white" stroke-width="3"/>
+ </g>
+ <path id="ct-sheet" d="M-44-72H18L61-29V53Q61 72 42 72H-44Q-61 72-61 54V-54Q-61-72-44-72Z"/>
 </defs>
-<g transform="translate(194 193) rotate(-14)">
- <g filter="url(#dropIcon)"><rect x="-123" y="-111" width="246" height="242" rx="65" fill="url(#clay)" stroke="#dc2550" stroke-width="2"/><rect x="-121" y="-120" width="242" height="240" rx="64" fill="url(#enamel)" stroke="url(#lip2)" stroke-width="4"/></g>
- <path d="M-116 18V-58Q-114-113-56-114H54Q85-114 101-94" stroke="#fff5e7" stroke-width="2" opacity=".59"/>
- <path d="M-110 78Q-91 116-55 115H53" stroke="#ffbeae" stroke-width="2" opacity=".42"/>
- <g transform="scale(1.38)" filter="url(#emboss)"><use href="#clasp" transform="translate(-1 3)" fill="#fb9fa8"/><use href="#clasp" fill="url(#mill)" stroke="#fff" stroke-width="2"/><path d="M44-43L10-9M9-34V-8H35" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <g style="--delay:0s">
+  <use href="#ct-in" class="ct-wire"/>
+  <use href="#ct-in" class="ct-flash ct-halo"/>
+  <use href="#ct-in" class="ct-flash"/>
+ </g>
+ <g style="--delay:1.22s">
+  <use href="#ct-date" class="ct-wire"/>
+  <use href="#ct-date" class="ct-flash ct-halo"/>
+  <use href="#ct-date" class="ct-flash"/>
+ </g>
+ <g style="--delay:2.28s">
+  <use href="#ct-data" class="ct-wire"/>
+  <use href="#ct-data" class="ct-flash ct-halo"/>
+  <use href="#ct-data" class="ct-flash"/>
+ </g>
+ <g style="--delay:3.34s">
+  <use href="#ct-done" class="ct-wire"/>
+  <use href="#ct-done" class="ct-flash ct-halo"/>
+  <use href="#ct-done" class="ct-flash"/>
+ </g>
+ <use href="#ct-bead" x="242.25" y="42.875"/>
+ <use href="#ct-bead" x="514" y="202"/>
+ <use href="#ct-bead" x="381.375" y="403.25"/>
+ <use href="#ct-bead" x="90" y="218"/>
+
+ <g transform="translate(101 100) rotate(-14)" filter="url(#ct-dropNote)">
+  <rect x="-76" y="-17" width="152" height="91" rx="19" fill="#6552bf"/>
+  <path d="M-76-8Q-76-18-65-25L-14-62Q0-72 14-62L65-25Q76-18 76-8V47H-76Z" fill="#7063c4" stroke="url(#ct-blue)" stroke-width="6"/>
+  <g transform="rotate(7)" filter="url(#ct-emboss)">
+   <rect x="-55" y="-54" width="110" height="96" rx="11" fill="url(#ct-mill)" stroke="white" stroke-width="3"/>
+   <path d="M-34-32H23M-34-15H8" stroke="#d6d7ef" stroke-width="7"/>
+  </g>
+  <path d="M-76-13L0 30 76-13V49Q76 68 57 68H-57Q-76 68-76 49Z" fill="url(#ct-blue)" stroke="#c7d3ff" stroke-width="2"/>
+  <path d="M-73 60L-13 20Q0 11 13 20L73 60Q68 69 56 69H-56Q-68 69-73 60Z" fill="url(#ct-blue)"/>
+  <path d="M-69 56L-13 20Q0 11 13 20L69 56" stroke="#eef5ff" stroke-width="2.5"/>
+ </g>
+
+ <g transform="translate(518 103) rotate(11)" filter="url(#ct-dropNote)">
+  <rect x="-71" y="-53" width="142" height="124" rx="21" fill="url(#clay)"/>
+  <rect x="-70" y="-57" width="140" height="123" rx="20" fill="url(#ct-edge)"/>
+  <rect x="-70" y="-60" width="140" height="119" rx="19" fill="url(#ct-mill)" stroke="white" stroke-width="2"/>
+  <path d="M-70-18V-40Q-70-60-50-60H50Q70-60 70-40V-18Z" fill="url(#ct-enamel)" stroke="url(#ct-lip2)" stroke-width="2"/>
+  <path d="M-69-17H69" stroke="#d62350" stroke-width="4"/>
+  <use href="#ct-loop" x="-39" y="-46"/><use href="#ct-loop" x="33" y="-46"/>
+  <path d="M-44 5h3m25 0h3m25 0h3m25 0h3M-44 33h3m25 0h3m53 0h3" stroke="#d8cbd6" stroke-width="14"/>
+  <circle cx="14" cy="33" r="11" fill="url(#ct-pearl)"/>
+ </g>
+
+ <g transform="translate(114 329) rotate(12)" filter="url(#ct-dropNote)">
+  <rect x="-65" y="-65" width="130" height="145" rx="24" fill="url(#ct-edge)"/>
+  <rect x="-65" y="-73" width="130" height="145" rx="24" fill="url(#ct-mill)" stroke="white" stroke-width="3"/>
+  <path d="M-38 24H39M-38 46H14" stroke="#d2cbe2" stroke-width="10"/>
+  <g filter="url(#ct-emboss)">
+   <path d="M-36-24L-10 1 33-43" stroke="#7552bd" stroke-width="20"/>
+   <path d="M-36-28L-10-3 33-47" stroke="url(#ct-iris)" stroke-width="20"/>
+   <path d="M-40-32Q-36-38-31-33L-10-12 29-52" stroke="#efeaff" opacity=".78" stroke-width="3"/>
+  </g>
+ </g>
+
+ <g transform="translate(519 321) rotate(-9)" filter="url(#ct-dropNote)">
+  <use href="#ct-sheet" y="8" fill="#147e70"/>
+  <use href="#ct-sheet" y="4" fill="#44c19f"/>
+  <use href="#ct-sheet" fill="url(#ct-jade)" stroke="#afffdb" stroke-width="3"/>
+  <path d="M-42-52H-4" stroke="white" stroke-opacity=".8" stroke-width="7"/>
+  <rect x="-45" y="-24" width="90" height="78" rx="7" fill="#effff8" stroke="#3cbd99" stroke-width="2"/>
+  <path d="M-45-5H45M-45 15H45M-45 35H45M-15-24V54M15-24V54" stroke="#4fc49e" stroke-width="4"/>
+  <path d="M-43-6V-16Q-43-22-38-22H38Q43-22 43-16V-6Z" fill="#23997e"/>
+  <path d="M-13 17H13V33H-13Z" fill="#8ae7bc"/>
+  <path d="M18-72V-43Q18-29 32-29H61Z" fill="url(#ct-mill)" filter="url(#ct-emboss)"/>
+ </g>
+
+ <g transform="translate(310 215) rotate(-12)">
+  <g filter="url(#ct-dropIcon)">
+   <rect x="-110" y="-97" width="220" height="219" rx="61" fill="url(#clay)" stroke="#dc2550" stroke-width="2"/>
+   <rect x="-109" y="-109" width="218" height="218" rx="60" fill="url(#ct-enamel)" stroke="url(#ct-lip2)" stroke-width="4"/>
+   <rect x="-104" y="-104" width="208" height="208" rx="55" fill="url(#ct-glaze)"/>
+  </g>
+  <path d="M-103 3V-49Q-102-103-48-103H46Q80-103 95-78" stroke="#fff6ec" stroke-width="3" opacity=".72"/>
+  <path d="M-95 79Q-81 104-46 104H53Q92 103 102 67" stroke="#ffb6ae" stroke-width="3" opacity=".53"/>
+  <g transform="rotate(-48) scale(.89)" filter="url(#ct-emboss)">
+   <use href="#ct-links" transform="translate(-4 3)" stroke="#f999a4" stroke-width="23"/>
+   <use href="#ct-links" stroke="#fff" stroke-width="23"/>
+   <use href="#ct-ring" stroke="url(#ct-mill)" stroke-width="21"/>
+   <use href="#ct-ring" transform="rotate(180)" stroke="url(#ct-mill)" stroke-width="21" filter="url(#ct-emboss)"/>
+   <path d="M-45 12H-6" stroke="#d97a87" stroke-width="22" transform="translate(-2 4)"/>
+   <path d="M-46 12H-6" stroke="#ffe3e2" stroke-width="23"/>
+   <path d="M-46 9H-6" stroke="#fff" stroke-width="17"/>
+  </g>
+ </g>
 </g>
-<path d="M277 141C485 53 602 182 474 251C394 295 284 264 245 356" stroke="url(#fiber)" stroke-width="3.5" stroke-linecap="round"/>
-<g class="marble"><circle cx="0" cy="0" r="23" fill="#ff7788" fill-opacity=".16"/><circle cx="0" cy="0" r="14" fill="url(#pearl)"/></g>
-<g class="reminder"><g filter="url(#dropNote)"><rect x="132" y="331" width="439" height="128" rx="32" fill="url(#vellum)" stroke="#fff" stroke-width="3"/></g>
-<circle cx="191" cy="395" r="30" fill="#fbe6ea"/><path d="M179 400C182 398 182 395 182 389C182 376 200 376 200 389C200 395 201 398 204 400L204 402H179ZM188 407Q191 411 195 407" stroke="#c42c52" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-<g font-family="Hanken Grotesk,Arial"><text fill="#14181b" x="241" y="390" font-weight="600" font-size="25" letter-spacing="-.6">Call back for a repair quote</text><text fill="#525c65" x="241" y="422" font-size="21">Assigned to the front desk</text></g></g>
-</svg></div></div></header>
+</svg>
+ <figure class="hero-voice"><blockquote>“Lorenz set up everything that manages my work, and I didn’t have to hire another assistant for my personal life. He’s good.”</blockquote><figcaption><strong>Client</strong> · Plastic surgeon</figcaption></figure></div></div></header>
 <section data-snap aria-labelledby="work-h" id="work" class="wrap"><header class="show-head"><h2 id="work-h">Try my work<span>.</span></h2><p>Two interactive demos. Sample data only. Nothing gets sent.</p></header>
 <div class="duo"><article class="demo"><h3>Shift Desk</h3><p>Get a request out of a busy inbox and into the right hands.</p><a href="/shift-desk/" aria-label="Route a request in Shift Desk">Route a request <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12m-6-6 6 6-6 6"/></svg></a><svg class="plate" viewBox="0 0 640 390" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="lip" x1="15%" y1="0%" x2="78%" y2="97%"><stop offset="0.0" stop-color="#ffb097"/><stop offset="0.333" stop-color="#fb5578"/><stop offset="0.667" stop-color="#ce194c"/><stop offset="1.0" stop-color="#970e39"/></linearGradient><linearGradient id="back" x2="0%" y2="100%"><stop offset="0.0" stop-color="#f44166"/><stop offset="0.5" stop-color="#c41d50"/><stop offset="1.0" stop-color="#810e34"/></linearGradient><linearGradient id="cover" x1="15%" y1="0%" x2="78%" y2="97%"><stop offset="0.0" stop-color="#ffb0a6"/><stop offset="0.25" stop-color="#ff7486"/><stop offset="0.5" stop-color="#f93760"/><stop offset="0.75" stop-color="#da164f"/><stop offset="1.0" stop-color="#aa083f"/></linearGradient><linearGradient id="edge" x1="0%" x2="100%" y1="0%" y2="0%"><stop offset="0.0" stop-color="#fff2e6"/><stop offset="0.333" stop-color="#ffaf9e"/><stop offset="0.667" stop-color="#ff6987"/><stop offset="1.0" stop-color="#ed1e53"/></linearGradient><linearGradient id="paper" x2="0%" y2="100%"><stop offset="0.0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#fffcfa"/><stop offset="1.0" stop-color="#f2dad7"/></linearGradient><linearGradient id="seal" x1="15%" y1="0%" x2="78%" y2="97%"><stop offset="0.0" stop-color="#fff"/><stop offset="0.5" stop-color="#fff7f5"/><stop offset="1.0" stop-color="#ffb2b8"/></linearGradient><linearGradient id="shade" x1="0%" x2="100%" y1="0%" y2="0%"><stop offset="0.0" stop-color="#ffc8b5"/><stop offset="0.5" stop-color="#ff5461"/><stop offset="1.0" stop-color="#c52c51"/></linearGradient><filter id="sheet" x="-70%" y="-80%" width="240%" height="280%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#61122d" flood-opacity="0.23"/></filter><filter id="body" x="-70%" y="-80%" width="240%" height="280%"><feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#9d052e" flood-opacity="0.24"/></filter><filter id="sealSh" x="-70%" y="-80%" width="240%" height="280%"><feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#610822" flood-opacity="0.32"/></filter>
