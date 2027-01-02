@@ -8,7 +8,7 @@ const root = path.join(__dirname, '..');
 const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
 
 const SITE = 'https://lorenzespinosa.com';
-const SEPARATE_REPOS = ['/missed-call-rescue/', '/intake-reader/', '/n8n-checkup/', '/bad-day-test/'];
+const SEPARATE_REPOS = ['/missed-call-rescue/', '/intake-reader/', '/n8n-checkup/', '/bad-day-test/', '/lead-gap/'];
 const NEW_PATH = '/small-business-ai-consultant/';
 const NEW_URL = SITE + NEW_PATH;
 const NEW_FILE = 'small-business-ai-consultant/index.html';
@@ -440,6 +440,17 @@ test('the homepage shows the Bad Day Test with a picture for each theme', () => 
   }
 });
 
+test('the homepage shows Lead Gap with a picture for each theme', () => {
+  const section = /<section [^>]*id="lead-gap"[^>]*>[\s\S]*?<\/section>/.exec(read('index.html'))?.[0];
+  assert.ok(section, 'homepage has the Lead Gap section');
+  assert.match(section, /data-snap/);
+  assert.match(section, /href="\/lead-gap\/"/);
+  assert.match(section, /made-up leads/);
+  const pictures = [...section.matchAll(/<img [^>]*src="\/([^"]+)"[^>]*>/g)].map(([, file]) => file);
+  assert.deepEqual(pictures, ['art/lead-gap-light.webp', 'art/lead-gap-dark.webp']);
+  for (const file of pictures) assert.ok(fs.existsSync(path.join(root, file)), `${file} exists`);
+});
+
 test('the client quotes read the same on the homepage and the n8n page, by role only', () => {
   const expected = [
     ['Plastic surgeon', '\u201cLorenz set up everything that manages my work, and I didn\u2019t have to hire another assistant for my personal life. He\u2019s good.\u201d'],
@@ -456,6 +467,6 @@ test('the client quotes read the same on the homepage and the n8n page, by role 
 
 test('demo pages are offered to try, not as code to copy', () => {
   for (const file of ['index.html', 'projects/index.html', 'llms.txt', 'llms-full.txt']) {
-    assert.doesNotMatch(read(file), /github\.com\/lorenzespinosa\/(?:missed-call-rescue|intake-reader|n8n-checkup|bad-day-test)\b/, file);
+    assert.doesNotMatch(read(file), /github\.com\/lorenzespinosa\/(?:missed-call-rescue|intake-reader|n8n-checkup|bad-day-test|lead-gap)\b/, file);
   }
 });
